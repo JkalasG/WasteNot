@@ -26,5 +26,109 @@
   "notFound": {
     "title": "No encontramos esta página",
     "back": "Volver al inicio"
+  },
+  "enums": {
+    "Role": {
+      "SELLER": "Vendedor",
+      "BUYER": "Comprador",
+      "ADMIN": "Administrador"
+    },
+    "BusinessType": {
+      "RESTAURANT": "Restaurante",
+      "BAKERY": "Panadería",
+      "CAFE": "Cafetería",
+      "HOTEL": "Hotel",
+      "DINER": "Comedor",
+      "CATERING": "Catering",
+      "DARK_KITCHEN": "Cocina oculta",
+      "COMMUNITY_KITCHEN": "Comedor comunitario",
+      "DISTRIBUTOR": "Distribuidor"
+    },
+    "UnitSystem": {
+      "METRIC": "Métrico (kg, km)",
+      "IMPERIAL": "Imperial (lb, mi)"
+    },
+    "LotCategory": {
+      "VEGETABLES": "Vegetales frescos",
+      "PROTEINS": "Proteínas",
+      "DAIRY": "Lácteos",
+      "BAKERY": "Panadería",
+      "PREPARED_BASES": "Preparaciones base"
+    },
+    "QuantityUnit": {
+      "KG": "Kilogramos",
+      "LITER": "Litros",
+      "UNIT": "Unidades"
+    },
+    "ItemState": {
+      "RAW": "Crudo",
+      "PRE_PREPARED": "Pre-elaborado",
+      "FACTORY_SEALED": "Sellado de fábrica"
+    },
+    "StorageType": {
+      "REFRIGERATED": "Refrigerado",
+      "FROZEN": "Congelado",
+      "AMBIENT": "Ambiente"
+    },
+    "Allergen": {
+      "GLUTEN": "Gluten",
+      "MILK": "Leche",
+      "EGGS": "Huevo",
+      "FISH": "Pescado",
+      "SHELLFISH": "Mariscos",
+      "TREE_NUTS": "Frutos secos",
+      "PEANUTS": "Maní",
+      "SOY": "Soya",
+      "SESAME": "Sésamo"
+    },
+    "PriceMode": {
+      "MANUAL": "Manual",
+      "AUTO": "Automático"
+    },
+    "LotStatus": {
+      "AVAILABLE": "Disponible",
+      "LOCKED": "Reservando…",
+      "RESERVED": "Reservado",
+      "COMPLETED": "Entregado",
+      "EXPIRED": "Vencido"
+    },
+    "FulfillmentMethod": {
+      "PICKUP": "Recojo en el local",
+      "DELIVERY": "Envío"
+    },
+    "ReservationStatus": {
+      "PENDING_SELLER": "Esperando al vendedor",
+      "CONFIRMED": "Confirmada",
+      "IN_TRANSIT": "En camino",
+      "COMPLETED": "Entregada",
+      "REJECTED": "Rechazada",
+      "CANCELLED": "Cancelada",
+      "NO_SHOW": "No se presentó"
+    },
+    "PaymentStatus": {
+      "PENDING": "Pago pendiente",
+      "IN_REVIEW": "Pago en revisión",
+      "CONFIRMED": "Pago confirmado",
+      "REJECTED": "Pago rechazado",
+      "NOT_REQUIRED": "Sin pago"
+    },
+    "ScheduledPriceKind": {
+      "CHANGE": "Cambio de precio",
+      "PROMO": "Promoción"
+    },
+    "ScheduledPriceStatus": {
+      "PENDING": "Programado",
+      "ACTIVE": "Activo",
+      "DONE": "Terminado",
+      "CANCELLED": "Cancelado"
+    },
+    "PriceChangeSource": {
+      "INITIAL": "Precio inicial",
+      "MANUAL": "Editado",
+      "AUTO": "Automático",
+      "SCHEDULED": "Programado",
+      "PROMO": "Promoción",
+      "SUGGESTION": "Sugerencia aceptada"
+    }
   }
 }

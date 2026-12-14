@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
+import * as enums from "../src/generated/prisma/enums";
 import { pickLocale } from "../src/i18n/config";
 
 function keys(node: object, prefix = ""): string[] {
@@ -26,4 +27,13 @@ test("first visit follows browser priority", () => {
 test("unsupported or missing languages fall back to English", () => {
   assert.equal(pickLocale(undefined, "fr-FR,de;q=0.8"), "en");
   assert.equal(pickLocale("xx", null), "en");
+});
+
+test("every stored enum value has a translation", () => {
+  // Language names the interface itself, so it needs no label.
+  const stored = Object.entries(enums).filter(([name]) => name !== "Language");
+  for (const [name, values] of stored) {
+    const labels = (en.enums as Record<string, Record<string, string>>)[name];
+    assert.deepEqual(Object.keys(labels ?? {}).sort(), Object.keys(values).sort(), name);
+  }
 });

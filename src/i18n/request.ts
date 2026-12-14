@@ -8,6 +8,8 @@ export default getRequestConfig(async () => {
 
   return {
     locale,
+    // Dates take the business time zone explicitly; this is only the fallback.
+    timeZone: "UTC",
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

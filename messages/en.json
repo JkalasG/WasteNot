@@ -26,5 +26,109 @@
   "notFound": {
     "title": "We couldn't find this page",
     "back": "Back to home"
+  },
+  "enums": {
+    "Role": {
+      "SELLER": "Seller",
+      "BUYER": "Buyer",
+      "ADMIN": "Administrator"
+    },
+    "BusinessType": {
+      "RESTAURANT": "Restaurant",
+      "BAKERY": "Bakery",
+      "CAFE": "Café",
+      "HOTEL": "Hotel",
+      "DINER": "Diner",
+      "CATERING": "Catering",
+      "DARK_KITCHEN": "Dark kitchen",
+      "COMMUNITY_KITCHEN": "Community kitchen",
+      "DISTRIBUTOR": "Distributor"
+    },
+    "UnitSystem": {
+      "METRIC": "Metric (kg, km)",
+      "IMPERIAL": "Imperial (lb, mi)"
+    },
+    "LotCategory": {
+      "VEGETABLES": "Fresh vegetables",
+      "PROTEINS": "Proteins",
+      "DAIRY": "Dairy",
+      "BAKERY": "Bakery",
+      "PREPARED_BASES": "Prepared bases"
+    },
+    "QuantityUnit": {
+      "KG": "Kilograms",
+      "LITER": "Liters",
+      "UNIT": "Units"
+    },
+    "ItemState": {
+      "RAW": "Raw",
+      "PRE_PREPARED": "Pre-prepared",
+      "FACTORY_SEALED": "Factory sealed"
+    },
+    "StorageType": {
+      "REFRIGERATED": "Refrigerated",
+      "FROZEN": "Frozen",
+      "AMBIENT": "Room temperature"
+    },
+    "Allergen": {
+      "GLUTEN": "Gluten",
+      "MILK": "Milk",
+      "EGGS": "Eggs",
+      "FISH": "Fish",
+      "SHELLFISH": "Shellfish",
+      "TREE_NUTS": "Tree nuts",
+      "PEANUTS": "Peanuts",
+      "SOY": "Soy",
+      "SESAME": "Sesame"
+    },
+    "PriceMode": {
+      "MANUAL": "Manual",
+      "AUTO": "Automatic"
+    },
+    "LotStatus": {
+      "AVAILABLE": "Available",
+      "LOCKED": "Being reserved",
+      "RESERVED": "Reserved",
+      "COMPLETED": "Completed",
+      "EXPIRED": "Expired"
+    },
+    "FulfillmentMethod": {
+      "PICKUP": "Pick-up",
+      "DELIVERY": "Delivery"
+    },
+    "ReservationStatus": {
+      "PENDING_SELLER": "Waiting for seller",
+      "CONFIRMED": "Confirmed",
+      "IN_TRANSIT": "On the way",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "No-show"
+    },
+    "PaymentStatus": {
+      "PENDING": "Payment pending",
+      "IN_REVIEW": "Payment under review",
+      "CONFIRMED": "Payment confirmed",
+      "REJECTED": "Payment rejected",
+      "NOT_REQUIRED": "No payment needed"
+    },
+    "ScheduledPriceKind": {
+      "CHANGE": "Price change",
+      "PROMO": "Promotion"
+    },
+    "ScheduledPriceStatus": {
+      "PENDING": "Scheduled",
+      "ACTIVE": "Active",
+      "DONE": "Finished",
+      "CANCELLED": "Cancelled"
+    },
+    "PriceChangeSource": {
+      "INITIAL": "Starting price",
+      "MANUAL": "Edited",
+      "AUTO": "Automatic",
+      "SCHEDULED": "Scheduled",
+      "PROMO": "Promotion",
+      "SUGGESTION": "Accepted suggestion"
+    }
   }
 }
