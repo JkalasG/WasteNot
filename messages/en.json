@@ -540,6 +540,7 @@
     "type": "Type",
     "give": "Donate",
     "confirm": "Yes, give it away",
-    "onlyKitchens": "This donation is only for verified community kitchens."
+    "onlyKitchens": "This donation is only for verified community kitchens.",
+    "freeDelivery": "They deliver to you for free"
   }
 }

@@ -51,7 +51,7 @@ export function MarketView({ lots, center, units, currency, radiusChoices, serve
   const perUnit = units === "IMPERIAL" ? kmPerMile : 1;
   const radiusKm = radius * perUnit;
   const visible = filterLots(lots, { category, radiusKm, maxPrice: parseDecimal(maxPrice), deliveryOnly }, now);
-  const pins = groupBySeller(visible).map(({ seller, count, level }) => ({ ...seller, count, level }));
+  const pins = groupBySeller(visible).map(({ seller, ...pin }) => ({ ...seller, ...pin }));
   const listed = view === "map" ? visible.filter((lot) => lot.seller.id === selected) : visible;
   // Newly posted lots go first.
   const ordered = [...listed].sort((a, b) => Number(newIds.includes(b.id)) - Number(newIds.includes(a.id)));

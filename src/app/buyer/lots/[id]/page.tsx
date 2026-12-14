@@ -117,7 +117,9 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
         <h2 className="text-base font-bold text-forest">{seller.name}</h2>
         <p>{`${seller.address ?? ""} · ${formatDistance(distance, buyer.unitSystem, locale)}`}</p>
         <p className="font-semibold">
-          {delivers
+          {delivers && lot.donatedAt
+            ? t("donation.freeDelivery")
+            : delivers
             ? t("market.deliveryFee", {
                 fee: formatMoney(seller.deliveryFee?.toNumber() ?? 0, lot.currency, locale, seller.country),
               })

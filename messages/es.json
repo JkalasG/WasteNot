@@ -540,6 +540,7 @@
     "type": "Tipo",
     "give": "Donar",
     "confirm": "Sí, donar gratis",
-    "onlyKitchens": "Esta donación es solo para comedores comunitarios verificados."
+    "onlyKitchens": "Esta donación es solo para comedores comunitarios verificados.",
+    "freeDelivery": "Envían a tu local sin costo"
   }
 }
