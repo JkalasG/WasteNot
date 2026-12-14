@@ -10,6 +10,8 @@ export type MarketLot = {
   photoPath: string;
   referencePrice: number;
   pricing: LivePricing;
+  /** Someone is confirming it: visible, but not for others to take. */
+  hold: "mine" | "other" | null;
   /** The seller delivers this lot to this buyer. */
   delivers: boolean;
   distanceKm: number;

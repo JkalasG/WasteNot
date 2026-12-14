@@ -31,6 +31,11 @@ export function LotCard({ lot, units, serverNow, isNew }: Props) {
             serverNow={serverNow}
           />
           {lot.delivers && <span className="ml-1 text-xs font-semibold text-forest">{t("delivery")}</span>}
+          {lot.hold && (
+            <span className="ml-1 rounded bg-amber/30 px-1.5 text-xs font-semibold">
+              {t(lot.hold === "mine" ? "heldByYou" : "held")}
+            </span>
+          )}
         </div>
       </Link>
     </li>

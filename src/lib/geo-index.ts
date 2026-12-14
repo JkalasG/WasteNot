@@ -32,7 +32,7 @@ export async function lotsNear({ latitude, longitude }: Place, radiusKm: number)
 /** Adds what is missing, moves sellers that changed place and drops the rest. */
 export async function syncGeoIndex(now: Date) {
   const lots = await getDb().flashLot.findMany({
-    where: { status: "AVAILABLE", pickupEnd: { gt: now } },
+    where: { status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
     select: { id: true, seller: { select: { latitude: true, longitude: true } } },
   });
   const redis = getRedis();

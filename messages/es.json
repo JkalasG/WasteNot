@@ -12,7 +12,10 @@
     "profile": "Mi perfil",
     "switchAccount": "Cambiar cuenta",
     "signIn": "Ingresar",
-    "signOut": "Salir"
+    "signOut": "Salir",
+    "reservations": "Reservas",
+    "notifications": "Avisos",
+    "unread": "{count, plural, =0 {Avisos} one {Avisos: # sin leer} other {Avisos: # sin leer}}"
   },
   "home": {
     "tagline": "Excedente fresco, cero pérdida.",
@@ -262,7 +265,8 @@
     "confirmWithdraw": "Sí, retirar",
     "keep": "No",
     "editPrice": "Editar precio",
-    "updated": "Precio guardado."
+    "updated": "Precio guardado.",
+    "viewReservation": "Ver reserva"
   },
   "price": {
     "suggested": "Sugerido: {price} ({discount} % menos)",
@@ -311,6 +315,58 @@
     "noneDeclared": "Ninguno declarado",
     "deliveryFee": "Envían a tu local por {fee}",
     "pickupOnly": "Solo recojo en el local",
-    "directions": "Cómo llegar"
+    "directions": "Cómo llegar",
+    "held": "Reservando…",
+    "heldByYou": "La estás reservando"
+  },
+  "common": {
+    "no": "No"
+  },
+  "reservation": {
+    "reserve": "Reservar",
+    "continue": "Continuar mi reserva",
+    "title": "Reservar {title}",
+    "held": "Este precio es tuyo durante {time}.",
+    "how": "Entrega",
+    "pickupAt": "Hora de recojo",
+    "deliveryHint": "El vendedor tiene 10 minutos para aceptar el envío.",
+    "price": "Precio",
+    "fee": "Envío",
+    "total": "Total",
+    "confirm": "Confirmar reserva",
+    "abandon": "Cancelar y liberar el lote",
+    "tryAgain": "Volver a intentar",
+    "priceChanged": "El precio cambió a {price}. Toca Reservar otra vez si lo aceptas.",
+    "empty": "Todavía no tienes reservas.",
+    "back": "← Mis reservas",
+    "createdAt": "Reservado el",
+    "waiting": "El vendedor debe aceptar el envío.",
+    "buyer": "Comprador",
+    "seller": "Vendedor",
+    "accept": "Aceptar envío",
+    "reject": "No puedo enviarlo",
+    "confirmReject": "Sí, rechazar",
+    "noShow": "No vino a recoger",
+    "confirmNoShow": "Sí, no vino",
+    "cancel": "Cancelar reserva",
+    "confirmCancel": "Sí, cancelar",
+    "errors": {
+      "cannotReserve": "Tu comercio no puede reservar.",
+      "unavailable": "Este lote ya no está disponible.",
+      "busy": "Otra cocina lo está reservando. Si no confirma, se libera en 3 minutos.",
+      "lockExpired": "Se acabó el tiempo para confirmar.",
+      "noDelivery": "Este vendedor no hace envíos a tu local.",
+      "invalidPickupTime": "Elige una hora dentro de la ventana de recojo."
+    }
+  },
+  "notifications": {
+    "empty": "No tienes avisos.",
+    "RESERVATION_NEW": "{name} reservó «{title}» para recoger.",
+    "DELIVERY_REQUEST": "{name} pide el envío de «{title}». Tienes 10 minutos para aceptar.",
+    "RESERVATION_CONFIRMED": "Tu reserva de «{title}» en {name} está confirmada.",
+    "DELIVERY_ACCEPTED": "{name} aceptó enviarte «{title}».",
+    "DELIVERY_REJECTED": "{name} no puede enviar «{title}». La reserva quedó sin efecto.",
+    "RESERVATION_CANCELLED": "{name} canceló la reserva de «{title}».",
+    "NO_SHOW": "{name} indicó que no recogiste «{title}»."
   }
 }

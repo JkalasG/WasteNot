@@ -1,0 +1,19 @@
+/** `type` and `params` are translated when read, in the reader's language. */
+import { getDb } from "./db";
+import { publishEvent } from "./live-feed";
+
+export type NotificationType =
+  | "RESERVATION_NEW"
+  | "DELIVERY_REQUEST"
+  | "RESERVATION_CONFIRMED"
+  | "DELIVERY_ACCEPTED"
+  | "DELIVERY_REJECTED"
+  | "RESERVATION_CANCELLED"
+  | "NO_SHOW";
+
+export type NotificationParams = { title: string; name: string; reservationId: string };
+
+export async function notify(to: string, type: NotificationType, lotId: string, params: NotificationParams) {
+  await getDb().notification.create({ data: { businessId: to, type, lotId, params } });
+  await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });
+}

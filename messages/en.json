@@ -12,7 +12,10 @@
     "profile": "My profile",
     "switchAccount": "Switch account",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "reservations": "Reservations",
+    "notifications": "Alerts",
+    "unread": "{count, plural, =0 {Alerts} one {Alerts: # unread} other {Alerts: # unread}}"
   },
   "home": {
     "tagline": "Fresh surplus, zero loss.",
@@ -262,7 +265,8 @@
     "confirmWithdraw": "Yes, withdraw",
     "keep": "No",
     "editPrice": "Edit price",
-    "updated": "Price saved."
+    "updated": "Price saved.",
+    "viewReservation": "View reservation"
   },
   "price": {
     "suggested": "Suggested: {price} ({discount}% off)",
@@ -311,6 +315,58 @@
     "noneDeclared": "None declared",
     "deliveryFee": "Delivers to you for {fee}",
     "pickupOnly": "Pick-up only",
-    "directions": "Get directions"
+    "directions": "Get directions",
+    "held": "Being reserved…",
+    "heldByYou": "You are reserving it"
+  },
+  "common": {
+    "no": "No"
+  },
+  "reservation": {
+    "reserve": "Reserve",
+    "continue": "Continue my reservation",
+    "title": "Reserve {title}",
+    "held": "This price is yours for {time}.",
+    "how": "Handover",
+    "pickupAt": "Pickup time",
+    "deliveryHint": "The seller has 10 minutes to accept the delivery.",
+    "price": "Price",
+    "fee": "Delivery",
+    "total": "Total",
+    "confirm": "Confirm reservation",
+    "abandon": "Cancel and release the lot",
+    "tryAgain": "Try again",
+    "priceChanged": "The price changed to {price}. Tap Reserve again if you accept it.",
+    "empty": "You have no reservations yet.",
+    "back": "← My reservations",
+    "createdAt": "Reserved on",
+    "waiting": "The seller has to accept the delivery.",
+    "buyer": "Buyer",
+    "seller": "Seller",
+    "accept": "Accept delivery",
+    "reject": "I cannot deliver it",
+    "confirmReject": "Yes, reject",
+    "noShow": "Did not show up",
+    "confirmNoShow": "Yes, no-show",
+    "cancel": "Cancel reservation",
+    "confirmCancel": "Yes, cancel",
+    "errors": {
+      "cannotReserve": "Your business cannot reserve.",
+      "unavailable": "This lot is no longer available.",
+      "busy": "Another kitchen is reserving it. If they do not confirm, it is released in 3 minutes.",
+      "lockExpired": "Time to confirm ran out.",
+      "noDelivery": "This seller does not deliver to you.",
+      "invalidPickupTime": "Choose a time inside the pickup window."
+    }
+  },
+  "notifications": {
+    "empty": "You have no alerts.",
+    "RESERVATION_NEW": "{name} reserved “{title}” for pick-up.",
+    "DELIVERY_REQUEST": "{name} asks for delivery of “{title}”. You have 10 minutes to accept.",
+    "RESERVATION_CONFIRMED": "Your reservation of “{title}” at {name} is confirmed.",
+    "DELIVERY_ACCEPTED": "{name} accepted to deliver “{title}”.",
+    "DELIVERY_REJECTED": "{name} cannot deliver “{title}”. The reservation was dropped.",
+    "RESERVATION_CANCELLED": "{name} cancelled the reservation of “{title}”.",
+    "NO_SHOW": "{name} reported that you did not pick up “{title}”."
   }
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireBusiness } from "@/lib/auth";
 import { countries, currencies } from "@/lib/regions";
@@ -25,6 +26,9 @@ export default async function ProfilePage() {
           {t(`enums.BusinessType.${business.type}`)}
           {` · ${t(business.verified ? "panel.verified" : "panel.unverified")}`}
         </p>
+        <Link href="/login" className="text-sm font-semibold underline">
+          {t("nav.switchAccount")}
+        </Link>
       </div>
       <ProfileForm
         // A new account means a new form, not the previous one's state.

@@ -2,34 +2,33 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { withdrawLot } from "./actions";
 
-/** Two taps: withdrawing cannot be undone. */
-export function WithdrawButton({ lotId }: { lotId: string }) {
-  const t = useTranslations("myLots");
+/** Two taps for what cannot be undone. */
+export function ConfirmButton({ label, confirmLabel, action }: { label: string; confirmLabel: string; action: () => Promise<void> }) {
+  const t = useTranslations("common");
   const [asking, setAsking] = useState(false);
   const [pending, startTransition] = useTransition();
 
   if (!asking) {
     return (
       <button type="button" onClick={() => setAsking(true)} className="py-1 font-semibold text-red-800 underline">
-        {t("withdraw")}
+        {label}
       </button>
     );
   }
 
   return (
-    <span className="flex items-center gap-3">
+    <span className="inline-flex flex-wrap items-center gap-3">
       <button
         type="button"
         disabled={pending}
-        onClick={() => startTransition(() => withdrawLot(lotId))}
+        onClick={() => startTransition(action)}
         className="rounded-full bg-red-800 px-3 py-1 font-semibold text-white disabled:opacity-60"
       >
-        {t("confirmWithdraw")}
+        {confirmLabel}
       </button>
       <button type="button" onClick={() => setAsking(false)} className="py-1 underline">
-        {t("keep")}
+        {t("no")}
       </button>
     </span>
   );

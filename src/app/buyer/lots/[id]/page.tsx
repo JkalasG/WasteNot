@@ -2,17 +2,19 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LivePrice } from "@/components/LivePrice";
 import { LiveRefresh } from "@/components/LiveRefresh";
+import { canReserve } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { distanceKm } from "@/lib/distance";
 import { formatDateTime, formatDistance, formatMoney, formatWeight } from "@/lib/format";
 import { celsiusToFahrenheit } from "@/lib/units";
+import { ReserveButton } from "./ReserveButton";
 
 async function findAvailable(id: string) {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const now = new Date();
   const lot = await getDb().flashLot.findFirst({
-    where: { id, status: "AVAILABLE", pickupEnd: { gt: now } },
+    where: { id, status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
     include: { seller: { omit: { passwordHash: true } } },
   });
   return lot && { lot, serverNow: now.getTime() };
@@ -52,6 +54,15 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
     buyer.unitSystem === "IMPERIAL"
       ? `${celsiusToFahrenheit(lot.storageTempC.toNumber())} °F`
       : `${lot.storageTempC.toNumber()} °C`;
+  const frozen = lot.status === "LOCKED" ? lot.lockedPrice!.toNumber() : null;
+  const pricing = {
+    mode: frozen === null ? lot.priceMode : ("MANUAL" as const),
+    basePrice: frozen ?? lot.basePrice.toNumber(),
+    minPrice: lot.minPrice?.toNumber() ?? null,
+    publishedAt: lot.publishedAt.getTime(),
+    pickupEnd: lot.pickupEnd.getTime(),
+    currency: lot.currency,
+  };
   const amount = lot.unit === "KG" ? "" : `${lot.quantity} ${t(`enums.QuantityUnit.${lot.unit}`).toLowerCase()} · `;
   const allergens = lot.allergens.map((allergen) => t(`enums.Allergen.${allergen}`)).join(", ");
 
@@ -77,19 +88,21 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
         <h1 className="text-2xl font-bold text-forest">{lot.title}</h1>
         <p className="text-sm">{t(`enums.LotCategory.${lot.category}`)}</p>
       </div>
-      <LivePrice
-        country={seller.country}
-        serverNow={serverNow}
-        referencePrice={lot.referencePrice.toNumber()}
-        pricing={{
-          mode: lot.priceMode,
-          basePrice: lot.basePrice.toNumber(),
-          minPrice: lot.minPrice?.toNumber() ?? null,
-          publishedAt: lot.publishedAt.getTime(),
-          pickupEnd: lot.pickupEnd.getTime(),
-          currency: lot.currency,
-        }}
-      />
+      <LivePrice country={seller.country} serverNow={serverNow} referencePrice={lot.referencePrice.toNumber()} pricing={pricing} />
+
+      {frozen !== null && lot.lockedById === buyer.id ? (
+        <Link href={`/buyer/lots/${lot.id}/reserve`} className="btn-primary block text-center">
+          {t("reservation.continue")}
+        </Link>
+      ) : frozen !== null ? (
+        <button type="button" disabled className="btn-primary w-full">
+          {t("enums.LotStatus.LOCKED")}
+        </button>
+      ) : canReserve(buyer) ? (
+        <ReserveButton lotId={lot.id} pricing={pricing} country={seller.country} serverNow={serverNow} />
+      ) : (
+        <p className="notice-warning">{t("panel.cannotReserve")}</p>
+      )}
 
       <section className="card">
         <h2 className="font-bold text-forest">{t("lot.safety")}</h2>

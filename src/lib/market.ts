@@ -16,7 +16,7 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
   const near = await lotsNear(buyer, maxRadiusKm(buyer.unitSystem));
   const lots = await getDb().flashLot.findMany({
     // The index may lag a few seconds; the database decides what is available.
-    where: { id: { in: [...near.keys()] }, status: "AVAILABLE", pickupEnd: { gt: now } },
+    where: { id: { in: [...near.keys()] }, status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
     include: { seller: { omit: { passwordHash: true } } },
   });
 
@@ -26,6 +26,8 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
       .map((lot) => {
         const distance = near.get(lot.id)!;
         const { seller } = lot;
+        // A held lot keeps the price it was frozen at.
+        const frozen = lot.status === "LOCKED" ? lot.lockedPrice!.toNumber() : null;
         return {
           id: lot.id,
           title: lot.title,
@@ -33,13 +35,14 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
           photoPath: lot.photoPath,
           referencePrice: lot.referencePrice.toNumber(),
           pricing: {
-            mode: lot.priceMode,
-            basePrice: lot.basePrice.toNumber(),
+            mode: frozen === null ? lot.priceMode : "MANUAL",
+            basePrice: frozen ?? lot.basePrice.toNumber(),
             minPrice: lot.minPrice?.toNumber() ?? null,
             publishedAt: lot.publishedAt.getTime(),
             pickupEnd: lot.pickupEnd.getTime(),
             currency: lot.currency,
           },
+          hold: lot.status !== "LOCKED" ? null : lot.lockedById === buyer.id ? ("mine" as const) : ("other" as const),
           delivers: lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0),
           distanceKm: distance,
           seller: {

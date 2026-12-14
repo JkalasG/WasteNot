@@ -235,6 +235,11 @@ model FlashLot {
 
   status LotStatus @default(AVAILABLE)
 
+  // While a buyer is confirming (status LOCKED): who, until when and at what price.
+  lockedById  String?   @map("locked_by_id") @db.Uuid
+  lockedUntil DateTime? @map("locked_until") @db.Timestamptz(3)
+  lockedPrice Decimal?  @map("locked_price") @db.Decimal(12, 2)
+
   seller          Business         @relation(fields: [sellerId], references: [id])
   reservations    Reservation[]
   priceChanges    PriceChange[]

@@ -6,7 +6,8 @@ import type { CurrentBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney, formatWeight } from "@/lib/format";
 import { effectiveStatus } from "@/lib/lot-rules";
-import { WithdrawButton } from "./WithdrawButton";
+import { ConfirmButton } from "@/components/ConfirmButton";
+import { withdrawLot } from "./actions";
 
 const badge: Record<LotStatus, string> = {
   AVAILABLE: "bg-fresh/20 text-forest",
@@ -23,6 +24,12 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
   const now = new Date();
   const lots = await getDb().flashLot.findMany({
     where: { sellerId: seller.id },
+    include: {
+      reservations: {
+        where: { status: { in: ["PENDING_SELLER", "CONFIRMED", "IN_TRANSIT", "COMPLETED"] } },
+        select: { id: true },
+      },
+    },
     orderBy: { publishedAt: "desc" },
     take: 50,
   });
@@ -79,7 +86,18 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
                   <Link href={`/seller/new?from=${lot.id}`} className="py-1 font-semibold underline">
                     {t("myLots.repeat")}
                   </Link>
-                  {status === "AVAILABLE" && <WithdrawButton lotId={lot.id} />}
+                  {status === "AVAILABLE" && (
+                    <ConfirmButton
+                      label={t("myLots.withdraw")}
+                      confirmLabel={t("myLots.confirmWithdraw")}
+                      action={withdrawLot.bind(null, lot.id)}
+                    />
+                  )}
+                  {lot.reservations[0] && (
+                    <Link href={`/reservations/${lot.reservations[0].id}`} className="py-1 font-semibold underline">
+                      {t("myLots.viewReservation")}
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

@@ -1,11 +1,13 @@
 import { getCurrentBusiness } from "@/lib/auth";
+import { parseLiveEvent } from "@/lib/events";
 import { subscribe } from "@/lib/live-feed";
 
 const keepAliveMs = 25_000;
 
 /** Server-Sent Events: one open response per screen. */
 export async function GET(request: Request) {
-  if (!(await getCurrentBusiness())) return new Response(null, { status: 401 });
+  const business = await getCurrentBusiness();
+  if (!business) return new Response(null, { status: 401 });
 
   const encoder = new TextEncoder();
   let close = () => {};
@@ -16,7 +18,10 @@ export async function GET(request: Request) {
       const send = (text: string) => {
         if (open) controller.enqueue(encoder.encode(text));
       };
-      const unsubscribe = await subscribe((message) => send(`data: ${message}\n\n`));
+      const unsubscribe = await subscribe((message) => {
+        const to = parseLiveEvent(message)?.to;
+        if (!to || to.includes(business.id)) send(`data: ${message}\n\n`);
+      });
       // Comments keep proxies from closing a quiet connection.
       const keepAlive = setInterval(() => send(": keep-alive\n\n"), keepAliveMs);
 
