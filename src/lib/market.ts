@@ -1,0 +1,56 @@
+import type { CurrentBusiness } from "./auth";
+import { getDb } from "./db";
+import { lotsNear } from "./geo-index";
+import type { MarketLot } from "./market-filters";
+import { kmPerMile } from "./regions";
+
+/** Radius choices in the buyer's units. */
+export const radiusChoices = [1, 3, 5];
+
+export function maxRadiusKm(unitSystem: "METRIC" | "IMPERIAL") {
+  return Math.max(...radiusChoices) * (unitSystem === "IMPERIAL" ? kmPerMile : 1);
+}
+
+export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketLot[]; serverNow: number }> {
+  const now = new Date();
+  const near = await lotsNear(buyer, maxRadiusKm(buyer.unitSystem));
+  const lots = await getDb().flashLot.findMany({
+    // The index may lag a few seconds; the database decides what is available.
+    where: { id: { in: [...near.keys()] }, status: "AVAILABLE", pickupEnd: { gt: now } },
+    include: { seller: { omit: { passwordHash: true } } },
+  });
+
+  return {
+    serverNow: now.getTime(),
+    lots: lots
+      .map((lot) => {
+        const distance = near.get(lot.id)!;
+        const { seller } = lot;
+        return {
+          id: lot.id,
+          title: lot.title,
+          category: lot.category,
+          photoPath: lot.photoPath,
+          referencePrice: lot.referencePrice.toNumber(),
+          pricing: {
+            mode: lot.priceMode,
+            basePrice: lot.basePrice.toNumber(),
+            minPrice: lot.minPrice?.toNumber() ?? null,
+            publishedAt: lot.publishedAt.getTime(),
+            pickupEnd: lot.pickupEnd.getTime(),
+            currency: lot.currency,
+          },
+          delivers: lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0),
+          distanceKm: distance,
+          seller: {
+            id: seller.id,
+            name: seller.name,
+            country: seller.country,
+            latitude: seller.latitude,
+            longitude: seller.longitude,
+          },
+        };
+      })
+      .sort((a, b) => a.distanceKm - b.distanceKm),
+  };
+}

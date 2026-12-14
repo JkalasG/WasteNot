@@ -291,5 +291,26 @@
       "FLASH": "Flash",
       "LAST_HOUR": "Última hora"
     }
+  },
+  "market": {
+    "all": "Todas",
+    "radius": "Distancia",
+    "maxPrice": "Precio máximo ({currency})",
+    "deliveryOnly": "Solo con envío a mi local",
+    "map": "Mapa",
+    "list": "Lista",
+    "count": "{count, plural, =0 {Sin lotes disponibles} one {# lote disponible} other {# lotes disponibles}}",
+    "tapMarker": "Toca un marcador para ver sus lotes.",
+    "empty": "No hay lotes con estos filtros. Aquí aparecerán solos cuando alguien publique cerca.",
+    "new": "Nuevo",
+    "delivery": "Envío",
+    "back": "← Volver al mercado",
+    "gone": "Este lote ya no está disponible.",
+    "quantity": "Cantidad",
+    "temperature": "Temperatura al publicar",
+    "noneDeclared": "Ninguno declarado",
+    "deliveryFee": "Envían a tu local por {fee}",
+    "pickupOnly": "Solo recojo en el local",
+    "directions": "Cómo llegar"
   }
 }

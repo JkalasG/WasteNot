@@ -291,5 +291,26 @@
       "FLASH": "Flash",
       "LAST_HOUR": "Last chance"
     }
+  },
+  "market": {
+    "all": "All",
+    "radius": "Distance",
+    "maxPrice": "Maximum price ({currency})",
+    "deliveryOnly": "Only with delivery to me",
+    "map": "Map",
+    "list": "List",
+    "count": "{count, plural, =0 {No lots available} one {# lot available} other {# lots available}}",
+    "tapMarker": "Tap a marker to see its lots.",
+    "empty": "No lots match these filters. They will show up here when someone posts nearby.",
+    "new": "New",
+    "delivery": "Delivery",
+    "back": "← Back to the market",
+    "gone": "This lot is no longer available.",
+    "quantity": "Quantity",
+    "temperature": "Temperature when posted",
+    "noneDeclared": "None declared",
+    "deliveryFee": "Delivers to you for {fee}",
+    "pickupOnly": "Pick-up only",
+    "directions": "Get directions"
   }
 }

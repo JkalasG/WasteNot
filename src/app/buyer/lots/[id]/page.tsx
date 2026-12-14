@@ -1,0 +1,127 @@
+import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { LivePrice } from "@/components/LivePrice";
+import { LiveRefresh } from "@/components/LiveRefresh";
+import { requireRole } from "@/lib/auth";
+import { getDb } from "@/lib/db";
+import { distanceKm } from "@/lib/distance";
+import { formatDateTime, formatDistance, formatMoney, formatWeight } from "@/lib/format";
+import { celsiusToFahrenheit } from "@/lib/units";
+
+async function findAvailable(id: string) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const now = new Date();
+  const lot = await getDb().flashLot.findFirst({
+    where: { id, status: "AVAILABLE", pickupEnd: { gt: now } },
+    include: { seller: { omit: { passwordHash: true } } },
+  });
+  return lot && { lot, serverNow: now.getTime() };
+}
+
+export default async function LotPage({ params }: { params: Promise<{ id: string }> }) {
+  const buyer = await requireRole("BUYER");
+  const { id } = await params;
+  const found = await findAvailable(id);
+  const t = await getTranslations();
+  const locale = await getLocale();
+
+  const back = (
+    <Link href="/buyer" className="text-sm font-semibold underline">
+      {t("market.back")}
+    </Link>
+  );
+
+  if (!found) {
+    return (
+      <div className="mx-auto max-w-xl space-y-4">
+        {back}
+        <p role="status" className="notice-warning">
+          {t("market.gone")}
+        </p>
+      </div>
+    );
+  }
+
+  const { lot, serverNow } = found;
+  const { seller } = lot;
+  const distance = distanceKm(buyer, seller);
+  const delivers = lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0);
+  // Times in the zone where the food is; units in the ones the buyer reads.
+  const time = (date: Date) => formatDateTime(date, seller.timezone, locale);
+  const temperature =
+    buyer.unitSystem === "IMPERIAL"
+      ? `${celsiusToFahrenheit(lot.storageTempC.toNumber())} °F`
+      : `${lot.storageTempC.toNumber()} °C`;
+  const amount = lot.unit === "KG" ? "" : `${lot.quantity} ${t(`enums.QuantityUnit.${lot.unit}`).toLowerCase()} · `;
+  const allergens = lot.allergens.map((allergen) => t(`enums.Allergen.${allergen}`)).join(", ");
+
+  const sheet = [
+    [t("market.quantity"), `${amount}${formatWeight(lot.quantityKg.toNumber(), buyer.unitSystem, locale)}`],
+    [t("lot.storage"), t(`enums.StorageType.${lot.storage}`)],
+    [t("market.temperature"), temperature],
+    [t("lot.itemState"), t(`enums.ItemState.${lot.itemState}`)],
+    [t("lot.prepared"), time(lot.preparedAt)],
+    [t("lot.allergens"), allergens || t("market.noneDeclared")],
+    [t("lot.limit"), time(lot.expiresAt)],
+    [t("lot.pickupStart"), time(lot.pickupStart)],
+    [t("lot.pickupEnd"), time(lot.pickupEnd)],
+  ];
+
+  return (
+    <article className="mx-auto max-w-xl space-y-4">
+      <LiveRefresh lotId={lot.id} />
+      {back}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/api/uploads/${lot.photoPath}`} alt={lot.title} className="h-64 w-full rounded-2xl object-cover" />
+      <div>
+        <h1 className="text-2xl font-bold text-forest">{lot.title}</h1>
+        <p className="text-sm">{t(`enums.LotCategory.${lot.category}`)}</p>
+      </div>
+      <LivePrice
+        country={seller.country}
+        serverNow={serverNow}
+        referencePrice={lot.referencePrice.toNumber()}
+        pricing={{
+          mode: lot.priceMode,
+          basePrice: lot.basePrice.toNumber(),
+          minPrice: lot.minPrice?.toNumber() ?? null,
+          publishedAt: lot.publishedAt.getTime(),
+          pickupEnd: lot.pickupEnd.getTime(),
+          currency: lot.currency,
+        }}
+      />
+
+      <section className="card">
+        <h2 className="font-bold text-forest">{t("lot.safety")}</h2>
+        <dl className="mt-2 divide-y divide-forest/10 text-sm">
+          {sheet.map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-4 py-1.5">
+              <dt>{label}</dt>
+              <dd className="text-right font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="card space-y-2 text-sm">
+        <h2 className="text-base font-bold text-forest">{seller.name}</h2>
+        <p>{`${seller.address ?? ""} · ${formatDistance(distance, buyer.unitSystem, locale)}`}</p>
+        <p className="font-semibold">
+          {delivers
+            ? t("market.deliveryFee", {
+                fee: formatMoney(seller.deliveryFee?.toNumber() ?? 0, lot.currency, locale, seller.country),
+              })
+            : t("market.pickupOnly")}
+        </p>
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&destination=${seller.latitude},${seller.longitude}`}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-primary block text-center"
+        >
+          {t("market.directions")}
+        </a>
+      </section>
+    </article>
+  );
+}
