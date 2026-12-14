@@ -98,7 +98,8 @@ export async function renderReceiptPdf(content: Content) {
   y += 56;
   write(content.verifyText, page.margin + 116, 10, bold);
   y -= 16;
-  for (const line of wrap(regular, 8, page.width - page.margin * 2 - 116, content.verifyUrl)) {
+  // Cut without adding spaces: whoever copies the address by hand needs it whole.
+  for (const line of content.verifyUrl.match(/.{1,80}/g) ?? []) {
     write(line, page.margin + 116, 8);
     y -= 11;
   }
