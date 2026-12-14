@@ -154,6 +154,7 @@ model Business {
   taxId           String? @map("tax_id")
   sanitaryLicense String? @map("sanitary_license")
   verified        Boolean @default(false)
+  isDemo          Boolean @default(false) @map("is_demo") // allows one-click login
 
   address   String?
   phone     String?

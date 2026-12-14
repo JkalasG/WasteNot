@@ -15,7 +15,8 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "worker": "tsx --env-file-if-exists=.env src/worker/index.ts"
+    "worker": "tsx --env-file-if-exists=.env src/worker/index.ts",
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.1",
