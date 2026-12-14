@@ -1,0 +1,52 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { canPublish } from "@/lib/access";
+import { requireRole } from "@/lib/auth";
+import { getDb } from "@/lib/db";
+import { parseLot } from "@/lib/lot-schema";
+import type { FieldErrors } from "@/lib/profile-schema";
+import { deleteImage, saveImage } from "@/lib/uploads";
+
+export type PublishState = { errors?: FieldErrors };
+
+export async function publishLot(_: PublishState, formData: FormData): Promise<PublishState> {
+  const seller = await requireRole("SELLER");
+  if (!canPublish(seller)) return { errors: { form: "cannotPublish" } };
+
+  const { data, errors } = parseLot(formData, {
+    now: new Date(),
+    timeZone: seller.timezone,
+    imperial: seller.unitSystem === "IMPERIAL",
+    sellerDelivers: seller.offersDelivery,
+  });
+
+  const photo = formData.get("photo");
+  if (!(photo instanceof File) || photo.size === 0) return { errors: { ...errors, photo: "photoRequired" } };
+  if (errors) return { errors };
+
+  const photoPath = await saveImage(photo);
+  if (!photoPath) return { errors: { photo: "invalidPhoto" } };
+
+  const { price, ...lot } = data;
+  try {
+    await getDb().flashLot.create({
+      data: {
+        ...lot,
+        sellerId: seller.id,
+        currency: seller.currency,
+        basePrice: price,
+        currentPrice: price,
+        photoPath,
+        priceChanges: { create: { newPrice: price, source: "INITIAL" } },
+      },
+    });
+  } catch (error) {
+    await deleteImage(photoPath);
+    throw error;
+  }
+
+  revalidatePath("/seller");
+  redirect("/seller?published=1");
+}

@@ -50,3 +50,19 @@
     @apply rounded-xl border border-amber bg-amber/10 px-4 py-3 text-sm font-medium;
   }
 }
+
+@layer components {
+  /* Radio and checkbox options shown as buttons, quicker to tap than a list. */
+  .chip {
+    @apply flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-forest/25 bg-white px-4 text-center text-sm font-semibold;
+  }
+
+  .chip:has(:checked) {
+    @apply border-forest bg-forest text-white;
+  }
+
+  .chip:has(:focus-visible) {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
