@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireBusiness, requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { isUuid } from "@/lib/ids";
+import { reviewProof, submitProof } from "@/lib/payments";
 import {
   cancelReservation,
   confirmReservation,
@@ -67,5 +68,25 @@ export async function cancel(reservationId: string) {
 export async function reportNoShow(reservationId: string) {
   const seller = await requireRole("SELLER");
   if (isUuid(reservationId)) await markNoShow(seller.id, reservationId);
+  revalidatePath("/reservations", "layout");
+}
+
+export type ProofState = { error?: "invalidFile" | "notAllowed" };
+
+export async function sendProof(reservationId: string, _: ProofState, formData: FormData): Promise<ProofState> {
+  const buyer = await requireRole("BUYER");
+  const file = formData.get("proof");
+  if (!isUuid(reservationId) || !(file instanceof File)) return { error: "invalidFile" };
+
+  const result = await submitProof(buyer.id, reservationId, file);
+  revalidatePath("/reservations", "layout");
+  return result.ok ? {} : { error: result.error };
+}
+
+export async function reviewPayment(reservationId: string, accept: boolean, reason: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(reservationId)) {
+    await reviewProof(seller.id, reservationId, accept === true ? { accept: true } : { accept: false, reason: String(reason) });
+  }
   revalidatePath("/reservations", "layout");
 }

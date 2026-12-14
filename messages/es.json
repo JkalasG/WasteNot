@@ -366,6 +366,35 @@
     "DELIVERY_ACCEPTED": "{name} aceptó enviarte «{title}».",
     "DELIVERY_REJECTED": "{name} no puede enviar «{title}». La reserva quedó sin efecto.",
     "RESERVATION_CANCELLED": "{name} canceló la reserva de «{title}».",
-    "NO_SHOW": "{name} indicó que no recogiste «{title}»."
+    "NO_SHOW": "{name} indicó que no recogiste «{title}».",
+    "PAYMENT_SENT": "{name} envió el comprobante de pago de «{title}».",
+    "PAYMENT_CONFIRMED": "{name} confirmó tu pago de «{title}».",
+    "PAYMENT_REJECTED": "{name} rechazó tu comprobante de «{title}». Revisa el motivo."
+  },
+  "payment": {
+    "title": "Pago",
+    "choose": "Elegir foto o PDF del comprobante",
+    "formats": "JPG, PNG o PDF de hasta 3 MB",
+    "send": "Enviar comprobante",
+    "sending": "Enviando…",
+    "howTo": "Paga {total} al vendedor y carga aquí el comprobante:",
+    "noInstructions": "El vendedor no publicó instrucciones de pago. Contáctalo.",
+    "noMoney": "WasteNot no cobra ni mueve dinero.",
+    "afterAccept": "Podrás pagar cuando el vendedor acepte el envío.",
+    "donation": "Es una donación: no hay nada que pagar.",
+    "waitingBuyer": "Esperando el comprobante del comprador.",
+    "waitingSeller": "El vendedor está revisando tu comprobante.",
+    "checkBank": "Antes de confirmar, verifica en tu banco que el dinero llegó. El sistema no puede saber si un comprobante es auténtico.",
+    "view": "Ver comprobante",
+    "confirm": "Confirmar pago",
+    "reject": "Rechazar comprobante",
+    "reason": "Motivo del rechazo",
+    "back": "Volver",
+    "rejectedBecause": "Comprobante rechazado: {reason}",
+    "refunds": "Si ya hubo un pago y se cancela, la devolución se coordina directamente entre ustedes.",
+    "errors": {
+      "invalidFile": "Sube una foto o un PDF de hasta 3 MB.",
+      "notAllowed": "Ahora no se puede cargar un comprobante en esta reserva."
+    }
   }
 }

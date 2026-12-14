@@ -172,6 +172,7 @@ export async function confirmReservation(
         currency: lot.currency,
         agreedPrice: lot.lockedPrice!,
         deliveryFee,
+        paymentStatus: lot.lockedPrice!.toNumber() + deliveryFee > 0 ? "PENDING" : "NOT_REQUIRED",
         status: delivery ? "PENDING_SELLER" : "CONFIRMED",
         confirmedAt: delivery ? null : now,
         pickupAt,

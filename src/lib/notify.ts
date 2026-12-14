@@ -9,7 +9,10 @@ export type NotificationType =
   | "DELIVERY_ACCEPTED"
   | "DELIVERY_REJECTED"
   | "RESERVATION_CANCELLED"
-  | "NO_SHOW";
+  | "NO_SHOW"
+  | "PAYMENT_SENT"
+  | "PAYMENT_CONFIRMED"
+  | "PAYMENT_REJECTED";
 
 export type NotificationParams = { title: string; name: string; reservationId: string };
 

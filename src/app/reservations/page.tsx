@@ -44,6 +44,8 @@ export default async function ReservationsPage() {
                 <span className="mt-1 flex justify-between gap-3 text-xs">
                   <span className="rounded-full bg-forest/10 px-2 py-0.5 font-semibold">
                     {t(`enums.ReservationStatus.${reservation.status}`)}
+                    {["PENDING_SELLER", "CONFIRMED"].includes(reservation.status) &&
+                      ` · ${t(`enums.PaymentStatus.${reservation.paymentStatus}`)}`}
                   </span>
                   <span>{formatDateTime(reservation.createdAt, lot.seller.timezone, locale)}</span>
                 </span>

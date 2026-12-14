@@ -366,6 +366,35 @@
     "DELIVERY_ACCEPTED": "{name} accepted to deliver “{title}”.",
     "DELIVERY_REJECTED": "{name} cannot deliver “{title}”. The reservation was dropped.",
     "RESERVATION_CANCELLED": "{name} cancelled the reservation of “{title}”.",
-    "NO_SHOW": "{name} reported that you did not pick up “{title}”."
+    "NO_SHOW": "{name} reported that you did not pick up “{title}”.",
+    "PAYMENT_SENT": "{name} sent the payment proof for “{title}”.",
+    "PAYMENT_CONFIRMED": "{name} confirmed your payment for “{title}”.",
+    "PAYMENT_REJECTED": "{name} rejected your proof for “{title}”. Check the reason."
+  },
+  "payment": {
+    "title": "Payment",
+    "choose": "Choose a photo or PDF of the proof",
+    "formats": "JPG, PNG or PDF up to 3 MB",
+    "send": "Send proof",
+    "sending": "Sending…",
+    "howTo": "Pay {total} to the seller and upload the proof here:",
+    "noInstructions": "The seller published no payment instructions. Contact them.",
+    "noMoney": "WasteNot neither charges nor moves money.",
+    "afterAccept": "You can pay once the seller accepts the delivery.",
+    "donation": "This is a donation: there is nothing to pay.",
+    "waitingBuyer": "Waiting for the buyer’s proof.",
+    "waitingSeller": "The seller is checking your proof.",
+    "checkBank": "Before confirming, check in your bank that the money arrived. The system cannot tell whether a proof is genuine.",
+    "view": "View proof",
+    "confirm": "Confirm payment",
+    "reject": "Reject proof",
+    "reason": "Reason for rejecting",
+    "back": "Back",
+    "rejectedBecause": "Proof rejected: {reason}",
+    "refunds": "If a payment was made and this is cancelled, arrange the refund directly between you.",
+    "errors": {
+      "invalidFile": "Upload a photo or a PDF up to 3 MB.",
+      "notAllowed": "A proof cannot be uploaded for this reservation now."
+    }
   }
 }

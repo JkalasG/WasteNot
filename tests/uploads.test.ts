@@ -3,7 +3,7 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { detectImage, readImage, saveImage } from "../src/lib/uploads";
+import { detectImage, readImage, readProof, saveImage, saveProof } from "../src/lib/uploads";
 
 const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
 let folder = "";
@@ -30,4 +30,15 @@ test("other files, huge files and foreign paths are rejected", async () => {
   assert.equal(await saveImage(new File([jpeg, new Uint8Array(4 * 1024 * 1024)], "big.jpg")), null);
   assert.equal(await readImage("../.env"), null);
   assert.equal((await readdir(folder)).length, 1);
+});
+
+test("a payment proof can be a PDF and the photo route cannot reach it", async () => {
+  const proof = await saveProof(new File(["%PDF-1.4 test"], "bank.pdf"));
+  assert.equal(proof!.type, "application/pdf");
+  assert.equal((await readProof(proof!.name))!.type, "application/pdf");
+  assert.equal(await readImage(proof!.name), null);
+  assert.equal(await readImage(`proofs/${proof!.name}`), null);
+
+  const picture = await saveProof(new File([jpeg], "bank.jpg"));
+  assert.equal(await readImage(picture!.name), null);
 });

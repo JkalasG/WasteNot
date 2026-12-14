@@ -8,6 +8,7 @@ import { formatDateTime, formatMoney } from "@/lib/format";
 import { isUuid } from "@/lib/ids";
 import { answerDelivery, cancel, reportNoShow } from "../actions";
 import { LiveList } from "../LiveList";
+import { PaymentSection } from "./PaymentSection";
 
 /** Only the two parties of a reservation can open it. */
 async function findMine(id: string, businessId: string) {
@@ -15,7 +16,11 @@ async function findMine(id: string, businessId: string) {
   const contact = { select: { id: true, name: true, phone: true, address: true, latitude: true, longitude: true } } as const;
   const reservation = await getDb().reservation.findFirst({
     where: { id, OR: [{ buyerId: businessId }, { lot: { sellerId: businessId } }] },
-    include: { buyer: contact, lot: { include: { seller: { omit: { passwordHash: true } } } } },
+    include: {
+      buyer: contact,
+      lot: { include: { seller: { omit: { passwordHash: true } } } },
+      paymentProofs: { orderBy: { uploadedAt: "desc" }, take: 1 },
+    },
   });
   return reservation && { reservation, windowClosed: reservation.lot.pickupEnd <= new Date() };
 }
@@ -68,6 +73,16 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
         ))}
       </dl>
 
+      {(open || reservation.paymentProofs.length > 0) && (
+        <PaymentSection
+          reservation={reservation}
+          proof={reservation.paymentProofs[0] ?? null}
+          selling={selling}
+          total={money(price + fee)}
+          instructions={seller.paymentInstructions}
+        />
+      )}
+
       <section className="card space-y-1 text-sm">
         <h2 className="font-bold text-forest">{t(selling ? "reservation.buyer" : "reservation.seller")}</h2>
         <p className="font-semibold">{other.name}</p>
@@ -88,6 +103,10 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
           </a>
         )}
       </section>
+
+      {open && ["IN_REVIEW", "CONFIRMED"].includes(reservation.paymentStatus) && (
+        <p className="text-xs">{t("payment.refunds")}</p>
+      )}
 
       {open && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
