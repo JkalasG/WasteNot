@@ -14,16 +14,20 @@
     "test": "tsx --test tests/*.test.ts",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "worker": "tsx --env-file-if-exists=.env src/worker/index.ts"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.1",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "ioredis": "6.2.0",
     "next": "16.5.1",
     "next-intl": "4.17.3",
+    "prisma": "7.10.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tsx": "4.23.16"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -32,9 +36,12 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
-    "prisma": "7.10.1",
     "tailwindcss": "4.3.5",
-    "tsx": "4.23.16",
     "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "@parcel/watcher": false,
+    "@swc/core": false
   }
 }
