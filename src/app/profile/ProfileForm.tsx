@@ -28,17 +28,22 @@ export type ProfileValues = {
   noSaleAlertsEnabled: boolean;
   noSaleAlertPercents: number[];
   wasteBaselineKgWeek: number | null;
+  alertRadiusKm: number;
 };
 
 type Props = {
   initial: ProfileValues;
   isSeller: boolean;
+  isBuyer: boolean;
   countries: Option[];
   currencies: Option[];
   timezones: string[];
 };
 
-export function ProfileForm({ initial, isSeller, countries, currencies, timezones }: Props) {
+/** Alert radius options, in the buyer's own units. */
+const alertChoices = [1, 3, 5];
+
+export function ProfileForm({ initial, isSeller, isBuyer, countries, currencies, timezones }: Props) {
   const t = useTranslations();
   const [state, formAction, pending] = useActionState<ProfileState, FormData>(saveProfile, {});
   const [position, setPosition] = useState({ latitude: initial.latitude, longitude: initial.longitude });
@@ -147,6 +152,33 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
           </select>,
         )}
       </fieldset>
+
+      {isBuyer && (
+        <fieldset className="card space-y-2">
+          <legend className="sr-only">{t("profile.alertRadius")}</legend>
+          {field(
+            "alertRadiusKm",
+            t("profile.alertRadius"),
+            <select
+              name="alertRadiusKm"
+              // The stored value is in km; a new list when the units change.
+              key={units}
+              defaultValue={String(
+                alertChoices.map((choice) => Number((choice * perUnit).toFixed(3))).find((km) => km >= initial.alertRadiusKm - 0.01) ??
+                  Number((5 * perUnit).toFixed(3)),
+              )}
+              className="field"
+            >
+              {alertChoices.map((choice) => (
+                <option key={choice} value={String(Number((choice * perUnit).toFixed(3)))}>
+                  {`${choice} ${units === "IMPERIAL" ? "mi" : "km"}`}
+                </option>
+              ))}
+            </select>,
+          )}
+          <p className="text-xs">{t("profile.alertRadiusHint")}</p>
+        </fieldset>
+      )}
 
       {isSeller && (
         <fieldset className="card space-y-4">

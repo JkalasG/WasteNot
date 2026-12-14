@@ -6,12 +6,12 @@
 import type { LotCategory } from "@/generated/prisma/enums";
 import { getDb } from "./db";
 import { distanceKm } from "./distance";
-import { matchScore, matchThreshold } from "./matching";
+import { matchScore, matchThreshold, typeAffinity } from "./matching";
 import { notifyOnce, type MatchParams } from "./notify";
 
 const freshMs = 3_600_000;
 const recentChangeMs = 10 * 60_000;
-/** Smaller drops, such as the steady ones of automatic pricing, are not news. */
+/** Smaller drops are not news. */
 export const minimumDrop = 0.1;
 
 type Lot = {
@@ -29,7 +29,14 @@ async function loadBuyers() {
   const [buyers, purchases] = await Promise.all([
     db.business.findMany({
       where: { role: "BUYER", verified: true },
-      select: { id: true, latitude: true, longitude: true, favorites: { select: { sellerId: true } } },
+      select: {
+        id: true,
+        type: true,
+        latitude: true,
+        longitude: true,
+        alertRadiusKm: true,
+        favorites: { select: { sellerId: true } },
+      },
     }),
     db.reservation.findMany({
       where: { status: { notIn: ["CANCELLED", "REJECTED", "NO_SHOW"] } },
@@ -60,6 +67,8 @@ async function tell(
       purchasesOfCategory: buyer.history.filter((each) => each.category === lot.category).length,
       boughtFromSeller: buyer.history.some((each) => each.sellerId === lot.sellerId),
       msLeft: lot.pickupEnd.getTime() - now.getTime(),
+      radiusKm: buyer.alertRadiusKm,
+      suitsType: typeAffinity[buyer.type].includes(lot.category),
     });
     if (!follows && match.score < matchThreshold) continue;
 
@@ -88,7 +97,7 @@ export async function sendBuyerAlerts(now: Date) {
     db.priceChange.findMany({
       where: {
         createdAt: { gt: new Date(now.getTime() - recentChangeMs) },
-        source: { in: ["MANUAL", "SCHEDULED", "PROMO", "SUGGESTION"] },
+        source: { in: ["MANUAL", "AUTO", "SCHEDULED", "PROMO", "SUGGESTION"] },
         lot: onSale,
       },
       include: { lot: { include: { seller: true } } },

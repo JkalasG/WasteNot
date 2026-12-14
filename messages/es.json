@@ -239,7 +239,9 @@
     "noSaleSecond": "Segundo aviso (%)",
     "alertsHint": "Porcentaje del tiempo entre que publicas y cierra el recojo. 50 es la mitad.",
     "baseline": "Comida que solías botar por semana ({unit}, opcional)",
-    "baselineHint": "Sirve para mostrar cuánto de tu merma habitual estás rescatando."
+    "baselineHint": "Sirve para mostrar cuánto de tu merma habitual estás rescatando.",
+    "alertRadius": "Avisarme de lotes a no más de",
+    "alertRadiusHint": "De los vendedores que sigues te avisamos siempre."
   },
   "lot": {
     "newTitle": "Publicar un lote",
@@ -411,7 +413,8 @@
       "near": "muy cerca",
       "often": "lo compras seguido",
       "urgent": "cierra pronto",
-      "known": "ya le compraste"
+      "known": "ya le compraste",
+      "kind": "va con tu tipo de cocina"
     }
   },
   "payment": {

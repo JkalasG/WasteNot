@@ -239,7 +239,9 @@
     "noSaleSecond": "Second alert (%)",
     "alertsHint": "Share of the time between publishing and pickup closing. 50 is halfway.",
     "baseline": "Food you used to throw away per week ({unit}, optional)",
-    "baselineHint": "Used to show how much of your usual waste you are rescuing."
+    "baselineHint": "Used to show how much of your usual waste you are rescuing.",
+    "alertRadius": "Tell me about lots no farther than",
+    "alertRadiusHint": "Sellers you follow are always announced."
   },
   "lot": {
     "newTitle": "Post a lot",
@@ -411,7 +413,8 @@
       "near": "very close",
       "often": "you buy this often",
       "urgent": "closing soon",
-      "known": "you have bought from them"
+      "known": "you have bought from them",
+      "kind": "suits your kind of kitchen"
     }
   },
   "payment": {

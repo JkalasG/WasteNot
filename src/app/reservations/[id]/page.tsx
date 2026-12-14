@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ConfirmButton } from "@/components/ConfirmButton";
+import { Reputation } from "@/components/Reputation";
 import { requireBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { maxNoteLength, needsTemperature } from "@/lib/handover";
 import { isUuid } from "@/lib/ids";
 import { isPaid } from "@/lib/payments";
+import { reputationOf } from "@/lib/ratings";
 import { celsiusToFahrenheit } from "@/lib/units";
 import { answerDelivery, cancel, reportNoShow, sendDelivery } from "../actions";
 import { LiveList } from "../LiveList";
@@ -57,6 +59,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   const time = (date: Date) => formatDateTime(date, seller.timezone, locale);
   const price = reservation.agreedPrice.toNumber();
   const fee = reservation.deliveryFee.toNumber();
+
+  const reputation = (await reputationOf([other.id])).get(other.id);
 
   const rows = [
     ...(reservation.isDonation ? [[t("donation.type"), t("donation.label")]] : []),
@@ -170,6 +174,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
       <section className="card space-y-1 text-sm">
         <h2 className="font-bold text-forest">{t(selling ? "reservation.buyer" : "reservation.seller")}</h2>
         <p className="font-semibold">{other.name}</p>
+        {reputation && <Reputation score={reputation} />}
         {other.address && <p>{other.address}</p>}
         {other.phone && (
           <a href={`tel:${other.phone}`} className="underline">

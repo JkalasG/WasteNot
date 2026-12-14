@@ -171,6 +171,9 @@ model Business {
   noSaleAlertsEnabled Boolean @default(true) @map("no_sale_alerts_enabled")
   noSaleAlertPercents Int[]   @default([50, 80]) @map("no_sale_alert_percents")
 
+  // Buyers only: how far a lot may be to be told about it.
+  alertRadiusKm Float @default(5) @map("alert_radius_km")
+
   // What a seller says it used to throw away, to compare against what it rescues.
   wasteBaselineKgWeek Decimal? @map("waste_baseline_kg_week") @db.Decimal(10, 1)
 

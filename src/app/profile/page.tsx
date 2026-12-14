@@ -37,6 +37,7 @@ export default async function ProfilePage() {
         // A new account means a new form, not the previous one's state.
         key={business.id}
         isSeller={business.role === "SELLER"}
+        isBuyer={business.role === "BUYER"}
         countries={options(countries, "region")}
         currencies={options(currencies, "currency")}
         timezones={zones.includes(business.timezone) ? zones : [business.timezone, ...zones]}
@@ -55,6 +56,7 @@ export default async function ProfilePage() {
           offersDelivery: business.offersDelivery,
           deliveryRadiusKm: business.deliveryRadiusKm,
           deliveryFee: business.deliveryFee?.toNumber() ?? null,
+          alertRadiusKm: business.alertRadiusKm,
           wasteBaselineKgWeek: business.wasteBaselineKgWeek?.toNumber() ?? null,
           noSaleAlertsEnabled: business.noSaleAlertsEnabled,
           noSaleAlertPercents: business.noSaleAlertPercents,

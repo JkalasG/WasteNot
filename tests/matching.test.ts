@@ -19,3 +19,10 @@ test("too far is never a match", () => {
   const far = matchScore({ distanceKm: maxMatchKm + 1, purchases: 5, purchasesOfCategory: 5, boughtFromSeller: true, msLeft: 0 });
   assert.deepEqual(far, { score: 0, reasons: [] });
 });
+
+test("its kind of kitchen counts before any purchase, inside the chosen radius", () => {
+  const suited = matchScore({ ...stranger, suitsType: true });
+  assert.ok(suited.score >= matchThreshold);
+  assert.deepEqual(suited.reasons, ["kind"]);
+  assert.equal(matchScore({ ...stranger, suitsType: true, radiusKm: 1 }).score, 0);
+});

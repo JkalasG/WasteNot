@@ -44,6 +44,9 @@ const selling = {
     .optional(),
 };
 
+/** Buyer only: how far a lot may be to raise an alert. */
+const buying = common.extend({ alertRadiusKm: number(0.5, 10, "radiusRange").optional() });
+
 const noDelivery = common.extend({
   ...selling,
   offersDelivery: z.literal(false),
@@ -72,7 +75,7 @@ export function parseProfile(input: Record<string, unknown>, isSeller: boolean) 
         }
       : { noSaleAlertsEnabled: undefined, noSaleAlertPercents: undefined };
   const values = { ...input, ...alerts, offersDelivery: input.offersDelivery === "on" };
-  const result = (isSeller ? sellerSchema : common).safeParse(values);
+  const result = (isSeller ? sellerSchema : buying).safeParse(values);
   if (result.success) return { data: result.data, errors: null };
 
   const errors: FieldErrors = {};
