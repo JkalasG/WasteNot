@@ -5,6 +5,7 @@ coverage/
 *.log
 *.tsbuildinfo
 next-env.d.ts
+docs/
 
 # secrets
 .env
