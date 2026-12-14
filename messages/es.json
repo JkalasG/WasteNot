@@ -479,6 +479,7 @@
     "openCheck": "Abrir verificación",
     "scanToCheck": "Escanea para comprobar que es auténtica",
     "valid": "✓ Nota auténtica, emitida por WasteNot.",
-    "invalid": "Este enlace no corresponde a ninguna nota emitida por WasteNot."
+    "invalid": "Este enlace no corresponde a ninguna nota emitida por WasteNot.",
+    "qrAlt": "Código QR de verificación"
   }
 }

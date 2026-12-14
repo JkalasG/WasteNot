@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import QRCode from "qrcode";
 import { requireBusiness } from "@/lib/auth";
 import { baseUrl } from "@/lib/base-url";
 import { describeReceipt, receiptNumber } from "@/lib/receipt";
@@ -16,6 +17,8 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
   const locale = await getLocale();
   const { sections } = describeReceipt(t, locale, receipt.snapshot);
   const number = receiptNumber(receipt.number);
+  const checkUrl = `${await baseUrl()}/verify/${receipt.verificationToken}`;
+  const qr = await QRCode.toDataURL(checkUrl, { margin: 1, width: 320 });
 
   return (
     <article className="mx-auto max-w-xl space-y-4">
@@ -41,10 +44,16 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
         </section>
       ))}
 
+      <figure className="card text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={qr} alt={t("receipt.qrAlt")} className="mx-auto size-40" />
+        <figcaption className="text-sm font-semibold">{t("receipt.scanToCheck")}</figcaption>
+      </figure>
+
       <a href={`/api/receipts/${receipt.id}/pdf`} className="btn-primary block text-center">
         {t("receipt.download")}
       </a>
-      <ShareReceipt url={`${await baseUrl()}/verify/${receipt.verificationToken}`} title={`${t("receipt.title")} ${number}`} />
+      <ShareReceipt url={checkUrl} title={`${t("receipt.title")} ${number}`} />
     </article>
   );
 }

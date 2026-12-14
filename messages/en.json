@@ -479,6 +479,7 @@
     "openCheck": "Open verification",
     "scanToCheck": "Scan to check it is genuine",
     "valid": "✓ Genuine note, issued by WasteNot.",
-    "invalid": "This link matches no note issued by WasteNot."
+    "invalid": "This link matches no note issued by WasteNot.",
+    "qrAlt": "Verification QR code"
   }
 }
