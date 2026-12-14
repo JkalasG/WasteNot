@@ -673,6 +673,7 @@
     "hint": "Get alerts even with the app closed.",
     "denied": "The browser blocked the alerts. Allow them in the site settings.",
     "failed": "They could not be turned on. Try again.",
-    "unsupported": "Device alerts need a compatible browser and a secure connection (HTTPS). On iPhone, add the app to the home screen first."
+    "unsupported": "Device alerts need a compatible browser and a secure connection (HTTPS). On iPhone, add the app to the home screen first.",
+    "activating": "Turning on…"
   }
 }

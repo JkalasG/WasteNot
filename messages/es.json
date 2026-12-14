@@ -673,6 +673,7 @@
     "hint": "Recibe los avisos aunque la app esté cerrada.",
     "denied": "El navegador bloqueó los avisos. Permítelos en los ajustes del sitio.",
     "failed": "No se pudieron activar. Inténtalo de nuevo.",
-    "unsupported": "Los avisos al dispositivo necesitan un navegador compatible y una conexión segura (HTTPS). En iPhone, agrega primero la app a la pantalla de inicio."
+    "unsupported": "Los avisos al dispositivo necesitan un navegador compatible y una conexión segura (HTTPS). En iPhone, agrega primero la app a la pantalla de inicio.",
+    "activating": "Activando…"
   }
 }

@@ -56,7 +56,7 @@ export function PushToggle({ publicKey, active }: { publicKey: string; active: b
     <div className="card space-y-2 !p-4 text-sm">
       {active && <p className="font-semibold text-forest">{t("active")}</p>}
       <button type="button" className={active ? "py-1 underline" : "btn-primary"} disabled={pending} onClick={active ? deactivate : activate}>
-        {active ? t("deactivate") : t("activate")}
+        {t(active ? "deactivate" : pending ? "activating" : "activate")}
       </button>
       {!active && <p>{t("hint")}</p>}
       {error && (
