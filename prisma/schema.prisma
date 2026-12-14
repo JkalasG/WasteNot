@@ -1,0 +1,412 @@
+// Money: Decimal(12,2) in the seller's currency. Dates: timestamptz (UTC).
+// Weights and distances are stored in metric units.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  SELLER
+  BUYER
+  ADMIN
+}
+
+enum BusinessType {
+  RESTAURANT
+  BAKERY
+  CAFE
+  HOTEL
+  DINER
+  CATERING
+  DARK_KITCHEN
+  COMMUNITY_KITCHEN
+  DISTRIBUTOR
+}
+
+enum Language {
+  es
+  en
+}
+
+enum UnitSystem {
+  METRIC
+  IMPERIAL
+}
+
+enum LotCategory {
+  VEGETABLES
+  PROTEINS
+  DAIRY
+  BAKERY
+  PREPARED_BASES
+}
+
+enum QuantityUnit {
+  KG
+  LITER
+  UNIT
+}
+
+enum ItemState {
+  RAW
+  PRE_PREPARED
+  FACTORY_SEALED
+}
+
+enum StorageType {
+  REFRIGERATED
+  FROZEN
+  AMBIENT
+}
+
+enum Allergen {
+  GLUTEN
+  MILK
+  EGGS
+  FISH
+  SHELLFISH
+  TREE_NUTS
+  PEANUTS
+  SOY
+  SESAME
+}
+
+enum PriceMode {
+  MANUAL
+  AUTO
+}
+
+enum LotStatus {
+  AVAILABLE
+  LOCKED
+  RESERVED
+  COMPLETED
+  EXPIRED
+}
+
+enum FulfillmentMethod {
+  PICKUP
+  DELIVERY
+}
+
+enum ReservationStatus {
+  PENDING_SELLER
+  CONFIRMED
+  IN_TRANSIT
+  COMPLETED
+  REJECTED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  IN_REVIEW
+  CONFIRMED
+  REJECTED
+  NOT_REQUIRED
+}
+
+enum ScheduledPriceKind {
+  CHANGE
+  PROMO
+}
+
+enum ScheduledPriceStatus {
+  PENDING
+  ACTIVE
+  DONE
+  CANCELLED
+}
+
+enum PriceChangeSource {
+  INITIAL
+  MANUAL
+  AUTO
+  SCHEDULED
+  PROMO
+  SUGGESTION
+}
+
+// ──────────────────────────── Businesses ────────────────────────────
+
+model Business {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  type         BusinessType
+  role         Role
+  email        String       @unique
+  passwordHash String       @map("password_hash")
+
+  language   Language   @default(en)
+  country    String     @db.Char(2) // ISO 3166-1 alpha-2
+  currency   String     @db.Char(3) // ISO 4217
+  timezone   String // IANA, e.g. America/La_Paz
+  unitSystem UnitSystem @default(METRIC) @map("unit_system")
+
+  taxId           String? @map("tax_id")
+  sanitaryLicense String? @map("sanitary_license")
+  verified        Boolean @default(false)
+
+  address   String?
+  phone     String?
+  latitude  Float
+  longitude Float
+
+  paymentInstructions String?  @map("payment_instructions")
+  offersDelivery      Boolean  @default(false) @map("offers_delivery")
+  deliveryRadiusKm    Float?   @map("delivery_radius_km")
+  deliveryFee         Decimal? @map("delivery_fee") @db.Decimal(12, 2)
+
+  // "No sales yet" alerts: moments as % of the publication → pickup end window.
+  noSaleAlertsEnabled Boolean @default(true) @map("no_sale_alerts_enabled")
+  noSaleAlertPercents Int[]   @default([50, 80]) @map("no_sale_alert_percents")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  lots            FlashLot[]
+  reservations    Reservation[]
+  notifications   Notification[]
+  ratingsGiven    Rating[]       @relation("ratingsGiven")
+  ratingsReceived Rating[]       @relation("ratingsReceived")
+  favorites       Favorite[]     @relation("favoritesOfBuyer")
+  followers       Favorite[]     @relation("followersOfSeller")
+
+  @@map("businesses")
+}
+
+model Favorite {
+  buyerId   String   @map("buyer_id") @db.Uuid
+  sellerId  String   @map("seller_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  buyer  Business @relation("favoritesOfBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  seller Business @relation("followersOfSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@id([buyerId, sellerId])
+  @@index([sellerId])
+  @@map("favorites")
+}
+
+// ──────────────────────────── Flash lots ────────────────────────────
+
+model FlashLot {
+  id       String      @id @default(uuid()) @db.Uuid
+  sellerId String      @map("seller_id") @db.Uuid
+  title    String
+  category LotCategory
+
+  quantity   Decimal      @db.Decimal(10, 3)
+  unit       QuantityUnit
+  quantityKg Decimal      @map("quantity_kg") @db.Decimal(10, 3)
+
+  currency       String    @db.Char(3)
+  referencePrice Decimal   @map("reference_price") @db.Decimal(12, 2)
+  suggestedPrice Decimal?  @map("suggested_price") @db.Decimal(12, 2)
+  basePrice      Decimal   @map("base_price") @db.Decimal(12, 2)
+  currentPrice   Decimal   @map("current_price") @db.Decimal(12, 2)
+  minPrice       Decimal?  @map("min_price") @db.Decimal(12, 2) // AUTO mode only
+  priceMode      PriceMode @default(MANUAL) @map("price_mode")
+
+  photoPath    String      @map("photo_path")
+  itemState    ItemState   @map("item_state")
+  storage      StorageType
+  storageTempC Decimal     @map("storage_temp_c") @db.Decimal(4, 1)
+  allergens    Allergen[]
+
+  preparedAt  DateTime @map("prepared_at") @db.Timestamptz(3)
+  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz(3)
+  pickupStart DateTime @map("pickup_start") @db.Timestamptz(3)
+  pickupEnd   DateTime @map("pickup_end") @db.Timestamptz(3)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+
+  offersDelivery  Boolean   @default(false) @map("offers_delivery")
+  donationAllowed Boolean   @default(false) @map("donation_allowed")
+  donatedAt       DateTime? @map("donated_at") @db.Timestamptz(3) // set = now a donation
+
+  status LotStatus @default(AVAILABLE)
+
+  seller          Business         @relation(fields: [sellerId], references: [id])
+  reservations    Reservation[]
+  priceChanges    PriceChange[]
+  scheduledPrices ScheduledPrice[]
+
+  @@index([status, pickupEnd])
+  @@index([sellerId, publishedAt])
+  @@map("flash_lots")
+}
+
+model PriceChange {
+  id        String            @id @default(uuid()) @db.Uuid
+  lotId     String            @map("lot_id") @db.Uuid
+  oldPrice  Decimal?          @map("old_price") @db.Decimal(12, 2)
+  newPrice  Decimal           @map("new_price") @db.Decimal(12, 2)
+  source    PriceChangeSource
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  lot FlashLot @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  @@index([lotId, createdAt])
+  @@map("price_changes")
+}
+
+model ScheduledPrice {
+  id        String               @id @default(uuid()) @db.Uuid
+  lotId     String               @map("lot_id") @db.Uuid
+  kind      ScheduledPriceKind
+  startsAt  DateTime             @map("starts_at") @db.Timestamptz(3)
+  endsAt    DateTime?            @map("ends_at") @db.Timestamptz(3) // promos only
+  price     Decimal              @db.Decimal(12, 2)
+  status    ScheduledPriceStatus @default(PENDING)
+  createdAt DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  lot FlashLot @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  @@index([status, startsAt])
+  @@index([lotId])
+  @@map("scheduled_prices")
+}
+
+// ─────────────────────────── Reservations ───────────────────────────
+
+model Reservation {
+  id      String @id @default(uuid()) @db.Uuid
+  lotId   String @map("lot_id") @db.Uuid
+  buyerId String @map("buyer_id") @db.Uuid
+
+  method      FulfillmentMethod
+  currency    String            @db.Char(3)
+  agreedPrice Decimal           @map("agreed_price") @db.Decimal(12, 2)
+  deliveryFee Decimal           @default(0) @map("delivery_fee") @db.Decimal(12, 2)
+  isDonation  Boolean           @default(false) @map("is_donation")
+
+  status        ReservationStatus @default(CONFIRMED)
+  paymentStatus PaymentStatus     @default(PENDING) @map("payment_status")
+
+  qrToken   String @unique @map("qr_token")
+  shortCode String @map("short_code")
+
+  pickupAt      DateTime? @map("pickup_at") @db.Timestamptz(3)
+  handoverTempC Decimal?  @map("handover_temp_c") @db.Decimal(4, 1)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  confirmedAt   DateTime? @map("confirmed_at") @db.Timestamptz(3)
+  pickedUpAt    DateTime? @map("picked_up_at") @db.Timestamptz(3)
+
+  lot            FlashLot        @relation(fields: [lotId], references: [id])
+  buyer          Business        @relation(fields: [buyerId], references: [id])
+  paymentProofs  PaymentProof[]
+  receipt        Receipt?
+  receptionCheck ReceptionCheck?
+  ratings        Rating[]
+  impactLog      ImpactLog?
+
+  @@index([lotId])
+  @@index([buyerId, createdAt])
+  @@map("reservations")
+}
+
+/// File uploaded by the buyer. The system never moves money.
+model PaymentProof {
+  id              String        @id @default(uuid()) @db.Uuid
+  reservationId   String        @map("reservation_id") @db.Uuid
+  filePath        String        @map("file_path")
+  mimeType        String        @map("mime_type")
+  status          PaymentStatus @default(IN_REVIEW)
+  rejectionReason String?       @map("rejection_reason")
+  uploadedAt      DateTime      @default(now()) @map("uploaded_at") @db.Timestamptz(3)
+  reviewedAt      DateTime?     @map("reviewed_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@index([reservationId])
+  @@map("payment_proofs")
+}
+
+/// Purchase note issued on handover. `snapshot` never changes afterwards.
+model Receipt {
+  id                String   @id @default(uuid()) @db.Uuid
+  reservationId     String   @unique @map("reservation_id") @db.Uuid
+  number            Int      @unique @default(autoincrement())
+  verificationToken String   @unique @map("verification_token")
+  snapshot          Json
+  issuedAt          DateTime @default(now()) @map("issued_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+
+  @@map("receipts")
+}
+
+model ReceptionCheck {
+  reservationId String   @id @map("reservation_id") @db.Uuid
+  weightOk      Boolean  @map("weight_ok")
+  conditionOk   Boolean  @map("condition_ok")
+  note          String?
+  photoPath     String?  @map("photo_path")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@map("reception_checks")
+}
+
+/// Scores from 1 to 5, one per participant and exchange.
+model Rating {
+  id             String   @id @default(uuid()) @db.Uuid
+  reservationId  String   @map("reservation_id") @db.Uuid
+  raterId        String   @map("rater_id") @db.Uuid
+  rateeId        String   @map("ratee_id") @db.Uuid
+  weightAccuracy Int      @map("weight_accuracy")
+  sanitaryState  Int      @map("sanitary_state")
+  punctuality    Int
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  rater       Business    @relation("ratingsGiven", fields: [raterId], references: [id])
+  ratee       Business    @relation("ratingsReceived", fields: [rateeId], references: [id])
+
+  @@unique([reservationId, raterId])
+  @@index([rateeId])
+  @@map("ratings")
+}
+
+// ──────────────────────── Impact and alerts ─────────────────────────
+
+model ImpactLog {
+  id              String   @id @default(uuid()) @db.Uuid
+  reservationId   String   @unique @map("reservation_id") @db.Uuid
+  foodSavedKg     Decimal  @map("food_saved_kg") @db.Decimal(10, 3)
+  co2AvoidedKg    Decimal  @map("co2_avoided_kg") @db.Decimal(10, 3)
+  currency        String   @db.Char(3)
+  sellerRecovered Decimal  @map("seller_recovered_amount") @db.Decimal(12, 2)
+  buyerSaved      Decimal  @map("buyer_saved_amount") @db.Decimal(12, 2)
+  donated         Boolean  @default(false)
+  recordedAt      DateTime @default(now()) @map("recorded_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+
+  @@map("impact_logs")
+}
+
+/// `type` + `params` are translated when shown, in the reader's language.
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  businessId String    @map("business_id") @db.Uuid
+  type       String
+  params     Json      @default("{}")
+  lotId      String?   @map("lot_id") @db.Uuid
+  dedupeKey  String?   @unique @map("dedupe_key") // e.g. one alert per lot and moment
+  readAt     DateTime? @map("read_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, createdAt])
+  @@map("notifications")
+}
