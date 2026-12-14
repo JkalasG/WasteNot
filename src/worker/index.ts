@@ -2,13 +2,14 @@
  * Background process for everything that depends on the clock:
  * lot expiry, scheduled prices and "no sales yet" alerts (later phases).
  */
+import { applyAutoPrices } from "@/lib/auto-prices";
 import { getDb } from "@/lib/db";
 import { getRedis } from "@/lib/redis";
 import { heartbeatKey, heartbeatTtlSeconds, tickSeconds } from "@/lib/worker-heartbeat";
 
 type Job = { name: string; run: (now: Date) => Promise<void> };
 
-const jobs: Job[] = [];
+const jobs: Job[] = [{ name: "auto-prices", run: applyAutoPrices }];
 
 let stopping = false;
 let timer: NodeJS.Timeout | undefined;

@@ -189,7 +189,8 @@
     "deliveryNotOffered": "Turn on delivery in your profile before offering it.",
     "cannotPublish": "Your business is not verified yet.",
     "invalidMinPrice": "Enter the minimum price.",
-    "minAbovePrice": "The minimum cannot be higher than the sale price."
+    "minAbovePrice": "The minimum cannot be higher than the sale price.",
+    "notEditable": "This lot no longer accepts price changes."
   },
   "profile": {
     "business": "Business details",
@@ -259,7 +260,9 @@
     "pickupUntil": "Pickup until: {time}",
     "withdraw": "Withdraw",
     "confirmWithdraw": "Yes, withdraw",
-    "keep": "No"
+    "keep": "No",
+    "editPrice": "Edit price",
+    "updated": "Price saved."
   },
   "price": {
     "suggested": "Suggested: {price} ({discount}% off)",
@@ -274,6 +277,19 @@
     "modeAuto": "Drops by itself",
     "modeManualHint": "The price only changes if you edit it.",
     "modeAutoHint": "It drops in two steps as closing time gets near, down to your minimum.",
-    "minPrice": "Minimum price ({currency})"
+    "minPrice": "Minimum price ({currency})",
+    "reference": "Regular price: {price}",
+    "buyersSee": "Buyers will now see: {price}",
+    "save": "Save price",
+    "history": "Price history",
+    "editTitle": "Price of {title}",
+    "back": "← Back to my lots",
+    "timeLeft": "{level} · {time} left",
+    "closed": "Pickup closed",
+    "level": {
+      "NORMAL": "Normal",
+      "FLASH": "Flash",
+      "LAST_HOUR": "Last chance"
+    }
   }
 }

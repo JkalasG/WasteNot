@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { LivePrice } from "@/components/LivePrice";
 import type { LotStatus } from "@/generated/prisma/enums";
 import type { CurrentBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -44,16 +45,37 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
             <div className="min-w-0 flex-1 text-sm">
               <h3 className="truncate font-bold">{lot.title}</h3>
               <p>{`${amount}${formatWeight(lot.quantityKg.toNumber(), seller.unitSystem, locale)}`}</p>
-              <p className="tabular-nums">
-                <strong className="text-base text-forest">{money(lot.currentPrice.toNumber())}</strong>{" "}
-                <s className="opacity-60">{money(lot.referencePrice.toNumber())}</s>
-              </p>
+              {status === "AVAILABLE" ? (
+                <LivePrice
+                  country={seller.country}
+                  serverNow={now.getTime()}
+                  referencePrice={lot.referencePrice.toNumber()}
+                  pricing={{
+                    mode: lot.priceMode,
+                    basePrice: lot.basePrice.toNumber(),
+                    minPrice: lot.minPrice?.toNumber() ?? null,
+                    publishedAt: lot.publishedAt.getTime(),
+                    pickupEnd: lot.pickupEnd.getTime(),
+                    currency: lot.currency,
+                  }}
+                />
+              ) : (
+                <p className="tabular-nums">
+                  <strong className="text-base text-forest">{money(lot.currentPrice.toNumber())}</strong>{" "}
+                  <s className="opacity-60">{money(lot.referencePrice.toNumber())}</s>
+                </p>
+              )}
               <p className="text-xs">{t("myLots.pickupUntil", { time: formatDateTime(lot.pickupEnd, seller.timezone, locale) })}</p>
               <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${badge[status]}`}>
                 {t(`enums.LotStatus.${status}`)}
               </span>
               {seller.verified && (
                 <div className="mt-1 flex flex-wrap items-center gap-x-4">
+                  {status === "AVAILABLE" && (
+                    <Link href={`/seller/lots/${lot.id}/price`} className="py-1 font-semibold underline">
+                      {t("myLots.editPrice")}
+                    </Link>
+                  )}
                   <Link href={`/seller/new?from=${lot.id}`} className="py-1 font-semibold underline">
                     {t("myLots.repeat")}
                   </Link>

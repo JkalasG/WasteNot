@@ -4,16 +4,16 @@ import { BusinessPanel } from "@/components/BusinessPanel";
 import { requireRole } from "@/lib/auth";
 import { LotList } from "./LotList";
 
-export default async function SellerPage({ searchParams }: { searchParams: Promise<{ published?: string }> }) {
+export default async function SellerPage({ searchParams }: { searchParams: Promise<{ published?: string; updated?: string }> }) {
   const seller = await requireRole("SELLER");
   const t = await getTranslations("myLots");
-  const { published } = await searchParams;
+  const { published, updated } = await searchParams;
 
   return (
     <BusinessPanel business={seller}>
-      {published && (
+      {(published || updated) && (
         <p role="status" className="notice-success mt-4">
-          {t("published")}
+          {t(published ? "published" : "updated")}
         </p>
       )}
       {seller.verified && (

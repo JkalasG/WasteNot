@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Allergen, ItemState, LotCategory, PriceMode, QuantityUnit, StorageType } from "@/generated/prisma/enums";
+import { Allergen, ItemState, LotCategory, QuantityUnit, StorageType } from "@/generated/prisma/enums";
 import {
   limitHourChoices,
   maxPickupHoursAhead,
@@ -9,6 +9,7 @@ import {
   preparedAgoChoices,
   temperatureRanges,
 } from "./lot-rules";
+import { decimal, parsePricing, positive } from "./pricing-schema";
 import type { FieldErrors } from "./profile-schema";
 import { fromZonedInput } from "./time";
 import { fahrenheitToCelsius, poundsToKg } from "./units";
@@ -21,14 +22,6 @@ export type LotContext = {
 };
 
 const hour = 3_600_000;
-
-/** Accepts "12,5" and "12.5"; rejects empty and thousands separators. */
-const decimal = z
-  .string()
-  .trim()
-  .regex(/^-?\d+([.,]\d+)?$/)
-  .transform((value) => Number(value.replace(",", ".")));
-const positive = (max: number) => decimal.pipe(z.number().gt(0).max(max));
 
 /** Messages are keys of `errors.*`. All fields are checked so every error shows at once. */
 export function parseLot(form: FormData, context: LotContext) {
@@ -64,15 +57,8 @@ export function parseLot(form: FormData, context: LotContext) {
   }
 
   const referencePrice = read("referencePrice", positive(1_000_000), "invalidPrice");
-  const price = read("price", positive(1_000_000), "invalidPrice");
-  if (price !== undefined && referencePrice !== undefined && price >= referencePrice) {
-    fail("price", "priceNotBelowReference");
-  }
-
-  // In automatic mode the price steps down to a minimum chosen by the seller.
-  const priceMode = z.enum(PriceMode).safeParse(form.get("priceMode") ?? "MANUAL").data ?? "MANUAL";
-  const minPrice = priceMode === "AUTO" ? read("minPrice", positive(1_000_000), "invalidMinPrice") : undefined;
-  if (price !== undefined && minPrice !== undefined && minPrice > price) fail("minPrice", "minAbovePrice");
+  const pricing = parsePricing(form, referencePrice);
+  for (const [field, key] of Object.entries(pricing.errors)) fail(field, key!);
 
   const degrees = read("temperature", decimal, "invalidTemperature");
   const storageTempC = degrees === undefined || !imperial ? degrees : fahrenheitToCelsius(degrees);
@@ -130,9 +116,9 @@ export function parseLot(form: FormData, context: LotContext) {
       quantity: quantity!,
       quantityKg: quantityKg!,
       referencePrice: referencePrice!,
-      price: price!,
-      priceMode,
-      minPrice: minPrice ?? null,
+      price: pricing.price!,
+      priceMode: pricing.priceMode,
+      minPrice: pricing.minPrice,
       itemState: itemState!,
       storage: storage!,
       storageTempC: storageTempC!,

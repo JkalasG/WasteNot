@@ -189,7 +189,8 @@
     "deliveryNotOffered": "Activa los envíos en tu perfil antes de ofrecerlos.",
     "cannotPublish": "Tu comercio aún no está verificado.",
     "invalidMinPrice": "Escribe el precio mínimo.",
-    "minAbovePrice": "El mínimo no puede ser mayor que el precio de venta."
+    "minAbovePrice": "El mínimo no puede ser mayor que el precio de venta.",
+    "notEditable": "Este lote ya no admite cambios de precio."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -259,7 +260,9 @@
     "pickupUntil": "Recojo hasta: {time}",
     "withdraw": "Retirar",
     "confirmWithdraw": "Sí, retirar",
-    "keep": "No"
+    "keep": "No",
+    "editPrice": "Editar precio",
+    "updated": "Precio guardado."
   },
   "price": {
     "suggested": "Sugerido: {price} ({discount} % menos)",
@@ -274,6 +277,19 @@
     "modeAuto": "Baja solo",
     "modeManualHint": "El precio solo cambia si tú lo editas.",
     "modeAutoHint": "Baja en dos pasos a medida que se acerca el cierre, hasta tu mínimo.",
-    "minPrice": "Precio mínimo ({currency})"
+    "minPrice": "Precio mínimo ({currency})",
+    "reference": "Precio normal: {price}",
+    "buyersSee": "Los compradores verán ahora: {price}",
+    "save": "Guardar precio",
+    "history": "Historial del precio",
+    "editTitle": "Precio de {title}",
+    "back": "← Volver a mis lotes",
+    "timeLeft": "{level} · quedan {time}",
+    "closed": "Recojo cerrado",
+    "level": {
+      "NORMAL": "Normal",
+      "FLASH": "Flash",
+      "LAST_HOUR": "Última hora"
+    }
   }
 }
