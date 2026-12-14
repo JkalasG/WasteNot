@@ -2,8 +2,14 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import type { Allergen, ItemState, LotCategory, QuantityUnit, StorageType } from "@/generated/prisma/enums";
+import type { Allergen, ItemState, LotCategory, PriceMode, QuantityUnit, StorageType } from "@/generated/prisma/enums";
+import { PriceAdvice } from "@/components/PriceAdvice";
+import { PriceModeFields } from "@/components/PriceModeFields";
+import { useServerNow } from "@/hooks/useServerNow";
 import { defaultStorage, limitHourChoices, preparedAgoChoices } from "@/lib/lot-rules";
+import type { SalesHistory } from "@/lib/pricing";
+import { fromZonedInput } from "@/lib/time";
+import { parseDecimal } from "@/lib/units";
 import { publishLot, type PublishState } from "./actions";
 import { PhotoInput } from "./PhotoInput";
 
@@ -21,6 +27,8 @@ export type LotDefaults = {
   weight: string;
   referencePrice: string;
   price: string;
+  priceMode: PriceMode;
+  minPrice: string;
   itemState: ItemState | null;
   storage: StorageType;
   allergens: Allergen[];
@@ -31,9 +39,18 @@ export type LotDefaults = {
   pickupEnd: string;
 };
 
-type Props = { defaults: LotDefaults; currency: string; imperial: boolean; sellerDelivers: boolean };
+type Props = {
+  defaults: LotDefaults;
+  currency: string;
+  country: string;
+  timeZone: string;
+  imperial: boolean;
+  sellerDelivers: boolean;
+  history: SalesHistory;
+  serverNow: number;
+};
 
-export function LotForm({ defaults, currency, imperial, sellerDelivers }: Props) {
+export function LotForm({ defaults, currency, country, timeZone, imperial, sellerDelivers, history, serverNow }: Props) {
   const t = useTranslations();
   const form = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState<PublishState, FormData>(publishLot, {});
@@ -44,6 +61,13 @@ export function LotForm({ defaults, currency, imperial, sellerDelivers }: Props)
   const [noAllergens, setNoAllergens] = useState(defaults.noAllergens);
   const [preparedAgo, setPreparedAgo] = useState("");
   const [limitHours, setLimitHours] = useState("");
+  const [category, setCategory] = useState(defaults.category);
+  const [referencePrice, setReferencePrice] = useState(defaults.referencePrice);
+  const [price, setPrice] = useState(defaults.price);
+  const [priceMode, setPriceMode] = useState(defaults.priceMode);
+  const [minPrice, setMinPrice] = useState(defaults.minPrice);
+  const [pickupEnd, setPickupEnd] = useState(defaults.pickupEnd);
+  const now = useServerNow(serverNow, 30_000);
 
   const weightUnit = imperial ? "lb" : "kg";
 
@@ -60,6 +84,7 @@ export function LotForm({ defaults, currency, imperial, sellerDelivers }: Props)
   }
 
   function pickCategory(category: LotCategory) {
+    setCategory(category);
     setStorage(defaultStorage[category]);
     // Dairy always carries milk; the seller can still untick it.
     if (category === "DAIRY" && !allergens.includes("MILK")) {
@@ -140,11 +165,35 @@ export function LotForm({ defaults, currency, imperial, sellerDelivers }: Props)
           input("weight", t("lot.weight", { unit: weightUnit }), { defaultValue: defaults.weight, inputMode: "decimal" })}
         <div className="grid grid-cols-2 gap-3">
           {input("referencePrice", t("lot.referencePrice", { currency }), {
-            defaultValue: defaults.referencePrice,
+            value: referencePrice,
+            onChange: (e) => setReferencePrice(e.target.value),
             inputMode: "decimal",
           })}
-          {input("price", t("lot.price", { currency }), { defaultValue: defaults.price, inputMode: "decimal" })}
+          {input("price", t("lot.price", { currency }), {
+            value: price,
+            onChange: (e) => setPrice(e.target.value),
+            inputMode: "decimal",
+          })}
         </div>
+        <PriceAdvice
+          category={category}
+          referencePrice={parseDecimal(referencePrice)}
+          price={parseDecimal(price)}
+          pickupEnd={fromZonedInput(pickupEnd, timeZone)}
+          now={now}
+          currency={currency}
+          country={country}
+          history={history}
+          onUse={(value) => setPrice(String(value))}
+        />
+        <PriceModeFields
+          mode={priceMode}
+          onMode={setPriceMode}
+          minPrice={minPrice}
+          onMinPrice={setMinPrice}
+          currency={currency}
+          error={error("minPrice")}
+        />
       </div>
 
       <div className="card space-y-4">
@@ -222,7 +271,11 @@ export function LotForm({ defaults, currency, imperial, sellerDelivers }: Props)
         <h2 className="font-bold text-forest">{t("lot.window")}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {input("pickupStart", t("lot.pickupStart"), { type: "datetime-local", defaultValue: defaults.pickupStart })}
-          {input("pickupEnd", t("lot.pickupEnd"), { type: "datetime-local", defaultValue: defaults.pickupEnd })}
+          {input("pickupEnd", t("lot.pickupEnd"), {
+            type: "datetime-local",
+            value: pickupEnd,
+            onChange: (e) => setPickupEnd(e.target.value),
+          })}
         </div>
         {group(
           "limitHours",

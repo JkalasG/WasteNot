@@ -4,6 +4,7 @@ import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { defaultStorage } from "@/lib/lot-rules";
+import { salesHistory } from "@/lib/price-history";
 import { toZonedInput } from "@/lib/time";
 import { kgToPounds } from "@/lib/units";
 import { LotForm, type LotDefaults } from "./LotForm";
@@ -12,7 +13,7 @@ import { LotForm, type LotDefaults } from "./LotForm";
 function defaultWindow(now = Date.now()) {
   const step = 5 * 60_000;
   const start = Math.ceil(now / step) * step;
-  return { start: new Date(start), end: new Date(start + 2 * 3_600_000) };
+  return { serverNow: now, start: new Date(start), end: new Date(start + 2 * 3_600_000) };
 }
 
 /** `?from=<lotId>` repeats an earlier lot; photo, temperature and times are asked again. */
@@ -29,7 +30,7 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
       ? await getDb().flashLot.findFirst({ where: { id: from, sellerId: seller.id } })
       : null;
 
-  const { start, end } = defaultWindow();
+  const { serverNow, start, end } = defaultWindow();
   const weight = (kg: number) => String(imperial ? kgToPounds(kg) : kg);
 
   const defaults: LotDefaults = {
@@ -44,6 +45,8 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
     weight: previous ? weight(previous.quantityKg.toNumber()) : "",
     referencePrice: previous?.referencePrice.toFixed(2) ?? "",
     price: previous?.basePrice.toFixed(2) ?? "",
+    priceMode: previous?.priceMode ?? "MANUAL",
+    minPrice: previous?.minPrice?.toFixed(2) ?? "",
     itemState: previous?.itemState ?? null,
     storage: previous?.storage ?? defaultStorage.VEGETABLES,
     allergens: previous?.allergens ?? [],
@@ -61,6 +64,10 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
         key={previous?.id ?? "new"}
         defaults={defaults}
         currency={seller.currency}
+        country={seller.country}
+        timeZone={seller.timezone}
+        history={await salesHistory(seller.currency)}
+        serverNow={serverNow}
         imperial={imperial}
         sellerDelivers={seller.offersDelivery}
       />

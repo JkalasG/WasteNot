@@ -187,7 +187,9 @@
     "photoRequired": "Toma una foto del lote.",
     "invalidPhoto": "La foto debe ser JPG, PNG o WebP de hasta 3 MB.",
     "deliveryNotOffered": "Activa los envíos en tu perfil antes de ofrecerlos.",
-    "cannotPublish": "Tu comercio aún no está verificado."
+    "cannotPublish": "Tu comercio aún no está verificado.",
+    "invalidMinPrice": "Escribe el precio mínimo.",
+    "minAbovePrice": "El mínimo no puede ser mayor que el precio de venta."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -258,5 +260,20 @@
     "withdraw": "Retirar",
     "confirmWithdraw": "Sí, retirar",
     "keep": "No"
+  },
+  "price": {
+    "suggested": "Sugerido: {price} ({discount} % menos)",
+    "use": "Usar",
+    "needData": "Elige la categoría y escribe el precio normal para ver una sugerencia.",
+    "reasonTime": "Quedan {time} para que cierre el recojo.",
+    "reasonPerishable": "Quedan {time} y la categoría es {category}: se descuentan 5 puntos más.",
+    "reasonHistory": "Basado en {count} ventas de esta categoría.",
+    "outsideRange": "Lo recomendado es entre 40 y 75 % de descuento y el tuyo es {discount} %. Puedes publicarlo igual.",
+    "modeTitle": "¿Cómo cambia el precio?",
+    "modeManual": "Lo fijo yo",
+    "modeAuto": "Baja solo",
+    "modeManualHint": "El precio solo cambia si tú lo editas.",
+    "modeAutoHint": "Baja en dos pasos a medida que se acerca el cierre, hasta tu mínimo.",
+    "minPrice": "Precio mínimo ({currency})"
   }
 }

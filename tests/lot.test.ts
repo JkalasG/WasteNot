@@ -74,6 +74,14 @@ test("the price stays below the reference price", () => {
   assert.equal(parse({ price: "1.200,50" }).errors?.price, "invalidPrice");
 });
 
+test("automatic mode needs a minimum at or below the price", () => {
+  assert.equal(parse().data!.priceMode, "MANUAL");
+  assert.equal(parse({ priceMode: "AUTO" }).errors?.minPrice, "invalidMinPrice");
+  assert.equal(parse({ priceMode: "AUTO", minPrice: "46" }).errors?.minPrice, "minAbovePrice");
+  assert.equal(parse({ priceMode: "AUTO", minPrice: "30" }).data!.minPrice, 30);
+  assert.equal(parse({ minPrice: "30" }).data!.minPrice, null);
+});
+
 test("the pickup window must be coherent and soon", () => {
   assert.equal(parse({ pickupEnd: "2026-12-14T10:05" }).errors?.pickupEnd, "invalidPickupWindow");
   assert.equal(parse({ pickupStart: "2026-12-14T07:00", pickupEnd: "2026-12-14T09:00" }).errors?.pickupEnd, "pickupInPast");

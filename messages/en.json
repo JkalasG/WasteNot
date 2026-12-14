@@ -187,7 +187,9 @@
     "photoRequired": "Take a photo of the lot.",
     "invalidPhoto": "The photo must be JPG, PNG or WebP up to 3 MB.",
     "deliveryNotOffered": "Turn on delivery in your profile before offering it.",
-    "cannotPublish": "Your business is not verified yet."
+    "cannotPublish": "Your business is not verified yet.",
+    "invalidMinPrice": "Enter the minimum price.",
+    "minAbovePrice": "The minimum cannot be higher than the sale price."
   },
   "profile": {
     "business": "Business details",
@@ -258,5 +260,20 @@
     "withdraw": "Withdraw",
     "confirmWithdraw": "Yes, withdraw",
     "keep": "No"
+  },
+  "price": {
+    "suggested": "Suggested: {price} ({discount}% off)",
+    "use": "Use it",
+    "needData": "Choose the category and enter the regular price to see a suggestion.",
+    "reasonTime": "{time} left before pickup closes.",
+    "reasonPerishable": "{time} left and the category is {category}: 5 more points off.",
+    "reasonHistory": "Based on {count} sales in this category.",
+    "outsideRange": "A 40–75% discount is recommended and yours is {discount}%. You can post it anyway.",
+    "modeTitle": "How does the price change?",
+    "modeManual": "I set it",
+    "modeAuto": "Drops by itself",
+    "modeManualHint": "The price only changes if you edit it.",
+    "modeAutoHint": "It drops in two steps as closing time gets near, down to your minimum.",
+    "minPrice": "Minimum price ({currency})"
   }
 }

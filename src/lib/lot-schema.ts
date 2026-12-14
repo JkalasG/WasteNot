@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Allergen, ItemState, LotCategory, QuantityUnit, StorageType } from "@/generated/prisma/enums";
+import { Allergen, ItemState, LotCategory, PriceMode, QuantityUnit, StorageType } from "@/generated/prisma/enums";
 import {
   limitHourChoices,
   maxPickupHoursAhead,
@@ -69,6 +69,11 @@ export function parseLot(form: FormData, context: LotContext) {
     fail("price", "priceNotBelowReference");
   }
 
+  // In automatic mode the price steps down to a minimum chosen by the seller.
+  const priceMode = z.enum(PriceMode).safeParse(form.get("priceMode") ?? "MANUAL").data ?? "MANUAL";
+  const minPrice = priceMode === "AUTO" ? read("minPrice", positive(1_000_000), "invalidMinPrice") : undefined;
+  if (price !== undefined && minPrice !== undefined && minPrice > price) fail("minPrice", "minAbovePrice");
+
   const degrees = read("temperature", decimal, "invalidTemperature");
   const storageTempC = degrees === undefined || !imperial ? degrees : fahrenheitToCelsius(degrees);
   if (storage && storageTempC !== undefined) {
@@ -126,6 +131,8 @@ export function parseLot(form: FormData, context: LotContext) {
       quantityKg: quantityKg!,
       referencePrice: referencePrice!,
       price: price!,
+      priceMode,
+      minPrice: minPrice ?? null,
       itemState: itemState!,
       storage: storage!,
       storageTempC: storageTempC!,

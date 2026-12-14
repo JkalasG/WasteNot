@@ -6,6 +6,8 @@ import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { parseLot } from "@/lib/lot-schema";
+import { salesHistory } from "@/lib/price-history";
+import { recommendPrice } from "@/lib/pricing";
 import type { FieldErrors } from "@/lib/profile-schema";
 import { deleteImage, saveImage } from "@/lib/uploads";
 
@@ -15,8 +17,9 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
   const seller = await requireRole("SELLER");
   if (!canPublish(seller)) return { errors: { form: "cannotPublish" } };
 
+  const now = new Date();
   const { data, errors } = parseLot(formData, {
-    now: new Date(),
+    now,
     timeZone: seller.timezone,
     imperial: seller.unitSystem === "IMPERIAL",
     sellerDelivers: seller.offersDelivery,
@@ -30,6 +33,14 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
   if (!photoPath) return { errors: { photo: "invalidPhoto" } };
 
   const { price, ...lot } = data;
+  const suggestion = recommendPrice({
+    referencePrice: lot.referencePrice,
+    category: lot.category,
+    currency: seller.currency,
+    pickupEnd: lot.pickupEnd,
+    now,
+    history: await salesHistory(seller.currency),
+  });
   try {
     await getDb().flashLot.create({
       data: {
@@ -38,6 +49,8 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
         currency: seller.currency,
         basePrice: price,
         currentPrice: price,
+        suggestedPrice: suggestion.price,
+        publishedAt: now,
         photoPath,
         priceChanges: { create: { newPrice: price, source: "INITIAL" } },
       },
