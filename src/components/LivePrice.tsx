@@ -10,7 +10,7 @@ type Props = { pricing: LivePricing; referencePrice: number; country: string; se
 export function LivePrice({ pricing, referencePrice, country, serverNow }: Props) {
   const t = useTranslations("price");
   const locale = useLocale();
-  const { price, level, msLeft } = useDynamicLotPricing(pricing, serverNow);
+  const { price, level, msLeft, promoMsLeft } = useDynamicLotPricing(pricing, serverNow);
   const money = (amount: number) => formatMoney(amount, pricing.currency, locale, country);
   const urgent = level !== "NORMAL";
 
@@ -20,6 +20,11 @@ export function LivePrice({ pricing, referencePrice, country, serverNow }: Props
         <strong className="text-base text-forest">{money(price)}</strong>{" "}
         <s className="opacity-60">{money(referencePrice)}</s>
       </p>
+      {promoMsLeft > 0 && (
+        <p className="mr-1 inline-block rounded-md bg-fresh/30 px-1.5 text-xs font-bold text-forest" suppressHydrationWarning>
+          {t("promo", { time: formatDuration(promoMsLeft) })}
+        </p>
+      )}
       <p
         data-level={level}
         className={`mt-0.5 inline-block rounded-md px-1.5 text-xs font-semibold ${urgent ? "bg-amber/25" : "bg-forest/5"}`}

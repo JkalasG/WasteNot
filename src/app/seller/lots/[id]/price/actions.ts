@@ -5,11 +5,16 @@ import { redirect } from "next/navigation";
 import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { isUuid } from "@/lib/ids";
 import { publishEvent } from "@/lib/live-feed";
+import { activePromo } from "@/lib/lot-pricing";
 import { salesHistory } from "@/lib/price-history";
 import { currentPrice, recommendPrice } from "@/lib/pricing";
 import { parsePricing } from "@/lib/pricing-schema";
 import type { FieldErrors } from "@/lib/profile-schema";
+import { cancelSchedule, saveSchedule } from "@/lib/schedule";
+import { fromZonedInput } from "@/lib/time";
+import { parseDecimal } from "@/lib/units";
 
 export type PriceState = { errors?: FieldErrors };
 
@@ -20,7 +25,7 @@ export async function updatePrice(lotId: string, _: PriceState, formData: FormDa
   // The same condition guards the read and the write: a reserved lot keeps its price.
   const editable = { id: String(lotId), sellerId: seller.id, status: "AVAILABLE", pickupEnd: { gt: now } } as const;
 
-  const lot = canPublish(seller) ? await db.flashLot.findFirst({ where: editable }) : null;
+  const lot = canPublish(seller) ? await db.flashLot.findFirst({ where: editable, include: activePromo(now) }) : null;
   if (!lot) return { errors: { form: "notEditable" } };
 
   const { price, priceMode, minPrice, errors } = parsePricing(formData, lot.referencePrice.toNumber());
@@ -34,6 +39,10 @@ export async function updatePrice(lotId: string, _: PriceState, formData: FormDa
       publishedAt: lot.publishedAt,
       pickupEnd: lot.pickupEnd,
       currency: lot.currency,
+      // A running promotion keeps applying on top of the new price.
+      promo: lot.scheduledPrices[0]
+        ? { price: lot.scheduledPrices[0].price.toNumber(), endsAt: lot.scheduledPrices[0].endsAt! }
+        : null,
     },
     now,
   );
@@ -68,4 +77,34 @@ export async function updatePrice(lotId: string, _: PriceState, formData: FormDa
   await publishEvent({ type: "PRICE_UPDATED", lotId: lot.id });
   revalidatePath("/seller");
   redirect("/seller?updated=1");
+}
+
+export async function saveScheduled(lotId: string, editId: string | null, _: PriceState, formData: FormData): Promise<PriceState> {
+  const seller = await requireRole("SELLER");
+  if (!canPublish(seller) || !isUuid(lotId) || (editId !== null && !isUuid(editId))) {
+    return { errors: { form: "notEditable" } };
+  }
+
+  const time = (field: string) => fromZonedInput(String(formData.get(field) ?? ""), seller.timezone);
+  const result = await saveSchedule(
+    seller.id,
+    lotId,
+    {
+      kind: formData.get("kind") === "PROMO" ? "PROMO" : "CHANGE",
+      price: parseDecimal(String(formData.get("price") ?? "")),
+      startsAt: time("startsAt"),
+      endsAt: time("endsAt"),
+    },
+    editId,
+  );
+  if (!result.ok) return { errors: result.errors };
+
+  revalidatePath("/seller", "layout");
+  redirect(`/seller/lots/${lotId}/price?scheduled=1`);
+}
+
+export async function cancelScheduled(scheduleId: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(scheduleId)) await cancelSchedule(seller.id, scheduleId);
+  revalidatePath("/seller", "layout");
 }

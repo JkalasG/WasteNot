@@ -1,6 +1,7 @@
 import type { CurrentBusiness } from "./auth";
 import { getDb } from "./db";
 import { lotsNear } from "./geo-index";
+import { activePromo, livePricing } from "./lot-pricing";
 import type { MarketLot } from "./market-filters";
 import { kmPerMile } from "./regions";
 
@@ -17,7 +18,7 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
   const lots = await getDb().flashLot.findMany({
     // The index may lag a few seconds; the database decides what is available.
     where: { id: { in: [...near.keys()] }, status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
-    include: { seller: { omit: { passwordHash: true } } },
+    include: { seller: { omit: { passwordHash: true } }, ...activePromo(now) },
   });
 
   return {
@@ -34,14 +35,10 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
           category: lot.category,
           photoPath: lot.photoPath,
           referencePrice: lot.referencePrice.toNumber(),
-          pricing: {
-            mode: frozen === null ? lot.priceMode : "MANUAL",
-            basePrice: frozen ?? lot.basePrice.toNumber(),
-            minPrice: lot.minPrice?.toNumber() ?? null,
-            publishedAt: lot.publishedAt.getTime(),
-            pickupEnd: lot.pickupEnd.getTime(),
-            currency: lot.currency,
-          },
+          pricing:
+            frozen === null
+              ? livePricing(lot)
+              : { ...livePricing(lot), mode: "MANUAL" as const, basePrice: frozen, promo: null },
           hold: lot.status !== "LOCKED" ? null : lot.lockedById === buyer.id ? ("mine" as const) : ("other" as const),
           delivers: lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0),
           distanceKm: distance,

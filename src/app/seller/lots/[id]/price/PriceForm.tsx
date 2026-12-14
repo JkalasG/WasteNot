@@ -22,6 +22,7 @@ type Props = {
     priceMode: PriceMode;
     publishedAt: number;
     pickupEnd: number;
+    promo: { price: number; endsAt: number } | null;
   };
   country: string;
   history: SalesHistory;
@@ -51,6 +52,7 @@ export function PriceForm({ lot, country, history, serverNow }: Props) {
             publishedAt: new Date(lot.publishedAt),
             pickupEnd: new Date(lot.pickupEnd),
             currency: lot.currency,
+            promo: lot.promo && { price: lot.promo.price, endsAt: new Date(lot.promo.endsAt) },
           },
           now,
         );

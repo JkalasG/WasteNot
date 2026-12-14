@@ -4,14 +4,14 @@
  * The Redis lock is a fast first gate, not the guarantee.
  */
 import { randomBytes, randomInt } from "node:crypto";
-import type { FlashLot, Prisma } from "@/generated/prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { canReserve } from "./access";
 import { getDb } from "./db";
 import { distanceKm } from "./distance";
 import { addToGeoIndex } from "./geo-index";
 import { publishEvent } from "./live-feed";
+import { activePromo, lotPrice } from "./lot-pricing";
 import { notify } from "./notify";
-import { currentPrice } from "./pricing";
 import { getRedis } from "./redis";
 
 export const lockSeconds = 180;
@@ -22,20 +22,6 @@ const lockKey = (lotId: string) => `wastenot:lock:${lotId}`;
 const open = ["PENDING_SELLER", "CONFIRMED"] as const;
 
 type Buyer = { id: string; name: string; role: "SELLER" | "BUYER" | "ADMIN"; verified: boolean; latitude: number; longitude: number };
-
-export function lotPrice(lot: FlashLot, now: Date) {
-  return currentPrice(
-    {
-      mode: lot.priceMode,
-      basePrice: lot.basePrice.toNumber(),
-      minPrice: lot.minPrice?.toNumber() ?? null,
-      publishedAt: lot.publishedAt,
-      pickupEnd: lot.pickupEnd,
-      currency: lot.currency,
-    },
-    now,
-  );
-}
 
 async function releaseRedisLock(lotId: string, buyerId: string) {
   // Only the owner removes it; the key expires on its own otherwise.
@@ -54,7 +40,7 @@ export async function startReservation(buyer: Buyer, lotId: string, expectedPric
   if (!canReserve(buyer)) return { ok: false, error: "cannotReserve" };
 
   const db = getDb();
-  const lot = await db.flashLot.findUnique({ where: { id: lotId } });
+  const lot = await db.flashLot.findUnique({ where: { id: lotId }, include: activePromo(now) });
   const lockExpired = lot?.status === "LOCKED" && lot.lockedUntil! <= now;
   if (!lot || lot.pickupEnd <= now) return { ok: false, error: "unavailable" };
   // Coming back to one's own unconfirmed reservation.
@@ -164,6 +150,11 @@ export async function confirmReservation(
   const reservation = await db.$transaction(async (tx) => {
     const { count } = await tx.flashLot.updateMany({ where: mine, data: { status: "RESERVED", ...unlocked } });
     if (!count) return null;
+    // Sold: whatever was programmed for it no longer applies.
+    await tx.scheduledPrice.updateMany({
+      where: { lotId, status: { in: ["PENDING", "ACTIVE"] } },
+      data: { status: "CANCELLED" },
+    });
     return tx.reservation.create({
       data: {
         lotId,

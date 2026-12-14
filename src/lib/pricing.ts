@@ -14,6 +14,8 @@ export type PricingParams = {
   publishedAt: Date;
   pickupEnd: Date;
   currency: string;
+  /** The promotion running now, if any. Future ones are never put here. */
+  promo?: { price: number; endsAt: Date } | null;
 };
 
 /** Some currencies have no cents. */
@@ -30,13 +32,36 @@ export function priceLevel(publishedAt: Date, pickupEnd: Date, now: Date): Price
   return left >= 0.2 ? "FLASH" : "LAST_HOUR";
 }
 
-/** Price of a lot at a given moment. Promotions arrive in a later phase. */
-export function currentPrice({ mode, basePrice, minPrice, publishedAt, pickupEnd, currency }: PricingParams, now: Date) {
+/** The price without any promotion. */
+export function regularPrice({ mode, basePrice, minPrice, publishedAt, pickupEnd, currency }: PricingParams, now: Date) {
   if (mode !== "AUTO" || minPrice === null) return basePrice;
 
   const level = priceLevel(publishedAt, pickupEnd, now);
   if (level === "NORMAL") return basePrice;
   return level === "FLASH" ? roundMoney((basePrice + minPrice) / 2, currency) : minPrice;
+}
+
+/** Price of a lot at a given moment. A promotion only ever lowers it. */
+export function currentPrice(params: PricingParams, now: Date) {
+  const regular = regularPrice(params, now);
+  const { promo } = params;
+  return promo && now < promo.endsAt ? Math.min(regular, promo.price) : regular;
+}
+
+/** Dates travel to the browser as milliseconds. */
+export type LivePricing = Omit<PricingParams, "publishedAt" | "pickupEnd" | "promo"> & {
+  publishedAt: number;
+  pickupEnd: number;
+  promo?: { price: number; endsAt: number } | null;
+};
+
+export function fromLive({ publishedAt, pickupEnd, promo, ...rest }: LivePricing): PricingParams {
+  return {
+    ...rest,
+    publishedAt: new Date(publishedAt),
+    pickupEnd: new Date(pickupEnd),
+    promo: promo ? { price: promo.price, endsAt: new Date(promo.endsAt) } : null,
+  };
 }
 
 /** Guidance, not a limit: outside it the seller is only warned. */

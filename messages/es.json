@@ -126,7 +126,7 @@
     },
     "ScheduledPriceStatus": {
       "PENDING": "Programado",
-      "ACTIVE": "Activo",
+      "ACTIVE": "En curso",
       "DONE": "Terminado",
       "CANCELLED": "Cancelado"
     },
@@ -193,7 +193,15 @@
     "cannotPublish": "Tu comercio aún no está verificado.",
     "invalidMinPrice": "Escribe el precio mínimo.",
     "minAbovePrice": "El mínimo no puede ser mayor que el precio de venta.",
-    "notEditable": "Este lote ya no admite cambios de precio."
+    "notEditable": "Este lote ya no admite cambios de precio.",
+    "invalidTime": "Elige una hora válida.",
+    "timeInPast": "Esa hora ya pasó.",
+    "timeAfterPickup": "Es después del cierre del recojo.",
+    "endBeforeStart": "Debe terminar después de empezar.",
+    "promoNotLower": "La promo debe ser más barata que el precio de ahora.",
+    "promoOverlap": "Se cruza con otra promoción.",
+    "changeSameTime": "Ya hay un cambio a esa hora.",
+    "tooManySchedules": "Llegaste al máximo de programaciones de este lote."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -294,7 +302,8 @@
       "NORMAL": "Normal",
       "FLASH": "Flash",
       "LAST_HOUR": "Última hora"
-    }
+    },
+    "promo": "Promo · termina en {time}"
   },
   "market": {
     "all": "Todas",
@@ -481,5 +490,26 @@
     "valid": "✓ Nota auténtica, emitida por WasteNot.",
     "invalid": "Este enlace no corresponde a ninguna nota emitida por WasteNot.",
     "qrAlt": "Código QR de verificación"
+  },
+  "schedule": {
+    "title": "Cambios programados y promociones",
+    "empty": "No tienes nada programado.",
+    "saved": "Programación guardada.",
+    "edit": "Editar",
+    "cancel": "Cancelar",
+    "confirmCancel": "Sí, cancelar",
+    "new": "Programar",
+    "editing": "Editar lo programado",
+    "kind": "¿Qué quieres programar?",
+    "price": "Precio ({currency})",
+    "off": "-{percent} %",
+    "compared": "{percent} % menos que el precio de ahora",
+    "startsAt": "Empieza",
+    "changeAt": "Cambia a las",
+    "endsAt": "Termina",
+    "save": "Guardar programación",
+    "stopEditing": "Dejar de editar",
+    "changeHint": "El cambio deja el precio fijo: si bajaba solo, deja de hacerlo.",
+    "promoHint": "Al terminar vuelve el precio anterior."
   }
 }

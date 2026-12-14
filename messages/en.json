@@ -126,7 +126,7 @@
     },
     "ScheduledPriceStatus": {
       "PENDING": "Scheduled",
-      "ACTIVE": "Active",
+      "ACTIVE": "Running",
       "DONE": "Finished",
       "CANCELLED": "Cancelled"
     },
@@ -193,7 +193,15 @@
     "cannotPublish": "Your business is not verified yet.",
     "invalidMinPrice": "Enter the minimum price.",
     "minAbovePrice": "The minimum cannot be higher than the sale price.",
-    "notEditable": "This lot no longer accepts price changes."
+    "notEditable": "This lot no longer accepts price changes.",
+    "invalidTime": "Choose a valid time.",
+    "timeInPast": "That time has passed.",
+    "timeAfterPickup": "It is after pickup closes.",
+    "endBeforeStart": "It must end after it starts.",
+    "promoNotLower": "The promo must be cheaper than the current price.",
+    "promoOverlap": "It overlaps another promotion.",
+    "changeSameTime": "There is already a change at that time.",
+    "tooManySchedules": "This lot reached its maximum of scheduled items."
   },
   "profile": {
     "business": "Business details",
@@ -294,7 +302,8 @@
       "NORMAL": "Normal",
       "FLASH": "Flash",
       "LAST_HOUR": "Last chance"
-    }
+    },
+    "promo": "Promo · ends in {time}"
   },
   "market": {
     "all": "All",
@@ -481,5 +490,26 @@
     "valid": "✓ Genuine note, issued by WasteNot.",
     "invalid": "This link matches no note issued by WasteNot.",
     "qrAlt": "Verification QR code"
+  },
+  "schedule": {
+    "title": "Scheduled changes and promotions",
+    "empty": "Nothing scheduled.",
+    "saved": "Schedule saved.",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "confirmCancel": "Yes, cancel",
+    "new": "Schedule",
+    "editing": "Edit scheduled item",
+    "kind": "What do you want to schedule?",
+    "price": "Price ({currency})",
+    "off": "-{percent}%",
+    "compared": "{percent}% below the current price",
+    "startsAt": "Starts",
+    "changeAt": "Changes at",
+    "endsAt": "Ends",
+    "save": "Save schedule",
+    "stopEditing": "Stop editing",
+    "changeHint": "A change leaves the price fixed: if it was dropping on its own, it stops.",
+    "promoHint": "When it ends, the previous price returns."
   }
 }

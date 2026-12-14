@@ -7,6 +7,7 @@ import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { distanceKm } from "@/lib/distance";
 import { formatDateTime, formatDistance, formatMoney, formatWeight } from "@/lib/format";
+import { activePromo, livePricing } from "@/lib/lot-pricing";
 import { celsiusToFahrenheit } from "@/lib/units";
 import { ReserveButton } from "./ReserveButton";
 
@@ -15,7 +16,7 @@ async function findAvailable(id: string) {
   const now = new Date();
   const lot = await getDb().flashLot.findFirst({
     where: { id, status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
-    include: { seller: { omit: { passwordHash: true } } },
+    include: { seller: { omit: { passwordHash: true } }, ...activePromo(now) },
   });
   return lot && { lot, serverNow: now.getTime() };
 }
@@ -55,14 +56,8 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
       ? `${celsiusToFahrenheit(lot.storageTempC.toNumber())} °F`
       : `${lot.storageTempC.toNumber()} °C`;
   const frozen = lot.status === "LOCKED" ? lot.lockedPrice!.toNumber() : null;
-  const pricing = {
-    mode: frozen === null ? lot.priceMode : ("MANUAL" as const),
-    basePrice: frozen ?? lot.basePrice.toNumber(),
-    minPrice: lot.minPrice?.toNumber() ?? null,
-    publishedAt: lot.publishedAt.getTime(),
-    pickupEnd: lot.pickupEnd.getTime(),
-    currency: lot.currency,
-  };
+  const pricing =
+    frozen === null ? livePricing(lot) : { ...livePricing(lot), mode: "MANUAL" as const, basePrice: frozen, promo: null };
   const amount = lot.unit === "KG" ? "" : `${lot.quantity} ${t(`enums.QuantityUnit.${lot.unit}`).toLowerCase()} · `;
   const allergens = lot.allergens.map((allergen) => t(`enums.Allergen.${allergen}`)).join(", ");
 

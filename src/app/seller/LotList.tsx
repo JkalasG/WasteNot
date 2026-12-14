@@ -5,6 +5,7 @@ import type { LotStatus } from "@/generated/prisma/enums";
 import type { CurrentBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney, formatWeight } from "@/lib/format";
+import { activePromo, livePricing } from "@/lib/lot-pricing";
 import { effectiveStatus } from "@/lib/lot-rules";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { withdrawLot } from "./actions";
@@ -25,6 +26,7 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
   const lots = await getDb().flashLot.findMany({
     where: { sellerId: seller.id },
     include: {
+      ...activePromo(now),
       reservations: {
         where: { status: { in: ["PENDING_SELLER", "CONFIRMED", "IN_TRANSIT", "COMPLETED"] } },
         select: { id: true },
@@ -57,14 +59,7 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
                   country={seller.country}
                   serverNow={now.getTime()}
                   referencePrice={lot.referencePrice.toNumber()}
-                  pricing={{
-                    mode: lot.priceMode,
-                    basePrice: lot.basePrice.toNumber(),
-                    minPrice: lot.minPrice?.toNumber() ?? null,
-                    publishedAt: lot.publishedAt.getTime(),
-                    pickupEnd: lot.pickupEnd.getTime(),
-                    currency: lot.currency,
-                  }}
+                  pricing={livePricing(lot)}
                 />
               ) : (
                 <p className="tabular-nums">

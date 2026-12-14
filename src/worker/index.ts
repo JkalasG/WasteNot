@@ -1,8 +1,8 @@
 /**
  * Background process for everything that depends on the clock:
- * lot expiry, scheduled prices and "no sales yet" alerts (later phases).
+ * reservation time limits, lot expiry and prices.
  */
-import { applyAutoPrices } from "@/lib/auto-prices";
+import { applyPrices } from "@/lib/apply-prices";
 import { getDb } from "@/lib/db";
 import { expireLots } from "@/lib/expire-lots";
 import { syncGeoIndex } from "@/lib/geo-index";
@@ -16,7 +16,7 @@ const jobs: Job[] = [
   { name: "reservation-locks", run: releaseExpiredLocks },
   { name: "unanswered-deliveries", run: rejectUnansweredDeliveries },
   { name: "expire-lots", run: expireLots },
-  { name: "auto-prices", run: applyAutoPrices },
+  { name: "prices", run: applyPrices },
   { name: "geo-index", run: syncGeoIndex },
 ];
 

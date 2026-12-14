@@ -1,7 +1,7 @@
 /** What a buyer sees, with prices recalculated for the given moment. */
 import type { LotCategory } from "@/generated/prisma/enums";
 import type { LivePricing } from "@/hooks/useDynamicLotPricing";
-import { currentPrice, priceLevel, type PriceLevel } from "./pricing";
+import { currentPrice, fromLive, priceLevel, type PriceLevel } from "./pricing";
 
 export type MarketLot = {
   id: string;
@@ -31,7 +31,7 @@ export function filterLots(lots: MarketLot[], filters: MarketFilters, now: Date)
   return lots.flatMap((lot) => {
     const publishedAt = new Date(lot.pricing.publishedAt);
     const pickupEnd = new Date(lot.pricing.pickupEnd);
-    const price = currentPrice({ ...lot.pricing, publishedAt, pickupEnd }, now);
+    const price = currentPrice(fromLive(lot.pricing), now);
 
     const shown =
       pickupEnd > now &&
