@@ -15,7 +15,8 @@
     "signOut": "Sign out",
     "reservations": "Reservations",
     "notifications": "Alerts",
-    "unread": "{count, plural, =0 {Alerts} one {Alerts: # unread} other {Alerts: # unread}}"
+    "unread": "{count, plural, =0 {Alerts} one {Alerts: # unread} other {Alerts: # unread}}",
+    "admin": "Admin"
   },
   "home": {
     "tagline": "Fresh surplus, zero loss.",
@@ -25,7 +26,9 @@
     "buyerTitle": "I need supplies",
     "buyerText": "Find fresh lots near your kitchen.",
     "impactTitle": "Impact",
-    "impactText": "Food rescued and emissions avoided."
+    "impactText": "Food rescued and emissions avoided.",
+    "adminTitle": "Administration",
+    "adminText": "Review and approve new businesses."
   },
   "notFound": {
     "title": "We couldn't find this page",
@@ -142,7 +145,8 @@
     "password": "Password",
     "signIn": "Sign in",
     "demoTitle": "Demo accounts",
-    "demoText": "One tap to sign in. These businesses are fictional."
+    "demoText": "One tap to sign in. These businesses are fictional.",
+    "register": "Your business is not here? Register it"
   },
   "panel": {
     "verified": "Verified",
@@ -200,7 +204,11 @@
     "changeSameTime": "There is already a change at that time.",
     "tooManySchedules": "This lot reached its maximum of scheduled items.",
     "percentRange": "Use whole numbers from 10 to 95.",
-    "baselineRange": "Enter a weight between 0.1 and 100,000 kg, or leave it empty."
+    "baselineRange": "Enter a weight between 0.1 and 100,000 kg, or leave it empty.",
+    "emailTaken": "There is already an account with that email.",
+    "invalidEmail": "Enter a valid email.",
+    "shortPassword": "Use at least 8 characters.",
+    "kitchenBuys": "A community kitchen signs up as a buyer."
   },
   "profile": {
     "business": "Business details",
@@ -601,5 +609,43 @@
     "title": "Sellers you follow",
     "follow": "Follow",
     "following": "✓ Following"
+  },
+  "rating": {
+    "rateSeller": "Rate the seller",
+    "rateBuyer": "Rate the buyer",
+    "scale": "From 1 (poor) to {max} (excellent).",
+    "weightAccuracy": "Accurate weight",
+    "sanitaryState": "Sanitary condition",
+    "punctuality": "Punctuality",
+    "send": "Send rating",
+    "thanks": "✓ Thank you, your rating was saved.",
+    "summary": "Rated {average} out of 5 ({count, plural, one {# handover} other {# handovers}})"
+  },
+  "register": {
+    "title": "Register your business",
+    "intro": "We check the sanitary licence before you can publish or reserve.",
+    "account": "Account",
+    "papers": "Documents",
+    "role": "What do you want to do?",
+    "roles": {
+      "SELLER": "Sell surplus",
+      "BUYER": "Buy ingredients"
+    },
+    "name": "Business name",
+    "type": "Type of business",
+    "email": "Email",
+    "password": "Password (8 or more)",
+    "sanitaryLicense": "Sanitary licence",
+    "taxId": "Tax ID",
+    "address": "Address",
+    "phone": "Phone (optional)",
+    "submit": "Register"
+  },
+  "admin": {
+    "title": "Businesses",
+    "pending": "{count, plural, =0 {Nothing to approve} one {# to approve} other {# to approve}}",
+    "approve": "Approve",
+    "confirm": "Yes, approve",
+    "missing": "Not given"
   }
 }

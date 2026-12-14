@@ -1,6 +1,7 @@
 /** What a buyer sees, with prices recalculated for the given moment. */
 import type { LotCategory } from "@/generated/prisma/enums";
 import type { LivePricing } from "@/hooks/useDynamicLotPricing";
+import type { Reputation } from "./ratings";
 import { currentPrice, fromLive, priceLevel, type PriceLevel } from "./pricing";
 
 export type MarketLot = {
@@ -17,7 +18,7 @@ export type MarketLot = {
   /** The seller delivers this lot to this buyer. */
   delivers: boolean;
   distanceKm: number;
-  seller: { id: string; name: string; country: string; latitude: number; longitude: number };
+  seller: { id: string; name: string; country: string; latitude: number; longitude: number; reputation?: Reputation };
 };
 
 export type MarketFilters = {

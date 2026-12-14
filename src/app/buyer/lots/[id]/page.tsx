@@ -3,12 +3,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { FollowButton } from "@/components/FollowButton";
 import { LivePrice } from "@/components/LivePrice";
 import { LiveRefresh } from "@/components/LiveRefresh";
+import { Reputation } from "@/components/Reputation";
 import { canReceiveDonations, canReserve } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { distanceKm } from "@/lib/distance";
 import { formatDateTime, formatDistance, formatMoney, formatWeight } from "@/lib/format";
 import { activePromo, livePricing } from "@/lib/lot-pricing";
+import { reputationOf } from "@/lib/ratings";
 import { celsiusToFahrenheit } from "@/lib/units";
 import { ReserveButton } from "./ReserveButton";
 
@@ -50,6 +52,7 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
   const { seller } = lot;
   const following = await getDb().favorite.count({ where: { buyerId: buyer.id, sellerId: seller.id } });
   const distance = distanceKm(buyer, seller);
+  const reputation = (await reputationOf([seller.id])).get(seller.id);
   const delivers = lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0);
   // Times in the zone where the food is; units in the ones the buyer reads.
   const time = (date: Date) => formatDateTime(date, seller.timezone, locale);
@@ -120,6 +123,7 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
           <h2 className="text-base font-bold text-forest">{seller.name}</h2>
           <FollowButton sellerId={seller.id} following={following > 0} />
         </div>
+        {reputation && <Reputation score={reputation} />}
         <p>{`${seller.address ?? ""} · ${formatDistance(distance, buyer.unitSystem, locale)}`}</p>
         <p className="font-semibold">
           {delivers && lot.donatedAt

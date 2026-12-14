@@ -54,6 +54,10 @@ const businesses: DemoBusiness[] = [
     ...bolivia, slug: "manos-unidas", name: "Comedor comunitario Manos Unidas", type: "COMMUNITY_KITCHEN",
     role: "BUYER", verified: true, address: "San Jorge, La Paz (demo)", latitude: -16.5145, longitude: -68.1219,
   },
+  {
+    ...bolivia, slug: "admin", name: "Administración WasteNot", type: "DISTRIBUTOR", role: "ADMIN", verified: true,
+    address: "Sopocachi, La Paz (demo)", latitude: -16.5103, longitude: -68.1295,
+  },
   // Austin, Texas
   {
     ...unitedStates, slug: "sunrise", name: "Sunrise Bakery", type: "BAKERY", role: "SELLER", verified: true,

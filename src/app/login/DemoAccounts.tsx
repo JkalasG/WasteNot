@@ -36,7 +36,7 @@ export function DemoAccounts({ accounts }: { accounts: DemoAccount[] }) {
                       <span>
                         <span className="block font-semibold">{account.name}</span>
                         <span className="block text-xs">
-                          {t(`enums.BusinessType.${account.type}`)}
+                          {account.role !== "ADMIN" && t(`enums.BusinessType.${account.type}`)}
                           {!account.verified && ` · ${t("panel.unverified")}`}
                         </span>
                       </span>

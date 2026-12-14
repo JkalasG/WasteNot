@@ -3,6 +3,7 @@ import { getDb } from "./db";
 import { lotsNear } from "./geo-index";
 import { activePromo, livePricing } from "./lot-pricing";
 import type { MarketLot } from "./market-filters";
+import { reputationOf } from "./ratings";
 import { kmPerMile } from "./regions";
 
 /** Radius choices in the buyer's units. */
@@ -20,6 +21,8 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
     where: { id: { in: [...near.keys()] }, status: { in: ["AVAILABLE", "LOCKED"] }, pickupEnd: { gt: now } },
     include: { seller: { omit: { passwordHash: true } }, ...activePromo(now) },
   });
+
+  const reputations = await reputationOf([...new Set(lots.map((lot) => lot.sellerId))]);
 
   return {
     serverNow: now.getTime(),
@@ -49,6 +52,7 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
             country: seller.country,
             latitude: seller.latitude,
             longitude: seller.longitude,
+            reputation: reputations.get(seller.id),
           },
         };
       })

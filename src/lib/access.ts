@@ -1,10 +1,10 @@
 import type { BusinessType, Role } from "@/generated/prisma/enums";
 
-/** Where each role lands. Admin screens arrive in a later phase. */
+/** Where each role lands. */
 export function homePathFor(role: Role) {
   if (role === "SELLER") return "/seller";
   if (role === "BUYER") return "/buyer";
-  return "/profile";
+  return "/admin";
 }
 
 /** Only verified businesses may publish or reserve. */

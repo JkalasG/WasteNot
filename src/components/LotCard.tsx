@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { LivePrice } from "./LivePrice";
+import { Reputation } from "./Reputation";
 import { formatDistance, type UnitSystem } from "@/lib/format";
 import type { MarketLot } from "@/lib/market-filters";
 
@@ -24,6 +25,7 @@ export function LotCard({ lot, units, serverNow, isNew }: Props) {
           <p className="truncate" suppressHydrationWarning>
             {`${lot.seller.name} · ${formatDistance(lot.distanceKm, units, locale)}`}
           </p>
+          {lot.seller.reputation && <Reputation score={lot.seller.reputation} />}
           <LivePrice
             pricing={lot.pricing}
             referencePrice={lot.referencePrice}

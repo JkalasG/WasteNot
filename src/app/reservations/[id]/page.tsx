@@ -13,6 +13,7 @@ import { answerDelivery, cancel, reportNoShow, sendDelivery } from "../actions";
 import { LiveList } from "../LiveList";
 import { HandoverForm } from "./HandoverForm";
 import { PaymentSection } from "./PaymentSection";
+import { RatingSection } from "./RatingSection";
 import { ReceptionForm } from "./ReceptionForm";
 import { Tracking } from "./Tracking";
 import { Voucher } from "./Voucher";
@@ -29,6 +30,7 @@ async function findMine(id: string, businessId: string) {
       paymentProofs: { orderBy: { uploadedAt: "desc" }, take: 1 },
       receptionCheck: true,
       receipt: { select: { id: true } },
+      ratings: { where: { raterId: businessId }, select: { id: true } },
     },
   });
   return reservation && { reservation, windowClosed: reservation.lot.pickupEnd <= new Date() };
@@ -140,6 +142,10 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             <ReceptionForm reservationId={reservation.id} maxLength={maxNoteLength} />
           )}
         </section>
+      )}
+
+      {status === "COMPLETED" && (
+        <RatingSection reservationId={reservation.id} buying={!selling} done={reservation.ratings.length > 0} />
       )}
 
       <dl className="card divide-y divide-forest/10 text-sm tabular-nums">

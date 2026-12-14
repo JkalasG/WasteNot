@@ -372,8 +372,8 @@ model Rating {
   reservationId  String   @map("reservation_id") @db.Uuid
   raterId        String   @map("rater_id") @db.Uuid
   rateeId        String   @map("ratee_id") @db.Uuid
-  weightAccuracy Int      @map("weight_accuracy")
-  sanitaryState  Int      @map("sanitary_state")
+  weightAccuracy Int?     @map("weight_accuracy") // only the buyer scores
+  sanitaryState  Int?     @map("sanitary_state") //  what it received
   punctuality    Int
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 

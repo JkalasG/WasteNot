@@ -15,7 +15,8 @@
     "signOut": "Salir",
     "reservations": "Reservas",
     "notifications": "Avisos",
-    "unread": "{count, plural, =0 {Avisos} one {Avisos: # sin leer} other {Avisos: # sin leer}}"
+    "unread": "{count, plural, =0 {Avisos} one {Avisos: # sin leer} other {Avisos: # sin leer}}",
+    "admin": "Admin"
   },
   "home": {
     "tagline": "Excedente fresco, cero pérdida.",
@@ -25,7 +26,9 @@
     "buyerTitle": "Busco insumos",
     "buyerText": "Encuentra lotes frescos cerca de tu cocina.",
     "impactTitle": "Impacto",
-    "impactText": "Alimentos rescatados y emisiones evitadas."
+    "impactText": "Alimentos rescatados y emisiones evitadas.",
+    "adminTitle": "Administración",
+    "adminText": "Revisa y aprueba los comercios nuevos."
   },
   "notFound": {
     "title": "No encontramos esta página",
@@ -142,7 +145,8 @@
     "password": "Contraseña",
     "signIn": "Ingresar",
     "demoTitle": "Cuentas de demo",
-    "demoText": "Entra con un toque. Son comercios ficticios."
+    "demoText": "Entra con un toque. Son comercios ficticios.",
+    "register": "¿Tu comercio no está? Regístralo"
   },
   "panel": {
     "verified": "Verificado",
@@ -200,7 +204,11 @@
     "changeSameTime": "Ya hay un cambio a esa hora.",
     "tooManySchedules": "Llegaste al máximo de programaciones de este lote.",
     "percentRange": "Usa números enteros entre 10 y 95.",
-    "baselineRange": "Escribe un peso entre 0,1 y 100.000 kg, o déjalo vacío."
+    "baselineRange": "Escribe un peso entre 0,1 y 100.000 kg, o déjalo vacío.",
+    "emailTaken": "Ya existe una cuenta con ese correo.",
+    "invalidEmail": "Escribe un correo válido.",
+    "shortPassword": "Usa al menos 8 caracteres.",
+    "kitchenBuys": "Un comedor comunitario se registra como comprador."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -601,5 +609,43 @@
     "title": "Vendedores que sigues",
     "follow": "Seguir",
     "following": "✓ Siguiendo"
+  },
+  "rating": {
+    "rateSeller": "Califica al vendedor",
+    "rateBuyer": "Califica al comprador",
+    "scale": "De 1 (mal) a {max} (excelente).",
+    "weightAccuracy": "Peso exacto",
+    "sanitaryState": "Estado sanitario",
+    "punctuality": "Puntualidad",
+    "send": "Enviar calificación",
+    "thanks": "✓ Gracias, tu calificación quedó registrada.",
+    "summary": "Calificación {average} de 5 ({count, plural, one {# entrega} other {# entregas}})"
+  },
+  "register": {
+    "title": "Registra tu comercio",
+    "intro": "Revisamos la licencia sanitaria antes de que puedas publicar o reservar.",
+    "account": "Cuenta",
+    "papers": "Documentos",
+    "role": "¿Qué quieres hacer?",
+    "roles": {
+      "SELLER": "Vender excedente",
+      "BUYER": "Comprar insumos"
+    },
+    "name": "Nombre del comercio",
+    "type": "Tipo de comercio",
+    "email": "Correo",
+    "password": "Contraseña (mínimo 8)",
+    "sanitaryLicense": "Licencia sanitaria",
+    "taxId": "Identificación fiscal",
+    "address": "Dirección",
+    "phone": "Teléfono (opcional)",
+    "submit": "Registrar"
+  },
+  "admin": {
+    "title": "Comercios",
+    "pending": "{count, plural, =0 {Nada por aprobar} one {# por aprobar} other {# por aprobar}}",
+    "approve": "Aprobar",
+    "confirm": "Sí, aprobar",
+    "missing": "Sin dato"
   }
 }
