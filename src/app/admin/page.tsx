@@ -4,9 +4,10 @@ import { requireRole } from "@/lib/auth";
 import { isDemoMode } from "@/lib/demo";
 import { listForReview } from "@/lib/registration";
 import { approveBusiness, restartDemo } from "./actions";
+import { Disputes } from "./Disputes";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ reset?: string }> }) {
-  await requireRole("ADMIN");
+  const admin = await requireRole("ADMIN");
   const { reset } = await searchParams;
   const t = await getTranslations();
   const locale = await getLocale();
@@ -55,6 +56,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </li>
         ))}
       </ul>
+      <Disputes timeZone={admin.timezone} />
       {isDemoMode() && (
         <section className="card space-y-2 text-sm">
           <h2 className="text-base font-bold text-forest">{t("admin.demoTitle")}</h2>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { Reputation } from "@/components/Reputation";
+import { ScanVoucher } from "@/components/ScanVoucher";
 import { requireBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney } from "@/lib/format";
@@ -105,6 +106,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
           ) : (
             <>
               <p>{t("handover.sellerHow")}</p>
+              <ScanVoucher />
               <HandoverForm
                 reservationId={reservation.id}
                 temperatureUnit={needsTemperature(lot.storage) ? (imperial ? "°F" : "°C") : null}
@@ -131,6 +133,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
               {!check.weightOk && <p>{t("reception.weightBad")}</p>}
               {!check.conditionOk && <p>{t("reception.conditionBad")}</p>}
               {check.note && <p className="whitespace-pre-wrap">{check.note}</p>}
+              {check.resolvedAt && <p className="notice-success whitespace-pre-wrap">{`${t("reception.resolved")} ${check.resolution}`}</p>}
               {check.photoPath && (
                 <a
                   href={`/api/reception/${reservation.id}/photo`}

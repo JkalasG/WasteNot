@@ -415,7 +415,8 @@
       "urgent": "cierra pronto",
       "known": "ya le compraste",
       "kind": "va con tu tipo de cocina"
-    }
+    },
+    "DISPUTE_RESOLVED": "{name} cerró la disputa de «{title}»."
   },
   "payment": {
     "title": "Pago",
@@ -470,7 +471,10 @@
       "notOnWay": "Primero marca el envío como en camino.",
       "temperatureRequired": "Anota la temperatura.",
       "unsafeTemperature": "La temperatura está fuera del rango seguro. No entregues el lote: cancela la reserva."
-    }
+    },
+    "scan": "Escanear el QR del comprador",
+    "reading": "Leyendo…",
+    "scanFailed": "No se pudo leer un vale en la foto. Acerca la cámara e inténtalo otra vez, o escribe el código."
   },
   "reception": {
     "title": "Conforme de recepción",
@@ -490,7 +494,8 @@
       "notAllowed": "Ya no se puede enviar la conformidad.",
       "noteRequired": "Describe el problema.",
       "invalidFile": "Sube una foto JPG o PNG de hasta 3 MB."
-    }
+    },
+    "resolved": "Resuelto:"
   },
   "receipt": {
     "title": "Nota de compra",
@@ -655,6 +660,10 @@
     "demoText": "Vuelve a crear los lotes de demo con plazos cortos. Borra lo que se hizo con las cuentas de demo.",
     "reset": "Reiniciar la demo",
     "confirmReset": "Sí, borrar y empezar de nuevo",
-    "resetDone": "✓ La demo quedó como al principio."
+    "resetDone": "✓ La demo quedó como al principio.",
+    "disputes": "Disputas",
+    "noDisputes": "No hay recepciones con problemas.",
+    "resolution": "Cómo se resolvió",
+    "settle": "Cerrar disputa"
   }
 }

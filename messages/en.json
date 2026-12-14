@@ -415,7 +415,8 @@
       "urgent": "closing soon",
       "known": "you have bought from them",
       "kind": "suits your kind of kitchen"
-    }
+    },
+    "DISPUTE_RESOLVED": "{name} closed the dispute about “{title}”."
   },
   "payment": {
     "title": "Payment",
@@ -470,7 +471,10 @@
       "notOnWay": "First mark the delivery as on the way.",
       "temperatureRequired": "Enter the temperature.",
       "unsafeTemperature": "The temperature is outside the safe range. Do not hand over the lot: cancel the reservation."
-    }
+    },
+    "scan": "Scan the buyer’s QR",
+    "reading": "Reading…",
+    "scanFailed": "No voucher could be read in the photo. Move closer and try again, or type the code."
   },
   "reception": {
     "title": "Reception check",
@@ -490,7 +494,8 @@
       "notAllowed": "The reception check can no longer be sent.",
       "noteRequired": "Describe the problem.",
       "invalidFile": "Upload a JPG or PNG photo up to 3 MB."
-    }
+    },
+    "resolved": "Settled:"
   },
   "receipt": {
     "title": "Purchase note",
@@ -655,6 +660,10 @@
     "demoText": "Creates the demo lots again with short windows. Deletes what was done with the demo accounts.",
     "reset": "Reset the demo",
     "confirmReset": "Yes, delete and start again",
-    "resetDone": "✓ The demo is back to the start."
+    "resetDone": "✓ The demo is back to the start.",
+    "disputes": "Disputes",
+    "noDisputes": "No receptions with problems.",
+    "resolution": "How it was settled",
+    "settle": "Close dispute"
   }
 }

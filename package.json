@@ -25,6 +25,7 @@
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "ioredis": "6.2.0",
+    "jsqr": "^1.4.0",
     "leaflet": "1.9.4",
     "next": "16.5.1",
     "next-intl": "4.17.3",

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { isDemoMode } from "@/lib/demo";
 import { resetDemo } from "@/lib/demo-data";
+import { resolveDispute } from "@/lib/disputes";
 import { isUuid } from "@/lib/ids";
 import { approve } from "@/lib/registration";
 
@@ -20,4 +21,10 @@ export async function restartDemo() {
   await resetDemo();
   revalidatePath("/", "layout");
   redirect("/admin?reset=1");
+}
+
+export async function settleDispute(reservationId: string, formData: FormData) {
+  await requireRole("ADMIN");
+  await resolveDispute(reservationId, String(formData.get("resolution") ?? ""));
+  revalidatePath("/", "layout");
 }

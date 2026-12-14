@@ -22,7 +22,8 @@ export type NotificationType =
   | "DONATION_MADE"
   | "LOT_MATCH"
   | "FAVORITE_LOT"
-  | "PRICE_DROP";
+  | "PRICE_DROP"
+  | "DISPUTE_RESOLVED";
 
 /** Alerts about a lot, such as a donation, have no reservation yet. */
 export type NotificationParams = { title: string; name: string; reservationId?: string };

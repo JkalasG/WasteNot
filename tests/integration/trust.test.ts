@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { canPublish } from "../../src/lib/access";
 import { getDb } from "../../src/lib/db";
+import { listDisputes, resolveDispute } from "../../src/lib/disputes";
 import { verifyPassword } from "../../src/lib/password";
 import { rateExchange, reputationOf } from "../../src/lib/ratings";
 import { approve, register } from "../../src/lib/registration";
@@ -120,4 +121,18 @@ test("each party rates once, after the handover, and reputation follows", async 
   const reputation = await reputationOf([seller.id, buyer.id]);
   assert.deepEqual(reputation.get(seller.id), { average: 4, count: 1 });
   assert.deepEqual(reputation.get(buyer.id), { average: 2, count: 1 });
+});
+
+test("a reception problem stays open until the administrator settles it, once", async () => {
+  const reservation = await db().reservation.findFirstOrThrow({ where: { qrToken: tag } });
+  assert.equal(await resolveDispute(reservation.id, "nada que resolver"), false);
+  await db().receptionCheck.create({ data: { reservationId: reservation.id, weightOk: false, conditionOk: true, note: "Faltaba" } });
+  assert.equal((await listDisputes()).some((each) => each.reservationId === reservation.id), true);
+
+  assert.equal(await resolveDispute(reservation.id, "   "), false);
+  assert.equal(await resolveDispute(reservation.id, "Se devolvió la diferencia"), true);
+  assert.equal(await resolveDispute(reservation.id, "otra"), false);
+  const saved = await db().receptionCheck.findUniqueOrThrow({ where: { reservationId: reservation.id } });
+  assert.equal(saved.resolution, "Se devolvió la diferencia");
+  assert.equal(await db().notification.count({ where: { type: "DISPUTE_RESOLVED", lotId: reservation.lotId } }), 2);
 });

@@ -364,6 +364,10 @@ model ReceptionCheck {
   photoPath     String?  @map("photo_path")
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
+  // Written by the administrator when there was a problem.
+  resolution String?
+  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
+
   reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
 
   @@map("reception_checks")

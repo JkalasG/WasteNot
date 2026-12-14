@@ -3,7 +3,7 @@ import { getDb } from "@/lib/db";
 import { isUuid } from "@/lib/ids";
 import { readProof } from "@/lib/uploads";
 
-/** The photo of a reception problem: only the two parties of that exchange. */
+/** The photo of a reception problem: the two parties, and the administrator who settles it. */
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   const business = await getCurrentBusiness();
   if (!business) return new Response(null, { status: 401 });
@@ -13,7 +13,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
     ? await getDb().receptionCheck.findFirst({
         where: {
           reservationId: id,
-          reservation: { OR: [{ buyerId: business.id }, { lot: { sellerId: business.id } }] },
+          ...(business.role !== "ADMIN" && {
+            reservation: { OR: [{ buyerId: business.id }, { lot: { sellerId: business.id } }] },
+          }),
         },
       })
     : null;
