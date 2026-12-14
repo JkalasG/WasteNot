@@ -44,7 +44,7 @@ async function newLot() {
   });
 }
 
-const alerts = (lotId: string) => db().notification.findMany({ where: { lotId }, orderBy: { createdAt: "asc" } });
+const alerts = (lotId: string) => db().notification.findMany({ where: { lotId, type: "NO_SALE" }, orderBy: { createdAt: "asc" } });
 const paramsOf = (alert: { params: unknown }) => alert.params as NoSaleParams;
 
 before(async () => {

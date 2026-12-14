@@ -1,8 +1,9 @@
 /**
  * Background process for everything that depends on the clock:
- * reservation time limits, lot expiry, prices and "no sales yet" alerts.
+ * reservation time limits, lot expiry, prices, donations and alerts.
  */
 import { applyPrices } from "@/lib/apply-prices";
+import { sendBuyerAlerts } from "@/lib/buyer-alerts";
 import { getDb } from "@/lib/db";
 import { donateUnsold } from "@/lib/donations";
 import { expireLots } from "@/lib/expire-lots";
@@ -21,6 +22,8 @@ const jobs: Job[] = [
   { name: "prices", run: applyPrices },
   { name: "no-sale-alerts", run: sendNoSaleAlerts },
   { name: "donations", run: donateUnsold },
+  // After the prices, so that a drop is told in the same round.
+  { name: "buyer-alerts", run: sendBuyerAlerts },
   { name: "geo-index", run: syncGeoIndex },
 ];
 

@@ -394,7 +394,17 @@
     "RECEPTION_ISSUE": "{name} reported a problem with “{title}”.",
     "NO_SALE": "“{title}” has gone {time} without a reservation.",
     "DONATION_AVAILABLE": "{name} is donating “{title}”. Reserve it before pickup closes.",
-    "DONATION_MADE": "“{title}” did not sell and became a donation, as you allowed."
+    "DONATION_MADE": "“{title}” did not sell and became a donation, as you allowed.",
+    "LOT_MATCH": "{name} published “{title}” at {price}.",
+    "FAVORITE_LOT": "{name}, whom you follow, published “{title}” at {price}.",
+    "PRICE_DROP": "“{title}” from {name} dropped to {price}.",
+    "away": "{distance} away",
+    "reasons": {
+      "near": "very close",
+      "often": "you buy this often",
+      "urgent": "closing soon",
+      "known": "you have bought from them"
+    }
   },
   "payment": {
     "title": "Payment",
@@ -586,5 +596,10 @@
     "currency": "Currency",
     "recovered": "Recovered",
     "saved": "Saved"
+  },
+  "favorites": {
+    "title": "Sellers you follow",
+    "follow": "Follow",
+    "following": "✓ Following"
   }
 }

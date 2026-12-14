@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { FollowButton } from "@/components/FollowButton";
 import { LivePrice } from "@/components/LivePrice";
 import { LiveRefresh } from "@/components/LiveRefresh";
 import { canReceiveDonations, canReserve } from "@/lib/access";
@@ -47,6 +48,7 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
 
   const { lot, serverNow } = found;
   const { seller } = lot;
+  const following = await getDb().favorite.count({ where: { buyerId: buyer.id, sellerId: seller.id } });
   const distance = distanceKm(buyer, seller);
   const delivers = lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0);
   // Times in the zone where the food is; units in the ones the buyer reads.
@@ -114,7 +116,10 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
       </section>
 
       <section className="card space-y-2 text-sm">
-        <h2 className="text-base font-bold text-forest">{seller.name}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-forest">{seller.name}</h2>
+          <FollowButton sellerId={seller.id} following={following > 0} />
+        </div>
         <p>{`${seller.address ?? ""} · ${formatDistance(distance, buyer.unitSystem, locale)}`}</p>
         <p className="font-semibold">
           {delivers && lot.donatedAt

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { FollowButton } from "@/components/FollowButton";
 import { requireBusiness } from "@/lib/auth";
+import { listFavorites } from "@/lib/favorites";
 import { countries, currencies } from "@/lib/regions";
 import { ProfileForm } from "./ProfileForm";
 
@@ -17,6 +19,7 @@ export default async function ProfilePage() {
       .sort((a, b) => a.label.localeCompare(b.label, locale));
   };
   const zones = Intl.supportedValuesOf("timeZone");
+  const favorites = business.role === "BUYER" ? await listFavorites(business.id) : [];
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -57,6 +60,19 @@ export default async function ProfilePage() {
           noSaleAlertPercents: business.noSaleAlertPercents,
         }}
       />
+      {favorites.length > 0 && (
+        <section className="card space-y-3">
+          <h2 className="font-bold text-forest">{t("favorites.title")}</h2>
+          <ul className="space-y-2">
+            {favorites.map(({ sellerId, seller }) => (
+              <li key={sellerId} className="flex items-center justify-between gap-3 text-sm font-semibold">
+                <span>{seller.name}</span>
+                <FollowButton sellerId={sellerId} following />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /** `type` and `params` are translated when read, in the reader's language. */
 import { getDb } from "./db";
 import { publishEvent } from "./live-feed";
+import type { MatchReason } from "./matching";
 
 export type NotificationType =
   | "RESERVATION_NEW"
@@ -18,7 +19,10 @@ export type NotificationType =
   | "RECEPTION_OK"
   | "RECEPTION_ISSUE"
   | "DONATION_AVAILABLE"
-  | "DONATION_MADE";
+  | "DONATION_MADE"
+  | "LOT_MATCH"
+  | "FAVORITE_LOT"
+  | "PRICE_DROP";
 
 /** Alerts about a lot, such as a donation, have no reservation yet. */
 export type NotificationParams = { title: string; name: string; reservationId?: string };
@@ -32,6 +36,25 @@ export type NoSaleParams = {
   price: number | null;
   handled?: "applied" | "ignored" | "outdated" | "donated";
 };
+
+/** A lot offered to a buyer, with why it was chosen for them. */
+export type MatchParams = {
+  title: string;
+  name: string;
+  distanceKm: number;
+  reasons: MatchReason[];
+  price: number;
+  currency: string;
+};
+
+/** Sends once per key, however often it is asked. */
+export async function notifyOnce(to: string, type: NotificationType, lotId: string, params: MatchParams, dedupeKey: string) {
+  const { count } = await getDb().notification.createMany({
+    data: [{ businessId: to, type, lotId, params, dedupeKey }],
+    skipDuplicates: true,
+  });
+  if (count) await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });
+}
 
 export async function notify(to: string, type: NotificationType, lotId: string, params: NotificationParams) {
   await getDb().notification.create({ data: { businessId: to, type, lotId, params } });

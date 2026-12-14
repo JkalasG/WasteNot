@@ -394,7 +394,17 @@
     "RECEPTION_ISSUE": "{name} reportó un problema con «{title}».",
     "NO_SALE": "«{title}» lleva {time} sin reservarse.",
     "DONATION_AVAILABLE": "{name} dona «{title}». Resérvalo antes de que cierre el recojo.",
-    "DONATION_MADE": "«{title}» no se vendió y pasó a donación, como autorizaste."
+    "DONATION_MADE": "«{title}» no se vendió y pasó a donación, como autorizaste.",
+    "LOT_MATCH": "{name} publicó «{title}» a {price}.",
+    "FAVORITE_LOT": "{name}, que sigues, publicó «{title}» a {price}.",
+    "PRICE_DROP": "«{title}» de {name} bajó a {price}.",
+    "away": "A {distance}",
+    "reasons": {
+      "near": "muy cerca",
+      "often": "lo compras seguido",
+      "urgent": "cierra pronto",
+      "known": "ya le compraste"
+    }
   },
   "payment": {
     "title": "Pago",
@@ -586,5 +596,10 @@
     "currency": "Moneda",
     "recovered": "Recuperado",
     "saved": "Ahorrado"
+  },
+  "favorites": {
+    "title": "Vendedores que sigues",
+    "follow": "Seguir",
+    "following": "✓ Siguiendo"
   }
 }

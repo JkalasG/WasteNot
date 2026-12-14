@@ -2,10 +2,13 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { formatDateTime } from "@/lib/format";
-import type { NoSaleParams, NotificationParams, NotificationType } from "@/lib/notify";
+import { formatDateTime, formatDistance, formatMoney } from "@/lib/format";
+import type { MatchParams, NoSaleParams, NotificationParams, NotificationType } from "@/lib/notify";
 import { MarkRead } from "./MarkRead";
 import { NoSaleAlert } from "./NoSaleAlert";
+
+/** Alerts to buyers, which carry a price and the reasons they arrived. */
+const matchTypes = ["LOT_MATCH", "FAVORITE_LOT", "PRICE_DROP"];
 
 export default async function NotificationsPage() {
   const business = await requireBusiness();
@@ -40,19 +43,28 @@ export default async function NotificationsPage() {
             );
           }
           const params = item.params as NotificationParams;
+          const match = matchTypes.includes(item.type) ? (item.params as MatchParams) : null;
+          const values = match
+            ? { title: match.title, name: match.name, price: formatMoney(match.price, match.currency, locale, business.country) }
+            : params;
+          const why = match && [
+            t("notifications.away", { distance: formatDistance(match.distanceKm, business.unitSystem, locale) }),
+            ...match.reasons.map((reason) => t(`notifications.reasons.${reason}`)),
+          ];
           return (
             <li key={item.id}>
               <Link
                 href={
                   params.reservationId
                     ? `/reservations/${params.reservationId}`
-                    : item.type === "DONATION_AVAILABLE"
+                    : business.role === "BUYER"
                       ? `/buyer/lots/${item.lotId}`
                       : "/seller"
                 }
                 className={`${look} hover:border-forest`}
               >
-                <span className="block font-semibold">{t(`notifications.${item.type as NotificationType}`, params)}</span>
+                <span className="block font-semibold">{t(`notifications.${item.type as NotificationType}`, values)}</span>
+                {why && <span className="block">{why.join(" · ")}</span>}
                 <span className="text-xs">{when}</span>
               </Link>
             </li>
