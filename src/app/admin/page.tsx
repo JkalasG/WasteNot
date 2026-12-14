@@ -1,8 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { requireRole } from "@/lib/auth";
+import { isDemoMode } from "@/lib/demo";
 import { listForReview } from "@/lib/registration";
-import { approveBusiness } from "./actions";
+import { approveBusiness, restartDemo } from "./actions";
 
 export default async function AdminPage() {
   await requireRole("ADMIN");
@@ -53,6 +54,13 @@ export default async function AdminPage() {
           </li>
         ))}
       </ul>
+      {isDemoMode() && (
+        <section className="card space-y-2 text-sm">
+          <h2 className="text-base font-bold text-forest">{t("admin.demoTitle")}</h2>
+          <p>{t("admin.demoText")}</p>
+          <ConfirmButton label={t("admin.reset")} confirmLabel={t("admin.confirmReset")} action={restartDemo} />
+        </section>
+      )}
     </div>
   );
 }

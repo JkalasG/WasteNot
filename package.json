@@ -17,6 +17,7 @@
     "db:deploy": "prisma migrate deploy",
     "worker": "tsx --env-file-if-exists=.env src/worker/index.ts",
     "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "demo:reset": "tsx --env-file-if-exists=.env prisma/reset-demo.ts",
     "test:integration": "tsx --env-file-if-exists=.env --test --test-concurrency=1 tests/integration/*.test.ts"
   },
   "dependencies": {

@@ -646,6 +646,10 @@
     "pending": "{count, plural, =0 {Nada por aprobar} one {# por aprobar} other {# por aprobar}}",
     "approve": "Aprobar",
     "confirm": "Sí, aprobar",
-    "missing": "Sin dato"
+    "missing": "Sin dato",
+    "demoTitle": "Datos de demostración",
+    "demoText": "Vuelve a crear los lotes de demo con plazos cortos. Borra lo que se hizo con las cuentas de demo.",
+    "reset": "Reiniciar la demo",
+    "confirmReset": "Sí, borrar y empezar de nuevo"
   }
 }

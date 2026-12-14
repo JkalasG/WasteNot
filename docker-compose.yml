@@ -38,8 +38,12 @@ services:
     image: wastenot-app
     command: sh -c "npx prisma migrate deploy && npm run db:seed"
     environment: *app-env
+    # The demo lots come with photos, which the app reads from here.
+    volumes:
+      - uploads:/app/uploads
     depends_on:
       db: { condition: service_healthy }
+      redis: { condition: service_healthy }
 
   app:
     image: wastenot-app
