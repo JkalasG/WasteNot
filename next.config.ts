@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   // Stop `next dev` from writing AGENTS.md into the repository.
   agentRules: false,
+  // Room for one lot photo (3 MB) plus the form fields.
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
 };
 
 export default createNextIntlPlugin()(nextConfig);

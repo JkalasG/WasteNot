@@ -11,6 +11,8 @@ RUN npm ci
 
 COPY . .
 RUN npm run build && chown -R node:node .next
+# A new volume copies the ownership of this folder.
+RUN mkdir uploads && chown node:node uploads
 
 USER node
 EXPOSE 3000

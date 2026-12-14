@@ -44,6 +44,8 @@ services:
     image: wastenot-app
     pull_policy: never
     environment: *app-env
+    volumes:
+      - uploads:/app/uploads
     ports:
       - "${APP_PORT:-3000}:3000"
     depends_on:
@@ -67,3 +69,4 @@ services:
 
 volumes:
   db-data:
+  uploads:
