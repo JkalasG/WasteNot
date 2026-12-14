@@ -47,13 +47,18 @@ export function MarketMap({ center, radiusKm, pins, selected, onSelect }: Props)
     };
   }, []);
 
-  // Zoom follows the chosen radius.
+  // Zoom frames the buyer and what is for sale; without pins, the chosen radius.
+  const framed = useEffectEvent(() => pins.map((pin) => [pin.latitude, pin.longitude] as [number, number]));
   useEffect(() => {
     if (!state.current) return;
     const { L, map } = state.current;
     const { latitude, longitude } = start();
     // Not animated: switching to the list in mid-zoom would leave Leaflet on a removed map.
-    map.fitBounds(L.latLng(latitude, longitude).toBounds(radiusKm * 2000), { animate: false });
+    const points = framed();
+    const bounds = points.length
+      ? L.latLngBounds([[latitude, longitude], ...points])
+      : L.latLng(latitude, longitude).toBounds(radiusKm * 2000);
+    map.fitBounds(bounds, { animate: false, maxZoom: 15, padding: [40, 40] });
   }, [radiusKm, ready]);
 
   // Prices tick every second: markers are redrawn only when they look different.
