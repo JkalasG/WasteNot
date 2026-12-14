@@ -89,6 +89,7 @@ enum LotStatus {
   RESERVED
   COMPLETED
   EXPIRED
+  WITHDRAWN
 }
 
 enum FulfillmentMethod {

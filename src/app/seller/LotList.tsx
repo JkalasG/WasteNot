@@ -5,6 +5,7 @@ import type { CurrentBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney, formatWeight } from "@/lib/format";
 import { effectiveStatus } from "@/lib/lot-rules";
+import { WithdrawButton } from "./WithdrawButton";
 
 const badge: Record<LotStatus, string> = {
   AVAILABLE: "bg-fresh/20 text-forest",
@@ -12,6 +13,7 @@ const badge: Record<LotStatus, string> = {
   RESERVED: "bg-amber/20",
   COMPLETED: "bg-forest text-white",
   EXPIRED: "bg-slate-ink/10",
+  WITHDRAWN: "bg-slate-ink/10",
 };
 
 export async function LotList({ seller }: { seller: CurrentBusiness }) {
@@ -47,16 +49,17 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
                 <s className="opacity-60">{money(lot.referencePrice.toNumber())}</s>
               </p>
               <p className="text-xs">{t("myLots.pickupUntil", { time: formatDateTime(lot.pickupEnd, seller.timezone, locale) })}</p>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badge[status]}`}>
-                  {t(`enums.LotStatus.${status}`)}
-                </span>
-                {seller.verified && (
+              <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${badge[status]}`}>
+                {t(`enums.LotStatus.${status}`)}
+              </span>
+              {seller.verified && (
+                <div className="mt-1 flex flex-wrap items-center gap-x-4">
                   <Link href={`/seller/new?from=${lot.id}`} className="py-1 font-semibold underline">
                     {t("myLots.repeat")}
                   </Link>
-                )}
-              </div>
+                  {status === "AVAILABLE" && <WithdrawButton lotId={lot.id} />}
+                </div>
+              )}
             </div>
           </li>
         );

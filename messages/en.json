@@ -94,7 +94,8 @@
       "LOCKED": "Being reserved",
       "RESERVED": "Reserved",
       "COMPLETED": "Completed",
-      "EXPIRED": "Expired"
+      "EXPIRED": "Expired",
+      "WITHDRAWN": "Withdrawn"
     },
     "FulfillmentMethod": {
       "PICKUP": "Pick-up",
@@ -253,6 +254,9 @@
     "published": "Lot posted.",
     "empty": "You have not posted any lot yet.",
     "repeat": "Repeat",
-    "pickupUntil": "Pickup until: {time}"
+    "pickupUntil": "Pickup until: {time}",
+    "withdraw": "Withdraw",
+    "confirmWithdraw": "Yes, withdraw",
+    "keep": "No"
   }
 }

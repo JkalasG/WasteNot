@@ -94,7 +94,8 @@
       "LOCKED": "Reservando…",
       "RESERVED": "Reservado",
       "COMPLETED": "Entregado",
-      "EXPIRED": "Vencido"
+      "EXPIRED": "Vencido",
+      "WITHDRAWN": "Retirado"
     },
     "FulfillmentMethod": {
       "PICKUP": "Recojo en el local",
@@ -253,6 +254,9 @@
     "published": "Lote publicado.",
     "empty": "Todavía no publicaste ningún lote.",
     "repeat": "Repetir",
-    "pickupUntil": "Recojo hasta: {time}"
+    "pickupUntil": "Recojo hasta: {time}",
+    "withdraw": "Retirar",
+    "confirmWithdraw": "Sí, retirar",
+    "keep": "No"
   }
 }

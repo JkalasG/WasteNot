@@ -1,0 +1,36 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { withdrawLot } from "./actions";
+
+/** Two taps: withdrawing cannot be undone. */
+export function WithdrawButton({ lotId }: { lotId: string }) {
+  const t = useTranslations("myLots");
+  const [asking, setAsking] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  if (!asking) {
+    return (
+      <button type="button" onClick={() => setAsking(true)} className="py-1 font-semibold text-red-800 underline">
+        {t("withdraw")}
+      </button>
+    );
+  }
+
+  return (
+    <span className="flex items-center gap-3">
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => startTransition(() => withdrawLot(lotId))}
+        className="rounded-full bg-red-800 px-3 py-1 font-semibold text-white disabled:opacity-60"
+      >
+        {t("confirmWithdraw")}
+      </button>
+      <button type="button" onClick={() => setAsking(false)} className="py-1 underline">
+        {t("keep")}
+      </button>
+    </span>
+  );
+}
