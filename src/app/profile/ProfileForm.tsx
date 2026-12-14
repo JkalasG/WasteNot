@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState, type FormEvent, type ReactNo
 import { useTranslations } from "next-intl";
 import { LocationPicker } from "@/components/LocationPicker";
 import { kmPerMile } from "@/lib/regions";
+import { poundsPerKg } from "@/lib/units";
 import { saveProfile, type ProfileState } from "./actions";
 
 type Option = { value: string; label: string };
@@ -26,6 +27,7 @@ export type ProfileValues = {
   deliveryFee: number | null;
   noSaleAlertsEnabled: boolean;
   noSaleAlertPercents: number[];
+  wasteBaselineKgWeek: number | null;
 };
 
 type Props = {
@@ -46,6 +48,12 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
   // The radius is kept in km; `draft` holds what is being typed in the chosen unit.
   const [radiusKm, setRadiusKm] = useState(initial.deliveryRadiusKm);
   const [draft, setDraft] = useState<string | null>(null);
+
+  // Kept in kg, typed in the chosen unit.
+  const [baselineKg, setBaselineKg] = useState(initial.wasteBaselineKgWeek);
+  const [baselineDraft, setBaselineDraft] = useState<string | null>(null);
+  const perWeight = units === "IMPERIAL" ? 1 / poundsPerKg : 1;
+  const baselineText = baselineDraft ?? (baselineKg === null ? "" : String(Number((baselineKg / perWeight).toFixed(1))));
 
   const perUnit = units === "IMPERIAL" ? kmPerMile : 1;
   const radiusText = draft ?? (radiusKm === null ? "" : String(Number((radiusKm / perUnit).toFixed(1))));
@@ -130,6 +138,7 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
             onChange={(event) => {
               setUnits(event.target.value as UnitSystem);
               setDraft(null);
+              setBaselineDraft(null);
             }}
             className="field"
           >
@@ -189,6 +198,30 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
               )}
             </div>
           )}
+        </fieldset>
+      )}
+
+      {isSeller && (
+        <fieldset className="card space-y-3">
+          <legend className="sr-only">{t("profile.baseline", { unit: units === "IMPERIAL" ? "lb" : "kg" })}</legend>
+          {field(
+            "wasteBaselineKgWeek",
+            t("profile.baseline", { unit: units === "IMPERIAL" ? "lb" : "kg" }),
+            <input
+              inputMode="decimal"
+              value={baselineText}
+              onChange={(event) => {
+                const text = event.target.value.replace(",", ".");
+                setBaselineDraft(text);
+                const value = Number(text);
+                // Something that is not a number is sent as typed, for the server to refuse.
+                setBaselineKg(text.trim() ? (Number.isFinite(value) ? Number((value * perWeight).toFixed(1)) : -1) : null);
+              }}
+              className="field"
+            />,
+          )}
+          <input type="hidden" name="wasteBaselineKgWeek" value={baselineKg ?? ""} />
+          <p className="text-xs">{t("profile.baselineHint")}</p>
         </fieldset>
       )}
 

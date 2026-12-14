@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import type { CurrentBusiness } from "@/lib/auth";
 
-export async function BusinessPanel({ business, children }: { business: CurrentBusiness; children?: ReactNode }) {
+export async function BusinessPanel({ business, children }: { business: CurrentBusiness; children: ReactNode }) {
   const t = await getTranslations();
 
   return (
@@ -17,7 +17,7 @@ export async function BusinessPanel({ business, children }: { business: CurrentB
           {t(business.role === "SELLER" ? "panel.cannotPublish" : "panel.cannotReserve")}
         </p>
       )}
-      {children ?? <p className="card mt-6">{t("pages.comingSoon")}</p>}
+      {children}
     </>
   );
 }

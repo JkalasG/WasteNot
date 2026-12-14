@@ -1,6 +1,7 @@
 /** The purchase note as a one-page A4 PDF. */
 import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import QRCode from "qrcode";
+import { printable } from "./pdf-text";
 import type { ReceiptSection } from "./receipt";
 
 type Content = {
@@ -16,18 +17,6 @@ type Content = {
 const page = { width: 595, height: 842, margin: 48 };
 const forest = rgb(0.106, 0.263, 0.196);
 const ink = rgb(0.12, 0.16, 0.2);
-
-/** The built-in fonts cover Western European text only: anything else becomes "?". */
-function printable(font: PDFFont, text: string) {
-  return Array.from(text.replace(/\s/g, " "), (character) => {
-    try {
-      font.encodeText(character);
-      return character;
-    } catch {
-      return "?";
-    }
-  }).join("");
-}
 
 function wrap(font: PDFFont, size: number, width: number, text: string) {
   const lines: string[] = [];

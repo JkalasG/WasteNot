@@ -17,6 +17,15 @@ export const co2Factors: Record<LotCategory, { kgCo2ePerKg: number; product: str
   PREPARED_BASES: { kgCo2ePerKg: 2.09, product: "Tomatoes" },
 };
 
+/**
+ * One meal equivalent, the factor WRAP recommends for redistributed surplus food:
+ * https://wrap.ngo/resources/guide/reporting-amounts-food-surplus-redistributed-weight-and-meal-equivalents-wrap
+ * It is a single convention for any food, not one per category.
+ */
+export const kgPerMeal = 0.42;
+
+export const mealsFrom = (kg: number) => Math.floor(Math.round(kg * 1000) / (kgPerMeal * 1000));
+
 type Exchange = {
   category: LotCategory;
   quantityKg: number;

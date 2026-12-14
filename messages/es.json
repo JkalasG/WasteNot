@@ -27,9 +27,6 @@
     "impactTitle": "Impacto",
     "impactText": "Alimentos rescatados y emisiones evitadas."
   },
-  "pages": {
-    "comingSoon": "Esta sección está en construcción."
-  },
   "notFound": {
     "title": "No encontramos esta página",
     "back": "Volver al inicio"
@@ -202,7 +199,8 @@
     "promoOverlap": "Se cruza con otra promoción.",
     "changeSameTime": "Ya hay un cambio a esa hora.",
     "tooManySchedules": "Llegaste al máximo de programaciones de este lote.",
-    "percentRange": "Usa números enteros entre 10 y 95."
+    "percentRange": "Usa números enteros entre 10 y 95.",
+    "baselineRange": "Escribe un peso entre 0,1 y 100.000 kg, o déjalo vacío."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -231,7 +229,9 @@
     "alertsEnabled": "Avisarme cuando un lote no se reserva",
     "noSaleFirst": "Primer aviso (%)",
     "noSaleSecond": "Segundo aviso (%)",
-    "alertsHint": "Porcentaje del tiempo entre que publicas y cierra el recojo. 50 es la mitad."
+    "alertsHint": "Porcentaje del tiempo entre que publicas y cierra el recojo. 50 es la mitad.",
+    "baseline": "Comida que solías botar por semana ({unit}, opcional)",
+    "baselineHint": "Sirve para mostrar cuánto de tu merma habitual estás rescatando."
   },
   "lot": {
     "newTitle": "Publicar un lote",
@@ -542,5 +542,49 @@
     "confirm": "Sí, donar gratis",
     "onlyKitchens": "Esta donación es solo para comedores comunitarios verificados.",
     "freeDelivery": "Envían a tu local sin costo"
+  },
+  "impactPage": {
+    "title": "Impacto",
+    "mine": "Tu impacto",
+    "network": "Toda la red",
+    "rescued": "Comida rescatada",
+    "sold": "Vendida: {weight}",
+    "donated": "Donada: {weight}",
+    "co2": "CO₂e evitado",
+    "meals": "Raciones equivalentes",
+    "exchanges": "Entregas",
+    "recovered": "Ingreso recuperado",
+    "saved": "Ahorro al comprar",
+    "rescueRate": "Tasa de rescate",
+    "rescueRateHint": "De lo publicado que ya cerró",
+    "wait": "Tiempo hasta la reserva",
+    "waitHint": "Promedio desde que se publica",
+    "noData": "Sin datos todavía",
+    "empty": "Todavía no hay entregas. Los contadores suben al validar el primer QR.",
+    "baseline": "En los últimos 30 días rescataste {share} de tu merma habitual ({weight}).",
+    "sources": "Cómo se calcula",
+    "co2Note": "Factores de emisión en kg de CO₂e por kg de alimento. Son promedios mundiales de un producto representativo de cada categoría: una estimación, no una medición.",
+    "co2Source": "Poore y Nemecek (2018), publicados por Our World in Data",
+    "mealNote": "Una ración equivale a {grams} g de comida, la misma para toda categoría.",
+    "mealSource": "Guía de WRAP",
+    "moneyNote": "Los montos no incluyen el costo de envío y no se suman entre monedas. El ahorro se compara con el precio de referencia.",
+    "export": "Exportar un mes",
+    "month": "Mes",
+    "csv": "Descargar CSV",
+    "pdf": "Descargar PDF"
+  },
+  "impactReport": {
+    "title": "Impacto de {name} · {month}",
+    "network": "Toda la red",
+    "date": "Fecha",
+    "lot": "Lote",
+    "category": "Categoría",
+    "type": "Tipo",
+    "sale": "Venta",
+    "kg": "kg",
+    "co2": "kg CO₂e",
+    "currency": "Moneda",
+    "recovered": "Recuperado",
+    "saved": "Ahorrado"
   }
 }

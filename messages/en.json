@@ -27,9 +27,6 @@
     "impactTitle": "Impact",
     "impactText": "Food rescued and emissions avoided."
   },
-  "pages": {
-    "comingSoon": "This section is under construction."
-  },
   "notFound": {
     "title": "We couldn't find this page",
     "back": "Back to home"
@@ -202,7 +199,8 @@
     "promoOverlap": "It overlaps another promotion.",
     "changeSameTime": "There is already a change at that time.",
     "tooManySchedules": "This lot reached its maximum of scheduled items.",
-    "percentRange": "Use whole numbers from 10 to 95."
+    "percentRange": "Use whole numbers from 10 to 95.",
+    "baselineRange": "Enter a weight between 0.1 and 100,000 kg, or leave it empty."
   },
   "profile": {
     "business": "Business details",
@@ -231,7 +229,9 @@
     "alertsEnabled": "Tell me when a lot is not being reserved",
     "noSaleFirst": "First alert (%)",
     "noSaleSecond": "Second alert (%)",
-    "alertsHint": "Share of the time between publishing and pickup closing. 50 is halfway."
+    "alertsHint": "Share of the time between publishing and pickup closing. 50 is halfway.",
+    "baseline": "Food you used to throw away per week ({unit}, optional)",
+    "baselineHint": "Used to show how much of your usual waste you are rescuing."
   },
   "lot": {
     "newTitle": "Post a lot",
@@ -542,5 +542,49 @@
     "confirm": "Yes, give it away",
     "onlyKitchens": "This donation is only for verified community kitchens.",
     "freeDelivery": "They deliver to you for free"
+  },
+  "impactPage": {
+    "title": "Impact",
+    "mine": "Your impact",
+    "network": "The whole network",
+    "rescued": "Food rescued",
+    "sold": "Sold: {weight}",
+    "donated": "Donated: {weight}",
+    "co2": "CO₂e avoided",
+    "meals": "Meal equivalents",
+    "exchanges": "Handovers",
+    "recovered": "Revenue recovered",
+    "saved": "Saved by buying",
+    "rescueRate": "Rescue rate",
+    "rescueRateHint": "Of what was published and has closed",
+    "wait": "Time to reservation",
+    "waitHint": "Average since publishing",
+    "noData": "No data yet",
+    "empty": "No handovers yet. The counters move when the first QR is validated.",
+    "baseline": "In the last 30 days you rescued {share} of your usual waste ({weight}).",
+    "sources": "How it is calculated",
+    "co2Note": "Emission factors in kg CO₂e per kg of food. They are global averages of one representative product per category: an estimate, not a measurement.",
+    "co2Source": "Poore and Nemecek (2018), as published by Our World in Data",
+    "mealNote": "One meal equals {grams} g of food, the same for every category.",
+    "mealSource": "WRAP guidance",
+    "moneyNote": "Amounts exclude delivery fees and are not added across currencies. Savings are compared with the reference price.",
+    "export": "Export a month",
+    "month": "Month",
+    "csv": "Download CSV",
+    "pdf": "Download PDF"
+  },
+  "impactReport": {
+    "title": "Impact of {name} · {month}",
+    "network": "The whole network",
+    "date": "Date",
+    "lot": "Lot",
+    "category": "Category",
+    "type": "Type",
+    "sale": "Sale",
+    "kg": "kg",
+    "co2": "kg CO₂e",
+    "currency": "Currency",
+    "recovered": "Recovered",
+    "saved": "Saved"
   }
 }

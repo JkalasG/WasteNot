@@ -125,7 +125,7 @@ export async function verifyHandover(
   if (!done) return fail("alreadyDone");
 
   await announce(lot.id, [sellerId, buyer.id]);
-  await publishEvent({ type: "IMPACT_UPDATED", lotId: lot.id, to: [sellerId, buyer.id] });
+  await publishEvent({ type: "IMPACT_UPDATED", lotId: lot.id });
   await notify(buyer.id, "HANDOVER_DONE", lot.id, { title: lot.title, name: lot.seller.name, reservationId: found.id });
   return { ok: true, reservationId: found.id };
 }

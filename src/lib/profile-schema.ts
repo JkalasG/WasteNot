@@ -30,6 +30,13 @@ const percent = z.number({ error: "percentRange" }).int("percentRange").min(10, 
 const selling = {
   paymentInstructions: text(500),
   noSaleAlertsEnabled: z.boolean().optional(),
+  // Empty means "not told", which clears it.
+  wasteBaselineKgWeek: z
+    .preprocess(
+      (value) => (value === "" ? null : typeof value === "string" ? Number(value) : value),
+      z.number({ error: "baselineRange" }).min(0.1, "baselineRange").max(100_000, "baselineRange").nullable(),
+    )
+    .optional(),
   noSaleAlertPercents: z
     .array(percent)
     .max(2, "percentRange")

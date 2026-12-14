@@ -7,8 +7,10 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
+import { impactSummary, rescueIndicators } from "../../src/lib/dashboard";
 import { getDb } from "../../src/lib/db";
 import { startDelivery, submitReception, verifyHandover } from "../../src/lib/handover";
+import { listExchanges } from "../../src/lib/impact-export";
 import { reviewProof, submitProof } from "../../src/lib/payments";
 import type { ReceiptSnapshot } from "../../src/lib/receipt";
 import { findReceipt } from "../../src/lib/receipts";
@@ -178,4 +180,23 @@ test("the reception check is sent once, after the handover, and a problem needs 
   assert.deepEqual(await submitReception(seller.id, reservation.id, fine), { ok: false, error: "notAllowed" });
   assert.deepEqual(await submitReception(buyer.id, reservation.id, { ...bad, note: "Faltaban 200 g" }), { ok: true });
   assert.deepEqual(await submitReception(buyer.id, reservation.id, fine), { ok: false, error: "notAllowed" });
+});
+
+test("the dashboard totals match the handovers, per side", async () => {
+  // Two handovers so far; the cancelled delivery does not count.
+  const sales = await impactSummary({ sellerId: seller.id });
+  assert.equal(sales.soldKg, 4);
+  assert.equal(sales.donatedKg, 0);
+  assert.equal(sales.exchanges, 2);
+  assert.deepEqual(sales.money, [{ currency: "BOB", sellerRecovered: 80, buyerSaved: 120 }]);
+  assert.deepEqual(await impactSummary({ buyerId: buyer.id }), sales);
+  assert.equal((await impactSummary({ sellerId: otherSeller.id })).exchanges, 0);
+
+  const range = { from: new Date(Date.now() - hour), to: new Date(Date.now() + hour) };
+  assert.equal((await listExchanges({ sellerId: seller.id }, range)).length, 2);
+  assert.equal((await listExchanges({ buyerId: otherSeller.id }, range)).length, 0);
+
+  const indicators = await rescueIndicators({ sellerId: seller.id });
+  assert.equal(indicators.rescueRate, 1);
+  assert.ok(indicators.msToReservation !== null && indicators.msToReservation >= 0);
 });
