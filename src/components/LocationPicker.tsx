@@ -53,14 +53,14 @@ export function LocationPicker({ value, onChange }: { value: Position; onChange:
 
     return () => {
       cancelled = true;
-      map.current?.remove();
+      map.current?.stop().remove();
       map.current = null;
     };
   }, []);
 
   useEffect(() => {
     marker.current?.setLatLng([value.latitude, value.longitude]);
-    map.current?.panTo([value.latitude, value.longitude]);
+    map.current?.panTo([value.latitude, value.longitude], { animate: false });
   }, [value.latitude, value.longitude]);
 
   function locate() {

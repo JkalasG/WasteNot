@@ -41,7 +41,7 @@ export function MarketMap({ center, radiusKm, pins, selected, onSelect }: Props)
 
     return () => {
       cancelled = true;
-      state.current?.map.remove();
+      state.current?.map.stop().remove();
       state.current = null;
       setReady(false);
     };
@@ -52,7 +52,8 @@ export function MarketMap({ center, radiusKm, pins, selected, onSelect }: Props)
     if (!state.current) return;
     const { L, map } = state.current;
     const { latitude, longitude } = start();
-    map.fitBounds(L.latLng(latitude, longitude).toBounds(radiusKm * 2000));
+    // Not animated: switching to the list in mid-zoom would leave Leaflet on a removed map.
+    map.fitBounds(L.latLng(latitude, longitude).toBounds(radiusKm * 2000), { animate: false });
   }, [radiusKm, ready]);
 
   // Prices tick every second: markers are redrawn only when they look different.
