@@ -1,7 +1,6 @@
 # WasteNot
 
 Red B2B de rescate de insumos en tiempo real (Arbiter Hacks V1).
-El avance está en [plan_por_fases_wastenot.md](plan_por_fases_wastenot.md).
 
 ## Levantar todo con Docker
 

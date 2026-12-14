@@ -8,15 +8,10 @@ const listeners = new Set<Listener>();
 let source: EventSource | null = null;
 
 function connect() {
-  let dropped = false;
   source = new EventSource("/api/events/stream");
-  source.onopen = () => {
-    if (dropped) listeners.forEach((listener) => listener.resync());
-    dropped = false;
-  };
-  source.onerror = () => {
-    dropped = true;
-  };
+  // Runs on the first connection too: what happened between drawing the screen
+  // and connecting was not heard, and Pub/Sub does not keep it.
+  source.onopen = () => listeners.forEach((listener) => listener.resync());
   source.onmessage = (message) => {
     const event = parseLiveEvent(message.data);
     if (event) listeners.forEach((listener) => listener.event(event));
@@ -24,8 +19,8 @@ function connect() {
 }
 
 /**
- * Listens to the live stream. `onResync` runs after a dropped connection comes
- * back: Pub/Sub does not keep what happened in between.
+ * Listens to the live stream. `onResync` runs each time the connection opens,
+ * including after a drop: the screen asks the server again.
  */
 export function useLiveFeed(onEvent: (event: LiveEvent) => void, onResync: () => void) {
   const handleEvent = useEffectEvent(onEvent);
