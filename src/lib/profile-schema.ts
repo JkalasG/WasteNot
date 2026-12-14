@@ -24,13 +24,26 @@ const common = z.object({
   unitSystem: z.enum(["METRIC", "IMPERIAL"], { error: "invalidUnits" }),
 });
 
-const noDelivery = common.extend({
+const percent = z.number({ error: "percentRange" }).int("percentRange").min(10, "percentRange").max(95, "percentRange");
+
+/** Seller only: payment, and when to be told that a lot is not selling. */
+const selling = {
   paymentInstructions: text(500),
+  noSaleAlertsEnabled: z.boolean().optional(),
+  noSaleAlertPercents: z
+    .array(percent)
+    .max(2, "percentRange")
+    .transform((values) => [...new Set(values)].sort((a, b) => a - b))
+    .optional(),
+};
+
+const noDelivery = common.extend({
+  ...selling,
   offersDelivery: z.literal(false),
 });
 
 const withDelivery = common.extend({
-  paymentInstructions: text(500),
+  ...selling,
   offersDelivery: z.literal(true),
   deliveryRadiusKm: number(0.5, 50, "radiusRange"),
   deliveryFee: number(0, 1_000_000, "feeRange"),
@@ -42,7 +55,16 @@ export type FieldErrors = Partial<Record<string, string>>;
 
 /** Buyers only get the common fields: payment and delivery belong to sellers. */
 export function parseProfile(input: Record<string, unknown>, isSeller: boolean) {
-  const values = { ...input, offersDelivery: input.offersDelivery === "on" };
+  const filled = (value: unknown) => typeof value === "string" && value.trim() !== "";
+  // Read only when the form has the fields, so nothing is switched off by accident.
+  const alerts =
+    typeof input.noSaleFirst === "string"
+      ? {
+          noSaleAlertsEnabled: input.noSaleAlertsEnabled === "on",
+          noSaleAlertPercents: [input.noSaleFirst, input.noSaleSecond].filter(filled).map(Number),
+        }
+      : { noSaleAlertsEnabled: undefined, noSaleAlertPercents: undefined };
+  const values = { ...input, ...alerts, offersDelivery: input.offersDelivery === "on" };
   const result = (isSeller ? sellerSchema : common).safeParse(values);
   if (result.success) return { data: result.data, errors: null };
 

@@ -201,7 +201,8 @@
     "promoNotLower": "The promo must be cheaper than the current price.",
     "promoOverlap": "It overlaps another promotion.",
     "changeSameTime": "There is already a change at that time.",
-    "tooManySchedules": "This lot reached its maximum of scheduled items."
+    "tooManySchedules": "This lot reached its maximum of scheduled items.",
+    "percentRange": "Use whole numbers from 10 to 95."
   },
   "profile": {
     "business": "Business details",
@@ -225,7 +226,12 @@
     "fee": "Delivery fee ({currency})",
     "save": "Save changes",
     "saved": "Changes saved.",
-    "taxId": "Tax ID (NIT, RUC, EIN…)"
+    "taxId": "Tax ID (NIT, RUC, EIN…)",
+    "alerts": "No-sale alerts",
+    "alertsEnabled": "Tell me when a lot is not being reserved",
+    "noSaleFirst": "First alert (%)",
+    "noSaleSecond": "Second alert (%)",
+    "alertsHint": "Share of the time between publishing and pickup closing. 50 is halfway."
   },
   "lot": {
     "newTitle": "Post a lot",
@@ -383,7 +389,8 @@
     "DELIVERY_ON_WAY": "{name} sent “{title}”: it is on the way.",
     "HANDOVER_DONE": "Handover of “{title}” recorded. Tell {name} how it arrived.",
     "RECEPTION_OK": "{name} received “{title}” as agreed.",
-    "RECEPTION_ISSUE": "{name} reported a problem with “{title}”."
+    "RECEPTION_ISSUE": "{name} reported a problem with “{title}”.",
+    "NO_SALE": "“{title}” has gone {time} without a reservation."
   },
   "payment": {
     "title": "Payment",
@@ -511,5 +518,15 @@
     "stopEditing": "Stop editing",
     "changeHint": "A change leaves the price fixed: if it was dropping on its own, it stops.",
     "promoHint": "When it ends, the previous price returns."
+  },
+  "noSale": {
+    "suggest": "Try lowering it to {price}.",
+    "noLower": "The price is already too low to suggest another.",
+    "apply": "Apply {price}",
+    "edit": "Edit price",
+    "ignore": "Ignore",
+    "applied": "✓ Price applied",
+    "ignored": "Alert ignored",
+    "outdated": "The lot has changed: nothing was applied."
   }
 }

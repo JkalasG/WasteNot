@@ -201,7 +201,8 @@
     "promoNotLower": "La promo debe ser más barata que el precio de ahora.",
     "promoOverlap": "Se cruza con otra promoción.",
     "changeSameTime": "Ya hay un cambio a esa hora.",
-    "tooManySchedules": "Llegaste al máximo de programaciones de este lote."
+    "tooManySchedules": "Llegaste al máximo de programaciones de este lote.",
+    "percentRange": "Usa números enteros entre 10 y 95."
   },
   "profile": {
     "business": "Datos del comercio",
@@ -225,7 +226,12 @@
     "fee": "Costo de envío ({currency})",
     "save": "Guardar cambios",
     "saved": "Cambios guardados.",
-    "taxId": "Identificación fiscal (NIT, RUC, EIN…)"
+    "taxId": "Identificación fiscal (NIT, RUC, EIN…)",
+    "alerts": "Avisos si no hay ventas",
+    "alertsEnabled": "Avisarme cuando un lote no se reserva",
+    "noSaleFirst": "Primer aviso (%)",
+    "noSaleSecond": "Segundo aviso (%)",
+    "alertsHint": "Porcentaje del tiempo entre que publicas y cierra el recojo. 50 es la mitad."
   },
   "lot": {
     "newTitle": "Publicar un lote",
@@ -383,7 +389,8 @@
     "DELIVERY_ON_WAY": "{name} ya envió «{title}»: va en camino.",
     "HANDOVER_DONE": "Entrega de «{title}» registrada. Confirma a {name} cómo llegó.",
     "RECEPTION_OK": "{name} recibió conforme «{title}».",
-    "RECEPTION_ISSUE": "{name} reportó un problema con «{title}»."
+    "RECEPTION_ISSUE": "{name} reportó un problema con «{title}».",
+    "NO_SALE": "«{title}» lleva {time} sin reservarse."
   },
   "payment": {
     "title": "Pago",
@@ -511,5 +518,15 @@
     "stopEditing": "Dejar de editar",
     "changeHint": "El cambio deja el precio fijo: si bajaba solo, deja de hacerlo.",
     "promoHint": "Al terminar vuelve el precio anterior."
+  },
+  "noSale": {
+    "suggest": "Prueba bajarlo a {price}.",
+    "noLower": "El precio ya está muy bajo para sugerir otro.",
+    "apply": "Aplicar {price}",
+    "edit": "Editar precio",
+    "ignore": "Ignorar",
+    "applied": "✓ Precio aplicado",
+    "ignored": "Aviso ignorado",
+    "outdated": "El lote ya cambió: no se aplicó."
   }
 }

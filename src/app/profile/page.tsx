@@ -52,6 +52,8 @@ export default async function ProfilePage() {
           offersDelivery: business.offersDelivery,
           deliveryRadiusKm: business.deliveryRadiusKm,
           deliveryFee: business.deliveryFee?.toNumber() ?? null,
+          noSaleAlertsEnabled: business.noSaleAlertsEnabled,
+          noSaleAlertPercents: business.noSaleAlertPercents,
         }}
       />
     </div>

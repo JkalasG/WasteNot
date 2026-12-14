@@ -24,6 +24,8 @@ export type ProfileValues = {
   offersDelivery: boolean;
   deliveryRadiusKm: number | null;
   deliveryFee: number | null;
+  noSaleAlertsEnabled: boolean;
+  noSaleAlertPercents: number[];
 };
 
 type Props = {
@@ -187,6 +189,32 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
               )}
             </div>
           )}
+        </fieldset>
+      )}
+
+      {isSeller && (
+        <fieldset className="card space-y-3">
+          <legend className="sr-only">{t("profile.alerts")}</legend>
+          <h2 className="font-bold text-forest">{t("profile.alerts")}</h2>
+          <label className="flex items-center gap-3 text-sm font-semibold">
+            <input
+              type="checkbox"
+              name="noSaleAlertsEnabled"
+              defaultChecked={initial.noSaleAlertsEnabled}
+              className="size-5 accent-forest"
+            />
+            {t("profile.alertsEnabled")}
+          </label>
+          <div className="grid grid-cols-2 gap-4">
+            {(["noSaleFirst", "noSaleSecond"] as const).map((name, index) => (
+              <label key={name} className="block text-sm font-semibold">
+                {t(`profile.${name}`)}
+                <input name={name} inputMode="numeric" defaultValue={initial.noSaleAlertPercents[index] ?? ""} className="field" />
+              </label>
+            ))}
+          </div>
+          <p className="text-xs">{t("profile.alertsHint")}</p>
+          {error("noSaleAlertPercents")}
         </fieldset>
       )}
 

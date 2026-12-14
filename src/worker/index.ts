@@ -1,11 +1,12 @@
 /**
  * Background process for everything that depends on the clock:
- * reservation time limits, lot expiry and prices.
+ * reservation time limits, lot expiry, prices and "no sales yet" alerts.
  */
 import { applyPrices } from "@/lib/apply-prices";
 import { getDb } from "@/lib/db";
 import { expireLots } from "@/lib/expire-lots";
 import { syncGeoIndex } from "@/lib/geo-index";
+import { sendNoSaleAlerts } from "@/lib/no-sale";
 import { rejectUnansweredDeliveries, releaseExpiredLocks } from "@/lib/reservations";
 import { getRedis } from "@/lib/redis";
 import { heartbeatKey, heartbeatTtlSeconds, tickSeconds } from "@/lib/worker-heartbeat";
@@ -17,6 +18,7 @@ const jobs: Job[] = [
   { name: "unanswered-deliveries", run: rejectUnansweredDeliveries },
   { name: "expire-lots", run: expireLots },
   { name: "prices", run: applyPrices },
+  { name: "no-sale-alerts", run: sendNoSaleAlerts },
   { name: "geo-index", run: syncGeoIndex },
 ];
 

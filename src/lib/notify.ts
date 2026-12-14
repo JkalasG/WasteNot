@@ -20,6 +20,16 @@ export type NotificationType =
 
 export type NotificationParams = { title: string; name: string; reservationId: string };
 
+/** "No sales yet". Numbers stay raw: they are written in the reader's language. */
+export type NoSaleParams = {
+  title: string;
+  percent: number;
+  waitingMs: number;
+  currency: string;
+  price: number | null;
+  handled?: "applied" | "ignored" | "outdated";
+};
+
 export async function notify(to: string, type: NotificationType, lotId: string, params: NotificationParams) {
   await getDb().notification.create({ data: { businessId: to, type, lotId, params } });
   await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });

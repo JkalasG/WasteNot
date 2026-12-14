@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireBusiness } from "@/lib/auth";
+import { requireBusiness, requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { isUuid } from "@/lib/ids";
+import { applySuggestion, dismissAlert } from "@/lib/no-sale";
 
 export async function markAllRead() {
   const business = await requireBusiness();
@@ -12,4 +14,16 @@ export async function markAllRead() {
   });
   // Refreshes the counter in the header.
   if (count) revalidatePath("/", "layout");
+}
+
+export async function applyAlert(notificationId: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(notificationId)) await applySuggestion(seller.id, notificationId);
+  revalidatePath("/", "layout");
+}
+
+export async function ignoreAlert(notificationId: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(notificationId)) await dismissAlert(seller.id, notificationId);
+  revalidatePath("/", "layout");
 }
