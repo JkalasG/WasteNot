@@ -91,6 +91,12 @@ async function Figures({ scope, units, country }: { scope: Scope; units: UnitSys
               <dd className="text-xl font-bold tabular-nums text-forest">
                 {formatMoney(money[field], money.currency, locale, country)}
               </dd>
+              {/* Both are parts of the same reference value. */}
+              {money.sellerRecovered + money.buyerSaved > 0 && (
+                <dd className="text-xs">
+                  {t("ofReference", { share: percent(money[field] / (money.sellerRecovered + money.buyerSaved)) })}
+                </dd>
+              )}
             </div>
           ))}
         </dl>

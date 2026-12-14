@@ -589,7 +589,8 @@
     "export": "Export a month",
     "month": "Month",
     "csv": "Download CSV",
-    "pdf": "Download PDF"
+    "pdf": "Download PDF",
+    "ofReference": "{share} of the reference value"
   },
   "impactReport": {
     "title": "Impact of {name} · {month}",

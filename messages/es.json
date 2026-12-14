@@ -589,7 +589,8 @@
     "export": "Exportar un mes",
     "month": "Mes",
     "csv": "Descargar CSV",
-    "pdf": "Descargar PDF"
+    "pdf": "Descargar PDF",
+    "ofReference": "{share} del valor de referencia"
   },
   "impactReport": {
     "title": "Impacto de {name} · {month}",
