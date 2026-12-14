@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# generated
+src/generated/
+
+# user uploads
+uploads/
