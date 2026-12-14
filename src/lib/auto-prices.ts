@@ -3,6 +3,7 @@
  * Whoever charges must still call `currentPrice`: this runs every few seconds.
  */
 import { getDb } from "./db";
+import { publishEvent } from "./live-feed";
 import { currentPrice } from "./pricing";
 
 export async function applyAutoPrices(now: Date) {
@@ -25,7 +26,7 @@ export async function applyAutoPrices(now: Date) {
     );
     if (price === lot.currentPrice.toNumber()) continue;
 
-    await db.$transaction(async (tx) => {
+    const changed = await db.$transaction(async (tx) => {
       // Skipped if the seller edited the lot or someone started reserving it meanwhile.
       const { count } = await tx.flashLot.updateMany({
         where: { id: lot.id, status: "AVAILABLE", currentPrice: lot.currentPrice, basePrice: lot.basePrice },
@@ -36,6 +37,8 @@ export async function applyAutoPrices(now: Date) {
           data: { lotId: lot.id, oldPrice: lot.currentPrice, newPrice: price, source: "AUTO" },
         });
       }
+      return count > 0;
     });
+    if (changed) await publishEvent({ type: "PRICE_UPDATED", lotId: lot.id });
   }
 }

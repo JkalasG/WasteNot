@@ -4,12 +4,18 @@
  */
 import { applyAutoPrices } from "@/lib/auto-prices";
 import { getDb } from "@/lib/db";
+import { expireLots } from "@/lib/expire-lots";
+import { syncGeoIndex } from "@/lib/geo-index";
 import { getRedis } from "@/lib/redis";
 import { heartbeatKey, heartbeatTtlSeconds, tickSeconds } from "@/lib/worker-heartbeat";
 
 type Job = { name: string; run: (now: Date) => Promise<void> };
 
-const jobs: Job[] = [{ name: "auto-prices", run: applyAutoPrices }];
+const jobs: Job[] = [
+  { name: "expire-lots", run: expireLots },
+  { name: "auto-prices", run: applyAutoPrices },
+  { name: "geo-index", run: syncGeoIndex },
+];
 
 let stopping = false;
 let timer: NodeJS.Timeout | undefined;

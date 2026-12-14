@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { publishEvent } from "@/lib/live-feed";
 import { salesHistory } from "@/lib/price-history";
 import { currentPrice, recommendPrice } from "@/lib/pricing";
 import { parsePricing } from "@/lib/pricing-schema";
@@ -64,6 +65,7 @@ export async function updatePrice(lotId: string, _: PriceState, formData: FormDa
   });
   if (!saved) return { errors: { form: "notEditable" } };
 
+  await publishEvent({ type: "PRICE_UPDATED", lotId: lot.id });
   revalidatePath("/seller");
   redirect("/seller?updated=1");
 }

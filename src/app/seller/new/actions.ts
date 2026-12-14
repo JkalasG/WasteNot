@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { addToGeoIndex } from "@/lib/geo-index";
+import { publishEvent } from "@/lib/live-feed";
 import { parseLot } from "@/lib/lot-schema";
 import { salesHistory } from "@/lib/price-history";
 import { recommendPrice } from "@/lib/pricing";
@@ -41,8 +43,9 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
     now,
     history: await salesHistory(seller.currency),
   });
+  let lotId: string;
   try {
-    await getDb().flashLot.create({
+    const created = await getDb().flashLot.create({
       data: {
         ...lot,
         sellerId: seller.id,
@@ -55,10 +58,14 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
         priceChanges: { create: { newPrice: price, source: "INITIAL" } },
       },
     });
+    lotId = created.id;
   } catch (error) {
     await deleteImage(photoPath);
     throw error;
   }
+
+  await addToGeoIndex(lotId, seller);
+  await publishEvent({ type: "LOT_CREATED", lotId });
 
   revalidatePath("/seller");
   redirect("/seller?published=1");
