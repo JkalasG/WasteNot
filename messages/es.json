@@ -246,5 +246,13 @@
     "donation": "Si no se vende, se puede donar",
     "publish": "Publicar lote",
     "publishing": "Publicando…"
+  },
+  "myLots": {
+    "title": "Mis lotes",
+    "publish": "Publicar un lote",
+    "published": "Lote publicado.",
+    "empty": "Todavía no publicaste ningún lote.",
+    "repeat": "Repetir",
+    "pickupUntil": "Recojo hasta: {time}"
   }
 }

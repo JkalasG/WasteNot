@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LotStatus } from "@/generated/prisma/enums";
+import type { CurrentBusiness } from "@/lib/auth";
+import { getDb } from "@/lib/db";
+import { formatDateTime, formatMoney, formatWeight } from "@/lib/format";
+import { effectiveStatus } from "@/lib/lot-rules";
+
+const badge: Record<LotStatus, string> = {
+  AVAILABLE: "bg-fresh/20 text-forest",
+  LOCKED: "bg-amber/20",
+  RESERVED: "bg-amber/20",
+  COMPLETED: "bg-forest text-white",
+  EXPIRED: "bg-slate-ink/10",
+};
+
+export async function LotList({ seller }: { seller: CurrentBusiness }) {
+  const t = await getTranslations();
+  const locale = await getLocale();
+  const now = new Date();
+  const lots = await getDb().flashLot.findMany({
+    where: { sellerId: seller.id },
+    orderBy: { publishedAt: "desc" },
+    take: 50,
+  });
+
+  if (lots.length === 0) return <p className="card">{t("myLots.empty")}</p>;
+
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {lots.map((lot) => {
+        const status = effectiveStatus(lot, now);
+        const money = (amount: number) => formatMoney(amount, lot.currency, locale, seller.country);
+        const amount =
+          lot.unit === "KG" ? "" : `${lot.quantity.toString()} ${t(`enums.QuantityUnit.${lot.unit}`).toLowerCase()} · `;
+
+        return (
+          <li key={lot.id} className="card flex gap-3 !p-3">
+            {/* Served by an authenticated route, which next/image cannot fetch. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/api/uploads/${lot.photoPath}`} alt="" className="size-24 shrink-0 rounded-xl object-cover" />
+            <div className="min-w-0 flex-1 text-sm">
+              <h3 className="truncate font-bold">{lot.title}</h3>
+              <p>{`${amount}${formatWeight(lot.quantityKg.toNumber(), seller.unitSystem, locale)}`}</p>
+              <p className="tabular-nums">
+                <strong className="text-base text-forest">{money(lot.currentPrice.toNumber())}</strong>{" "}
+                <s className="opacity-60">{money(lot.referencePrice.toNumber())}</s>
+              </p>
+              <p className="text-xs">{t("myLots.pickupUntil", { time: formatDateTime(lot.pickupEnd, seller.timezone, locale) })}</p>
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badge[status]}`}>
+                  {t(`enums.LotStatus.${status}`)}
+                </span>
+                {seller.verified && (
+                  <Link href={`/seller/new?from=${lot.id}`} className="py-1 font-semibold underline">
+                    {t("myLots.repeat")}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

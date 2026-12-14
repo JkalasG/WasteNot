@@ -1,6 +1,28 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { BusinessPanel } from "@/components/BusinessPanel";
 import { requireRole } from "@/lib/auth";
+import { LotList } from "./LotList";
 
-export default async function SellerPage() {
-  return <BusinessPanel business={await requireRole("SELLER")} />;
+export default async function SellerPage({ searchParams }: { searchParams: Promise<{ published?: string }> }) {
+  const seller = await requireRole("SELLER");
+  const t = await getTranslations("myLots");
+  const { published } = await searchParams;
+
+  return (
+    <BusinessPanel business={seller}>
+      {published && (
+        <p role="status" className="notice-success mt-4">
+          {t("published")}
+        </p>
+      )}
+      {seller.verified && (
+        <Link href="/seller/new" className="btn-primary mt-4 block text-center sm:inline-block">
+          {t("publish")}
+        </Link>
+      )}
+      <h2 className="mt-6 mb-3 text-lg font-bold text-forest">{t("title")}</h2>
+      <LotList seller={seller} />
+    </BusinessPanel>
+  );
 }

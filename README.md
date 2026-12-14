@@ -21,6 +21,14 @@ La Paz y Austin. También con correo y contraseña, por ejemplo
 Solo existen con `DEMO_MODE=true`. Con datos reales hay que ponerlo en `false`
 antes de crear la base.
 
+## Probar desde el celular
+
+Con el celular en la misma red Wi-Fi, abre `http://<IP-de-la-PC>:3000`
+(la IP sale con `ipconfig`). La cámara se abre al tocar "Tomar foto".
+
+Las fotos se guardan en la carpeta `uploads/` en desarrollo y en el volumen
+`uploads` en Docker.
+
 ## Desarrollo
 
 Necesita Node 22.9 o superior y Docker.

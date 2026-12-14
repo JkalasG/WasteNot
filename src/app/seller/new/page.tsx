@@ -42,8 +42,8 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
         ? weight(previous.quantity.toNumber())
         : previous.quantity.toString(),
     weight: previous ? weight(previous.quantityKg.toNumber()) : "",
-    referencePrice: previous?.referencePrice.toString() ?? "",
-    price: previous?.basePrice.toString() ?? "",
+    referencePrice: previous?.referencePrice.toFixed(2) ?? "",
+    price: previous?.basePrice.toFixed(2) ?? "",
     itemState: previous?.itemState ?? null,
     storage: previous?.storage ?? defaultStorage.VEGETABLES,
     allergens: previous?.allergens ?? [],

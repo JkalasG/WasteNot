@@ -246,5 +246,13 @@
     "donation": "If it does not sell, it can be donated",
     "publish": "Post lot",
     "publishing": "Posting…"
+  },
+  "myLots": {
+    "title": "My lots",
+    "publish": "Post a lot",
+    "published": "Lot posted.",
+    "empty": "You have not posted any lot yet.",
+    "repeat": "Repeat",
+    "pickupUntil": "Pickup until: {time}"
   }
 }
