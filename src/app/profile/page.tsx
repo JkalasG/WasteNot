@@ -1,0 +1,54 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { requireBusiness } from "@/lib/auth";
+import { countries, currencies } from "@/lib/regions";
+import { ProfileForm } from "./ProfileForm";
+
+export default async function ProfilePage() {
+  const business = await requireBusiness();
+  const t = await getTranslations();
+  const locale = await getLocale();
+
+  // Names are resolved on the server so both renders agree.
+  const options = (codes: readonly string[], type: "region" | "currency") => {
+    const names = new Intl.DisplayNames([locale], { type });
+    return codes
+      .map((code) => ({ value: code, label: names.of(code) ?? code }))
+      .sort((a, b) => a.label.localeCompare(b.label, locale));
+  };
+  const zones = Intl.supportedValuesOf("timeZone");
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold text-forest">{t("nav.profile")}</h1>
+        <p className="text-sm">
+          {t(`enums.BusinessType.${business.type}`)}
+          {` · ${t(business.verified ? "panel.verified" : "panel.unverified")}`}
+        </p>
+      </div>
+      <ProfileForm
+        // A new account means a new form, not the previous one's state.
+        key={business.id}
+        isSeller={business.role === "SELLER"}
+        countries={options(countries, "region")}
+        currencies={options(currencies, "currency")}
+        timezones={zones.includes(business.timezone) ? zones : [business.timezone, ...zones]}
+        initial={{
+          name: business.name,
+          address: business.address ?? "",
+          phone: business.phone ?? "",
+          latitude: business.latitude,
+          longitude: business.longitude,
+          country: business.country,
+          currency: business.currency,
+          timezone: business.timezone,
+          unitSystem: business.unitSystem,
+          paymentInstructions: business.paymentInstructions ?? "",
+          offersDelivery: business.offersDelivery,
+          deliveryRadiusKm: business.deliveryRadiusKm,
+          deliveryFee: business.deliveryFee?.toNumber() ?? null,
+        }}
+      />
+    </div>
+  );
+}

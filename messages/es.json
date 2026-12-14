@@ -151,6 +151,41 @@
   },
   "errors": {
     "invalidCredentials": "El correo o la contraseña no coinciden.",
-    "tooManyAttempts": "Demasiados intentos. Espera unos minutos."
+    "tooManyAttempts": "Demasiados intentos. Espera unos minutos.",
+    "required": "Este campo es obligatorio.",
+    "checkFields": "Revisa los campos marcados.",
+    "invalidName": "Escribe un nombre de al menos 2 letras.",
+    "tooLong": "El texto es demasiado largo.",
+    "invalidPhone": "Usa solo números, espacios, +, - y paréntesis.",
+    "invalidLocation": "Marca tu ubicación en el mapa.",
+    "invalidCountry": "Elige un país de la lista.",
+    "invalidCurrency": "Elige una moneda de la lista.",
+    "invalidTimezone": "Elige una zona horaria de la lista.",
+    "invalidUnits": "Elige un sistema de unidades.",
+    "radiusRange": "El radio debe estar entre 0,5 y 50 km (0,3 a 31 mi).",
+    "feeRange": "Escribe el costo de envío (0 si es gratis)."
+  },
+  "profile": {
+    "business": "Datos del comercio",
+    "name": "Nombre del comercio",
+    "address": "Dirección",
+    "phone": "Teléfono",
+    "location": "Ubicación",
+    "mapHint": "Toca el mapa o arrastra el pin.",
+    "useMyLocation": "Usar mi ubicación",
+    "locationFailed": "No pudimos obtener tu ubicación. Marca el punto en el mapa.",
+    "region": "País y formatos",
+    "country": "País",
+    "currency": "Moneda",
+    "timezone": "Zona horaria",
+    "units": "Unidades",
+    "selling": "Cobro y envío",
+    "paymentInstructions": "Cómo te pagan",
+    "paymentPlaceholder": "Cuenta bancaria, Zelle u otro medio",
+    "offersDelivery": "Hago envíos",
+    "radius": "Radio de envío ({unit})",
+    "fee": "Costo de envío ({currency})",
+    "save": "Guardar cambios",
+    "saved": "Cambios guardados."
   }
 }

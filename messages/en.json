@@ -151,6 +151,41 @@
   },
   "errors": {
     "invalidCredentials": "Email or password do not match.",
-    "tooManyAttempts": "Too many attempts. Wait a few minutes."
+    "tooManyAttempts": "Too many attempts. Wait a few minutes.",
+    "required": "This field is required.",
+    "checkFields": "Check the marked fields.",
+    "invalidName": "Enter a name with at least 2 letters.",
+    "tooLong": "The text is too long.",
+    "invalidPhone": "Use only digits, spaces, +, - and parentheses.",
+    "invalidLocation": "Mark your location on the map.",
+    "invalidCountry": "Choose a country from the list.",
+    "invalidCurrency": "Choose a currency from the list.",
+    "invalidTimezone": "Choose a time zone from the list.",
+    "invalidUnits": "Choose a unit system.",
+    "radiusRange": "The radius must be between 0.5 and 50 km (0.3 to 31 mi).",
+    "feeRange": "Enter the delivery fee (0 if free)."
+  },
+  "profile": {
+    "business": "Business details",
+    "name": "Business name",
+    "address": "Address",
+    "phone": "Phone",
+    "location": "Location",
+    "mapHint": "Tap the map or drag the pin.",
+    "useMyLocation": "Use my location",
+    "locationFailed": "We could not get your location. Mark the spot on the map.",
+    "region": "Country and formats",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "units": "Units",
+    "selling": "Payment and delivery",
+    "paymentInstructions": "How you get paid",
+    "paymentPlaceholder": "Bank account, Zelle or another method",
+    "offersDelivery": "I offer delivery",
+    "radius": "Delivery radius ({unit})",
+    "fee": "Delivery fee ({currency})",
+    "save": "Save changes",
+    "saved": "Changes saved."
   }
 }

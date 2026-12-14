@@ -18,7 +18,7 @@ export async function AppHeader() {
         <LocaleSwitcher />
         <nav
           aria-label={t("main")}
-          className="order-last flex w-full flex-wrap items-center gap-x-6 gap-y-1 text-sm font-medium sm:order-none sm:w-auto"
+          className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium sm:order-none sm:w-auto"
         >
           {sectionsFor(business?.role).map((section) => (
             <Link key={section} href={`/${section}`} className="py-1 hover:text-fresh">
@@ -33,7 +33,7 @@ export async function AppHeader() {
               <Link href="/login" className="py-1 hover:text-fresh">
                 {t("switchAccount")}
               </Link>
-              <form action={logout} className="ml-auto sm:ml-0">
+              <form action={logout}>
                 <button type="submit" className="py-1 hover:text-fresh">
                   {t("signOut")}
                 </button>

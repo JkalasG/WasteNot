@@ -11,6 +11,16 @@ docker compose up --build
 
 Abre <http://localhost:3000>. El estado se ve en <http://localhost:3000/api/health>.
 
+## Cuentas de demo
+
+En <http://localhost:3000/login> se entra con un toque a comercios ficticios de
+La Paz y Austin. También con correo y contraseña, por ejemplo
+`espiga@demo.wastenot.test` (vendedor) o `sabor-de-casa@demo.wastenot.test`
+(comprador). La contraseña de todas es `demo1234`.
+
+Solo existen con `DEMO_MODE=true`. Con datos reales hay que ponerlo en `false`
+antes de crear la base.
+
 ## Desarrollo
 
 Necesita Node 22.9 o superior y Docker.
@@ -20,6 +30,7 @@ docker compose up -d db redis   # PostgreSQL en 5440, Redis en 6390
 cp .env.example .env            # solo la primera vez
 npm install
 npm run db:deploy               # aplica las migraciones
+npm run db:seed                 # crea las cuentas de demo
 npm run dev                     # la app
 npm run worker                  # en otra terminal
 ```

@@ -1,0 +1,53 @@
+import { z } from "zod";
+import { countries, currencies, isTimeZone } from "./regions";
+
+/** Messages are keys of `errors.*` in the translation files. */
+const text = (max: number) => z.string().trim().max(max, "tooLong");
+
+// An empty field must not turn into 0, which Number("") would do.
+const number = (min: number, max: number, error: string) =>
+  z.preprocess(
+    (value) => (typeof value === "string" && value.trim() !== "" ? Number(value) : undefined),
+    z.number({ error }).min(min, error).max(max, error),
+  );
+
+const common = z.object({
+  name: z.string().trim().min(2, "invalidName").max(80, "tooLong"),
+  address: text(160),
+  phone: text(30).regex(/^[+0-9 ()-]*$/, "invalidPhone"),
+  latitude: number(-90, 90, "invalidLocation"),
+  longitude: number(-180, 180, "invalidLocation"),
+  country: z.enum(countries, { error: "invalidCountry" }),
+  currency: z.enum(currencies, { error: "invalidCurrency" }),
+  timezone: z.string().refine(isTimeZone, "invalidTimezone"),
+  unitSystem: z.enum(["METRIC", "IMPERIAL"], { error: "invalidUnits" }),
+});
+
+const noDelivery = common.extend({
+  paymentInstructions: text(500),
+  offersDelivery: z.literal(false),
+});
+
+const withDelivery = common.extend({
+  paymentInstructions: text(500),
+  offersDelivery: z.literal(true),
+  deliveryRadiusKm: number(0.5, 50, "radiusRange"),
+  deliveryFee: number(0, 1_000_000, "feeRange"),
+});
+
+const sellerSchema = z.discriminatedUnion("offersDelivery", [noDelivery, withDelivery]);
+
+export type FieldErrors = Partial<Record<string, string>>;
+
+/** Buyers only get the common fields: payment and delivery belong to sellers. */
+export function parseProfile(input: Record<string, unknown>, isSeller: boolean) {
+  const values = { ...input, offersDelivery: input.offersDelivery === "on" };
+  const result = (isSeller ? sellerSchema : common).safeParse(values);
+  if (result.success) return { data: result.data, errors: null };
+
+  const errors: FieldErrors = {};
+  for (const issue of result.error.issues) {
+    errors[String(issue.path[0])] ??= issue.message;
+  }
+  return { data: null, errors };
+}

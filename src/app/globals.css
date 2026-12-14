@@ -42,6 +42,10 @@
     @apply rounded-xl border border-red-700/30 bg-red-50 px-3 py-2 text-sm font-medium text-red-800;
   }
 
+  .notice-success {
+    @apply rounded-xl border border-fresh bg-fresh/10 px-4 py-3 text-sm font-medium;
+  }
+
   .notice-warning {
     @apply rounded-xl border border-amber bg-amber/10 px-4 py-3 text-sm font-medium;
   }
