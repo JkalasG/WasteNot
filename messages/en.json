@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "WasteNot",
+    "description": "Real-time B2B network to rescue surplus ingredients"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "seller": "Sell",
+    "buyer": "Buy",
+    "impact": "Impact",
+    "language": "Language"
+  },
+  "home": {
+    "tagline": "Fresh surplus, zero loss.",
+    "intro": "Food businesses sell fresh surplus before it expires, and nearby kitchens buy it for today's prep.",
+    "sellerTitle": "I have surplus",
+    "sellerText": "Post a lot and recover its cost before closing.",
+    "buyerTitle": "I need supplies",
+    "buyerText": "Find fresh lots near your kitchen.",
+    "impactTitle": "Impact",
+    "impactText": "Food rescued and emissions avoided."
+  },
+  "pages": {
+    "comingSoon": "This section is under construction."
+  },
+  "notFound": {
+    "title": "We couldn't find this page",
+    "back": "Back to home"
+  }
+}

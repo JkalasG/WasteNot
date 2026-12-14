@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "WasteNot",
+    "description": "Red B2B de rescate de insumos en tiempo real"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "seller": "Vender",
+    "buyer": "Comprar",
+    "impact": "Impacto",
+    "language": "Idioma"
+  },
+  "home": {
+    "tagline": "Excedente fresco, cero pérdida.",
+    "intro": "Los negocios gastronómicos liquidan excedentes frescos antes de que caduquen y las cocinas cercanas los compran para su producción del día.",
+    "sellerTitle": "Tengo excedente",
+    "sellerText": "Publica un lote y recupera su costo antes del cierre.",
+    "buyerTitle": "Busco insumos",
+    "buyerText": "Encuentra lotes frescos cerca de tu cocina.",
+    "impactTitle": "Impacto",
+    "impactText": "Alimentos rescatados y emisiones evitadas."
+  },
+  "pages": {
+    "comingSoon": "Esta sección está en construcción."
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "back": "Volver al inicio"
+  }
+}
