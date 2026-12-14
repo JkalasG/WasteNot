@@ -41,6 +41,7 @@ export default async function ProfilePage() {
           name: business.name,
           address: business.address ?? "",
           phone: business.phone ?? "",
+          taxId: business.taxId ?? "",
           latitude: business.latitude,
           longitude: business.longitude,
           country: business.country,

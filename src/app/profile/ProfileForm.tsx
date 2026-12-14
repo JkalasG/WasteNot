@@ -13,6 +13,7 @@ export type ProfileValues = {
   name: string;
   address: string;
   phone: string;
+  taxId: string;
   latitude: number;
   longitude: number;
   country: string;
@@ -90,6 +91,7 @@ export function ProfileForm({ initial, isSeller, countries, currencies, timezone
         {field("name", t("profile.name"), <input name="name" defaultValue={initial.name} className="field" />)}
         {field("address", t("profile.address"), <input name="address" defaultValue={initial.address} className="field" />)}
         {field("phone", t("profile.phone"), <input name="phone" type="tel" defaultValue={initial.phone} className="field" />)}
+        {field("taxId", t("profile.taxId"), <input name="taxId" defaultValue={initial.taxId} maxLength={30} className="field" />)}
       </fieldset>
 
       <fieldset className="card space-y-3">

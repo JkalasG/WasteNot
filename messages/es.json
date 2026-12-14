@@ -216,7 +216,8 @@
     "radius": "Radio de envío ({unit})",
     "fee": "Costo de envío ({currency})",
     "save": "Guardar cambios",
-    "saved": "Cambios guardados."
+    "saved": "Cambios guardados.",
+    "taxId": "Identificación fiscal (NIT, RUC, EIN…)"
   },
   "lot": {
     "newTitle": "Publicar un lote",
@@ -389,7 +390,7 @@
     "waitingBuyer": "Esperando el comprobante del comprador.",
     "waitingSeller": "El vendedor está revisando tu comprobante.",
     "checkBank": "Antes de confirmar, verifica en tu banco que el dinero llegó. El sistema no puede saber si un comprobante es auténtico.",
-    "view": "Ver comprobante",
+    "view": "Ver comprobante de pago",
     "confirm": "Confirmar pago",
     "reject": "Rechazar comprobante",
     "reason": "Motivo del rechazo",
@@ -449,5 +450,35 @@
       "noteRequired": "Describe el problema.",
       "invalidFile": "Sube una foto JPG o PNG de hasta 3 MB."
     }
+  },
+  "receipt": {
+    "title": "Nota de compra",
+    "disclaimer": "Comprobante de entrega, no es factura fiscal",
+    "view": "Ver nota de compra",
+    "history": "Notas de compra",
+    "empty": "Las notas se emiten al entregar. Todavía no tienes ninguna.",
+    "backToList": "← Notas de compra",
+    "purchase": "Compra",
+    "sale": "Venta",
+    "number": "Número",
+    "name": "Nombre",
+    "taxId": "Identificación fiscal",
+    "notGiven": "No registrada",
+    "product": "Producto",
+    "description": "Descripción",
+    "category": "Categoría",
+    "offeredTemperature": "Temperatura al publicar",
+    "referenceValue": "Valor de referencia",
+    "paymentState": "Estado del pago",
+    "dates": "Entrega y fechas",
+    "download": "Descargar PDF",
+    "share": "Compartir verificación",
+    "link": "Enlace de verificación",
+    "shareNow": "Compartir",
+    "whatsapp": "Enviar por WhatsApp",
+    "openCheck": "Abrir verificación",
+    "scanToCheck": "Escanea para comprobar que es auténtica",
+    "valid": "✓ Nota auténtica, emitida por WasteNot.",
+    "invalid": "Este enlace no corresponde a ninguna nota emitida por WasteNot."
   }
 }

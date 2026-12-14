@@ -1,13 +1,11 @@
-import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import QRCode from "qrcode";
+import { baseUrl } from "@/lib/base-url";
 
 /** The QR is a link: any phone camera opens the handover screen. */
 export async function Voucher({ token, code }: { token: string; code: string }) {
   const t = await getTranslations("handover");
-  const request = await headers();
-  const base = process.env.APP_URL || `${request.get("x-forwarded-proto") ?? "http"}://${request.get("host")}`;
-  const qr = await QRCode.toDataURL(`${base}/handover/${token}`, { margin: 1, width: 440 });
+  const qr = await QRCode.toDataURL(`${await baseUrl()}/handover/${token}`, { margin: 1, width: 440 });
 
   return (
     <section className="card space-y-2 text-center">

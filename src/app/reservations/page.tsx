@@ -23,6 +23,9 @@ export default async function ReservationsPage() {
     <div className="mx-auto max-w-2xl space-y-3">
       <LiveList />
       <h1 className="text-2xl font-bold text-forest">{t("nav.reservations")}</h1>
+      <Link href="/receipts" className="inline-block text-sm font-semibold underline">
+        {t("receipt.history")}
+      </Link>
       {reservations.length === 0 && <p className="card">{t("reservation.empty")}</p>}
       <ul className="space-y-3">
         {reservations.map((reservation) => {

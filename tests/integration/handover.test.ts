@@ -10,6 +10,8 @@ import { after, before, test } from "node:test";
 import { getDb } from "../../src/lib/db";
 import { startDelivery, submitReception, verifyHandover } from "../../src/lib/handover";
 import { reviewProof, submitProof } from "../../src/lib/payments";
+import type { ReceiptSnapshot } from "../../src/lib/receipt";
+import { findReceipt } from "../../src/lib/receipts";
 import { getRedis } from "../../src/lib/redis";
 import { cancelReservation, confirmReservation, startReservation } from "../../src/lib/reservations";
 
@@ -95,6 +97,7 @@ before(async () => {
 
 after(async () => {
   const mine = { reservation: { lot: { sellerId: seller.id } } };
+  await db().receipt.deleteMany({ where: mine });
   await db().impactLog.deleteMany({ where: mine });
   await db().reservation.deleteMany({ where: { lot: { sellerId: seller.id } } });
   await db().flashLot.deleteMany({ where: { sellerId: seller.id } });
@@ -133,6 +136,17 @@ test("only the owner, with the payment confirmed and a safe temperature, and onl
   assert.equal(impact[0]!.co2AvoidedKg.toNumber(), 6.3);
   assert.equal(impact[0]!.sellerRecovered.toNumber(), 40);
   assert.equal(impact[0]!.buyerSaved.toNumber(), 60);
+
+  // The note is a copy: renaming the lot afterwards does not touch it.
+  await db().flashLot.update({ where: { id: done.lotId }, data: { title: "renamed" } });
+  const receipt = await db().receipt.findUniqueOrThrow({ where: { reservationId: reservation.id } });
+  const snapshot = receipt.snapshot as ReceiptSnapshot;
+  assert.equal(snapshot.lot.title, tag);
+  assert.equal(snapshot.price, 40);
+  assert.equal(snapshot.handoverTempC, 4);
+  assert.equal(JSON.stringify(snapshot).includes("passwordHash"), false);
+  assert.equal(await findReceipt(receipt.id, otherSeller.id), null);
+  assert.equal((await findReceipt(receipt.id, buyer.id))?.number, receipt.number);
 });
 
 test("a delivery leaves only once paid, and only the seller can cancel it on the way", async () => {

@@ -2,6 +2,7 @@
  * The handover: the seller validates the buyer's voucher (QR or short code),
  * once, and only for a paid reservation of their own lot.
  */
+import { randomBytes } from "node:crypto";
 import { Prisma } from "@/generated/prisma/client";
 import type { StorageType } from "@/generated/prisma/enums";
 import { getDb } from "./db";
@@ -10,6 +11,7 @@ import { publishEvent } from "./live-feed";
 import { temperatureRanges } from "./lot-rules";
 import { notify } from "./notify";
 import { isPaid } from "./payments";
+import { buildSnapshot } from "./receipt";
 import { deleteProof, saveReceptionPhoto } from "./uploads";
 
 export const maxNoteLength = 500;
@@ -90,7 +92,7 @@ export async function verifyHandover(
     temperature = temperatureC;
   }
 
-  // The handover and its impact are recorded together or not at all.
+  // The handover, its impact and its purchase note are recorded together or not at all.
   const done = await db.$transaction(async (tx) => {
     const { count } = await tx.reservation.updateMany({
       where: { id: found.id, status, paymentStatus },
@@ -109,6 +111,13 @@ export async function verifyHandover(
           referencePrice: lot.referencePrice.toNumber(),
           agreedPrice: found.agreedPrice.toNumber(),
         }),
+      },
+    });
+    await tx.receipt.create({
+      data: {
+        reservationId: found.id,
+        verificationToken: randomBytes(18).toString("base64url"),
+        snapshot: buildSnapshot(found, now, temperature),
       },
     });
     return true;

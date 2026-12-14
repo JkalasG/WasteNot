@@ -216,7 +216,8 @@
     "radius": "Delivery radius ({unit})",
     "fee": "Delivery fee ({currency})",
     "save": "Save changes",
-    "saved": "Changes saved."
+    "saved": "Changes saved.",
+    "taxId": "Tax ID (NIT, RUC, EIN…)"
   },
   "lot": {
     "newTitle": "Post a lot",
@@ -389,7 +390,7 @@
     "waitingBuyer": "Waiting for the buyer’s proof.",
     "waitingSeller": "The seller is checking your proof.",
     "checkBank": "Before confirming, check in your bank that the money arrived. The system cannot tell whether a proof is genuine.",
-    "view": "View proof",
+    "view": "View payment proof",
     "confirm": "Confirm payment",
     "reject": "Reject proof",
     "reason": "Reason for rejecting",
@@ -449,5 +450,35 @@
       "noteRequired": "Describe the problem.",
       "invalidFile": "Upload a JPG or PNG photo up to 3 MB."
     }
+  },
+  "receipt": {
+    "title": "Purchase note",
+    "disclaimer": "Proof of delivery, not a tax invoice",
+    "view": "View purchase note",
+    "history": "Purchase notes",
+    "empty": "Notes are issued at handover. You have none yet.",
+    "backToList": "← Purchase notes",
+    "purchase": "Purchase",
+    "sale": "Sale",
+    "number": "Number",
+    "name": "Name",
+    "taxId": "Tax ID",
+    "notGiven": "Not registered",
+    "product": "Product",
+    "description": "Description",
+    "category": "Category",
+    "offeredTemperature": "Temperature when published",
+    "referenceValue": "Reference value",
+    "paymentState": "Payment status",
+    "dates": "Handover and dates",
+    "download": "Download PDF",
+    "share": "Share verification",
+    "link": "Verification link",
+    "shareNow": "Share",
+    "whatsapp": "Send by WhatsApp",
+    "openCheck": "Open verification",
+    "scanToCheck": "Scan to check it is genuine",
+    "valid": "✓ Genuine note, issued by WasteNot.",
+    "invalid": "This link matches no note issued by WasteNot."
   }
 }

@@ -14,6 +14,7 @@ const number = (min: number, max: number, error: string) =>
 const common = z.object({
   name: z.string().trim().min(2, "invalidName").max(80, "tooLong"),
   address: text(160),
+  taxId: text(30).optional(),
   phone: text(30).regex(/^[+0-9 ()-]*$/, "invalidPhone"),
   latitude: number(-90, 90, "invalidLocation"),
   longitude: number(-180, 180, "invalidLocation"),

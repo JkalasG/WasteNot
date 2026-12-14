@@ -28,6 +28,7 @@ async function findMine(id: string, businessId: string) {
       lot: { include: { seller: { omit: { passwordHash: true } } } },
       paymentProofs: { orderBy: { uploadedAt: "desc" }, take: 1 },
       receptionCheck: true,
+      receipt: { select: { id: true } },
     },
   });
   return reservation && { reservation, windowClosed: reservation.lot.pickupEnd <= new Date() };
@@ -104,6 +105,12 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             </>
           )}
         </section>
+      )}
+
+      {reservation.receipt && (
+        <Link href={`/receipts/${reservation.receipt.id}`} className="btn-primary block text-center">
+          {t("receipt.view")}
+        </Link>
       )}
 
       {status === "COMPLETED" && (check || !selling) && (
