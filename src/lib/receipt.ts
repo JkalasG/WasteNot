@@ -95,6 +95,8 @@ export function describeReceipt(t: Translator, locale: Locale, snapshot: Receipt
   const units = t(`enums.QuantityUnit.${lot.unit}`).toLowerCase();
   const amount = lot.unit === "KG" ? "" : `${lot.quantity} ${units} · `;
 
+  const title = t(snapshot.isDonation ? "receipt.donationTitle" : "receipt.title");
+
   const sections: ReceiptSection[] = [
     { heading: t("reservation.seller"), rows: who(seller) },
     { heading: t("reservation.buyer"), rows: who(buyer) },
@@ -115,6 +117,7 @@ export function describeReceipt(t: Translator, locale: Locale, snapshot: Receipt
     {
       heading: t("payment.title"),
       rows: [
+        ...(snapshot.isDonation ? [[t("donation.type"), t("donation.label")] as [string, string]] : []),
         [t("receipt.referenceValue"), money(snapshot.referencePrice)],
         [t("reservation.price"), money(snapshot.price)],
         ...(snapshot.method === "DELIVERY"
@@ -140,5 +143,5 @@ export function describeReceipt(t: Translator, locale: Locale, snapshot: Receipt
     },
   ];
 
-  return { sections, total: money(snapshot.price + snapshot.deliveryFee), date: time(snapshot.handedAt) };
+  return { title, sections, total: money(snapshot.price + snapshot.deliveryFee), date: time(snapshot.handedAt) };
 }

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireBusiness, requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { isUuid } from "@/lib/ids";
-import { applySuggestion, dismissAlert } from "@/lib/no-sale";
+import { applySuggestion, dismissAlert, donateFromAlert } from "@/lib/no-sale";
 
 export async function markAllRead() {
   const business = await requireBusiness();
@@ -25,5 +25,11 @@ export async function applyAlert(notificationId: string) {
 export async function ignoreAlert(notificationId: string) {
   const seller = await requireRole("SELLER");
   if (isUuid(notificationId)) await dismissAlert(seller.id, notificationId);
+  revalidatePath("/", "layout");
+}
+
+export async function donateAlert(notificationId: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(notificationId)) await donateFromAlert(seller.id, notificationId);
   revalidatePath("/", "layout");
 }

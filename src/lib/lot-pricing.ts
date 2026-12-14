@@ -21,11 +21,13 @@ export function activePromo(now: Date) {
 export type PricedLot = FlashLot & { scheduledPrices: ScheduledPrice[] };
 
 export function pricingOf(lot: PricedLot): PricingParams {
-  const promo = lot.scheduledPrices[0];
+  // A donation is free, whatever price it had before.
+  const free = lot.donatedAt !== null;
+  const promo = free ? undefined : lot.scheduledPrices[0];
   return {
-    mode: lot.priceMode,
-    basePrice: lot.basePrice.toNumber(),
-    minPrice: lot.minPrice?.toNumber() ?? null,
+    mode: free ? "MANUAL" : lot.priceMode,
+    basePrice: free ? 0 : lot.basePrice.toNumber(),
+    minPrice: free ? null : (lot.minPrice?.toNumber() ?? null),
     publishedAt: lot.publishedAt,
     pickupEnd: lot.pickupEnd,
     currency: lot.currency,

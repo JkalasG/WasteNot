@@ -3,7 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { formatDuration } from "@/lib/duration";
 import { formatMoney } from "@/lib/format";
 import type { NoSaleParams } from "@/lib/notify";
-import { applyAlert, ignoreAlert } from "./actions";
+import { ConfirmButton } from "@/components/ConfirmButton";
+import { applyAlert, donateAlert, ignoreAlert } from "./actions";
 
 type Props = { id: string; lotId: string | null; params: NoSaleParams; country: string };
 
@@ -32,6 +33,7 @@ export async function NoSaleAlert({ id, lotId, params, country }: Props) {
           <Link href={`/seller/lots/${lotId}/price`} className="py-1 font-semibold underline">
             {t("noSale.edit")}
           </Link>
+          <ConfirmButton label={t("donation.give")} confirmLabel={t("donation.confirm")} action={donateAlert.bind(null, id)} />
           <form action={ignoreAlert.bind(null, id)}>
             <button type="submit" className="py-1 underline">
               {t("noSale.ignore")}

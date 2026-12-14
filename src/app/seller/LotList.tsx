@@ -8,7 +8,7 @@ import { formatDateTime, formatMoney, formatWeight } from "@/lib/format";
 import { activePromo, livePricing } from "@/lib/lot-pricing";
 import { effectiveStatus } from "@/lib/lot-rules";
 import { ConfirmButton } from "@/components/ConfirmButton";
-import { withdrawLot } from "./actions";
+import { donateLot, withdrawLot } from "./actions";
 
 const badge: Record<LotStatus, string> = {
   AVAILABLE: "bg-fresh/20 text-forest",
@@ -71,9 +71,14 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
               <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${badge[status]}`}>
                 {t(`enums.LotStatus.${status}`)}
               </span>
+              {lot.donatedAt && (
+                <span className="ml-1 inline-block rounded-full bg-donation px-2 py-0.5 text-xs font-semibold text-white">
+                  {t("donation.label")}
+                </span>
+              )}
               {seller.verified && (
                 <div className="mt-1 flex flex-wrap items-center gap-x-4">
-                  {status === "AVAILABLE" && (
+                  {status === "AVAILABLE" && !lot.donatedAt && (
                     <Link href={`/seller/lots/${lot.id}/price`} className="py-1 font-semibold underline">
                       {t("myLots.editPrice")}
                     </Link>
@@ -81,6 +86,13 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
                   <Link href={`/seller/new?from=${lot.id}`} className="py-1 font-semibold underline">
                     {t("myLots.repeat")}
                   </Link>
+                  {status === "AVAILABLE" && !lot.donatedAt && lot.expiresAt > now && (
+                    <ConfirmButton
+                      label={t("donation.give")}
+                      confirmLabel={t("donation.confirm")}
+                      action={donateLot.bind(null, lot.id)}
+                    />
+                  )}
                   {status === "AVAILABLE" && (
                     <ConfirmButton
                       label={t("myLots.withdraw")}

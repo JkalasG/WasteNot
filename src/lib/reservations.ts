@@ -5,7 +5,8 @@
  */
 import { randomBytes, randomInt } from "node:crypto";
 import type { Prisma } from "@/generated/prisma/client";
-import { canReserve } from "./access";
+import type { BusinessType } from "@/generated/prisma/enums";
+import { canReceiveDonations, canReserve } from "./access";
 import { getDb } from "./db";
 import { distanceKm } from "./distance";
 import { addToGeoIndex } from "./geo-index";
@@ -21,7 +22,7 @@ const lockKey = (lotId: string) => `wastenot:lock:${lotId}`;
 /** Statuses in which a reservation can still be undone. */
 const open = ["PENDING_SELLER", "CONFIRMED"] as const;
 
-type Buyer = { id: string; name: string; role: "SELLER" | "BUYER" | "ADMIN"; verified: boolean; latitude: number; longitude: number };
+type Buyer = { id: string; name: string; type: BusinessType; role: "SELLER" | "BUYER" | "ADMIN"; verified: boolean; latitude: number; longitude: number };
 
 async function releaseRedisLock(lotId: string, buyerId: string) {
   // Only the owner removes it; the key expires on its own otherwise.
@@ -32,7 +33,7 @@ async function releaseRedisLock(lotId: string, buyerId: string) {
 
 export type StartResult =
   | { ok: true }
-  | { ok: false; error: "cannotReserve" | "unavailable" | "busy" }
+  | { ok: false; error: "cannotReserve" | "unavailable" | "busy" | "onlyKitchens" }
   | { ok: false; error: "priceChanged"; price: number };
 
 /** Freezes the lot and its price for `lockSeconds` while the buyer confirms. */
@@ -43,6 +44,10 @@ export async function startReservation(buyer: Buyer, lotId: string, expectedPric
   const lot = await db.flashLot.findUnique({ where: { id: lotId }, include: activePromo(now) });
   const lockExpired = lot?.status === "LOCKED" && lot.lockedUntil! <= now;
   if (!lot || lot.pickupEnd <= now) return { ok: false, error: "unavailable" };
+  if (lot.donatedAt) {
+    if (!canReceiveDonations(buyer)) return { ok: false, error: "onlyKitchens" };
+    if (lot.expiresAt <= now) return { ok: false, error: "unavailable" };
+  }
   // Coming back to one's own unconfirmed reservation.
   if (lot.status === "LOCKED" && !lockExpired) {
     return lot.lockedById === buyer.id ? { ok: true } : { ok: false, error: "busy" };
@@ -65,6 +70,8 @@ export async function startReservation(buyer: Buyer, lotId: string, expectedPric
       basePrice: lot.basePrice,
       minPrice: lot.minPrice,
       priceMode: lot.priceMode,
+      // Nor may it have become a donation meanwhile.
+      donatedAt: lot.donatedAt,
       OR: [{ status: "AVAILABLE" }, { status: "LOCKED", lockedUntil: { lte: now } }],
     },
     data: {
@@ -136,7 +143,8 @@ export async function confirmReservation(
   if (choice.method === "DELIVERY") {
     const reaches = distanceKm(buyer, seller) <= (seller.deliveryRadiusKm ?? 0);
     if (!lot.offersDelivery || !seller.offersDelivery || !reaches) return { ok: false, error: "noDelivery" };
-    deliveryFee = seller.deliveryFee?.toNumber() ?? 0;
+    // A donation has nothing to pay, delivery included: the seller may still decline it.
+    deliveryFee = lot.donatedAt ? 0 : (seller.deliveryFee?.toNumber() ?? 0);
   } else {
     pickupAt = choice.pickupAt;
     // A few minutes of margin: the form takes time to fill in.
@@ -163,6 +171,7 @@ export async function confirmReservation(
         currency: lot.currency,
         agreedPrice: lot.lockedPrice!,
         deliveryFee,
+        isDonation: lot.donatedAt !== null,
         paymentStatus: lot.lockedPrice!.toNumber() + deliveryFee > 0 ? "PENDING" : "NOT_REQUIRED",
         status: delivery ? "PENDING_SELLER" : "CONFIRMED",
         confirmedAt: delivery ? null : now,

@@ -17,7 +17,11 @@ export function LivePrice({ pricing, referencePrice, country, serverNow }: Props
   return (
     <div className="tabular-nums">
       <p suppressHydrationWarning>
-        <strong className="text-base text-forest">{money(price)}</strong>{" "}
+        {price === 0 ? (
+          <strong className="mr-1 rounded-md bg-donation px-1.5 text-white">{t("donation")}</strong>
+        ) : (
+          <strong className="text-base text-forest">{money(price)}</strong>
+        )}{" "}
         <s className="opacity-60">{money(referencePrice)}</s>
       </p>
       {promoMsLeft > 0 && (

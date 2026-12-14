@@ -309,7 +309,8 @@
       "FLASH": "Flash",
       "LAST_HOUR": "Última hora"
     },
-    "promo": "Promo · termina en {time}"
+    "promo": "Promo · termina en {time}",
+    "donation": "Donación"
   },
   "market": {
     "all": "Todas",
@@ -371,7 +372,8 @@
       "busy": "Otra cocina lo está reservando. Si no confirma, se libera en 3 minutos.",
       "lockExpired": "Se acabó el tiempo para confirmar.",
       "noDelivery": "Este vendedor no hace envíos a tu local.",
-      "invalidPickupTime": "Elige una hora dentro de la ventana de recojo."
+      "invalidPickupTime": "Elige una hora dentro de la ventana de recojo.",
+      "onlyKitchens": "Las donaciones son solo para comedores comunitarios verificados."
     }
   },
   "notifications": {
@@ -390,7 +392,9 @@
     "HANDOVER_DONE": "Entrega de «{title}» registrada. Confirma a {name} cómo llegó.",
     "RECEPTION_OK": "{name} recibió conforme «{title}».",
     "RECEPTION_ISSUE": "{name} reportó un problema con «{title}».",
-    "NO_SALE": "«{title}» lleva {time} sin reservarse."
+    "NO_SALE": "«{title}» lleva {time} sin reservarse.",
+    "DONATION_AVAILABLE": "{name} dona «{title}». Resérvalo antes de que cierre el recojo.",
+    "DONATION_MADE": "«{title}» no se vendió y pasó a donación, como autorizaste."
   },
   "payment": {
     "title": "Pago",
@@ -496,7 +500,8 @@
     "scanToCheck": "Escanea para comprobar que es auténtica",
     "valid": "✓ Nota auténtica, emitida por WasteNot.",
     "invalid": "Este enlace no corresponde a ninguna nota emitida por WasteNot.",
-    "qrAlt": "Código QR de verificación"
+    "qrAlt": "Código QR de verificación",
+    "donationTitle": "Nota de donación"
   },
   "schedule": {
     "title": "Cambios programados y promociones",
@@ -527,6 +532,14 @@
     "ignore": "Ignorar",
     "applied": "✓ Precio aplicado",
     "ignored": "Aviso ignorado",
-    "outdated": "El lote ya cambió: no se aplicó."
+    "outdated": "El lote ya cambió: no se aplicó.",
+    "donated": "✓ Lote donado"
+  },
+  "donation": {
+    "label": "Donación",
+    "type": "Tipo",
+    "give": "Donar",
+    "confirm": "Sí, donar gratis",
+    "onlyKitchens": "Esta donación es solo para comedores comunitarios verificados."
   }
 }

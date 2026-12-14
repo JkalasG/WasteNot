@@ -23,7 +23,7 @@ export async function updatePrice(lotId: string, _: PriceState, formData: FormDa
   const db = getDb();
   const now = new Date();
   // The same condition guards the read and the write: a reserved lot keeps its price.
-  const editable = { id: String(lotId), sellerId: seller.id, status: "AVAILABLE", pickupEnd: { gt: now } } as const;
+  const editable = { id: String(lotId), sellerId: seller.id, status: "AVAILABLE", donatedAt: null, pickupEnd: { gt: now } } as const;
 
   const lot = canPublish(seller) ? await db.flashLot.findFirst({ where: editable, include: activePromo(now) }) : null;
   if (!lot) return { errors: { form: "notEditable" } };

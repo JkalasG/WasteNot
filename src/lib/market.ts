@@ -39,6 +39,7 @@ export async function marketFor(buyer: CurrentBusiness): Promise<{ lots: MarketL
             frozen === null
               ? livePricing(lot)
               : { ...livePricing(lot), mode: "MANUAL" as const, basePrice: frozen, promo: null },
+          donation: lot.donatedAt !== null,
           hold: lot.status !== "LOCKED" ? null : lot.lockedById === buyer.id ? ("mine" as const) : ("other" as const),
           delivers: lot.offersDelivery && seller.offersDelivery && distance <= (seller.deliveryRadiusKm ?? 0),
           distanceKm: distance,

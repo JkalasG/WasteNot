@@ -43,7 +43,13 @@ export default async function NotificationsPage() {
           return (
             <li key={item.id}>
               <Link
-                href={`/reservations/${params.reservationId}`}
+                href={
+                  params.reservationId
+                    ? `/reservations/${params.reservationId}`
+                    : item.type === "DONATION_AVAILABLE"
+                      ? `/buyer/lots/${item.lotId}`
+                      : "/seller"
+                }
                 className={`${look} hover:border-forest`}
               >
                 <span className="block font-semibold">{t(`notifications.${item.type as NotificationType}`, params)}</span>

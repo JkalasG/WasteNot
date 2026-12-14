@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { donate } from "@/lib/donations";
+import { isUuid } from "@/lib/ids";
 import { removeFromGeoIndex } from "@/lib/geo-index";
 import { publishEvent } from "@/lib/live-feed";
 
@@ -19,4 +22,10 @@ export async function withdrawLot(lotId: string) {
     await publishEvent({ type: "LOT_REMOVED", lotId: String(lotId) });
   }
   revalidatePath("/seller");
+}
+
+export async function donateLot(lotId: string) {
+  const seller = await requireRole("SELLER");
+  if (canPublish(seller) && isUuid(lotId)) await donate(seller.id, lotId);
+  revalidatePath("/seller", "layout");
 }

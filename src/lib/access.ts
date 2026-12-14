@@ -1,4 +1,4 @@
-import type { Role } from "@/generated/prisma/enums";
+import type { BusinessType, Role } from "@/generated/prisma/enums";
 
 /** Where each role lands. Admin screens arrive in a later phase. */
 export function homePathFor(role: Role) {
@@ -14,4 +14,9 @@ export function canPublish(business: { role: Role; verified: boolean }) {
 
 export function canReserve(business: { role: Role; verified: boolean }) {
   return business.role === "BUYER" && business.verified;
+}
+
+/** Donations are only for community kitchens. */
+export function canReceiveDonations(business: { role: Role; verified: boolean; type: BusinessType }) {
+  return canReserve(business) && business.type === "COMMUNITY_KITCHEN";
 }

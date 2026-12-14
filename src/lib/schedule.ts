@@ -19,7 +19,7 @@ export async function saveSchedule(
   now = new Date(),
 ): Promise<ScheduleResult> {
   const db = getDb();
-  const editable = { id: lotId, sellerId, status: "AVAILABLE" as const, pickupEnd: { gt: now } };
+  const editable = { id: lotId, sellerId, status: "AVAILABLE" as const, donatedAt: null, pickupEnd: { gt: now } };
   const notEditable = { ok: false, errors: { form: "notEditable" } } as const;
 
   const result = await db.$transaction(async (tx): Promise<ScheduleResult> => {

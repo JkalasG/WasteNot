@@ -309,7 +309,8 @@
       "FLASH": "Flash",
       "LAST_HOUR": "Last chance"
     },
-    "promo": "Promo · ends in {time}"
+    "promo": "Promo · ends in {time}",
+    "donation": "Donation"
   },
   "market": {
     "all": "All",
@@ -371,7 +372,8 @@
       "busy": "Another kitchen is reserving it. If they do not confirm, it is released in 3 minutes.",
       "lockExpired": "Time to confirm ran out.",
       "noDelivery": "This seller does not deliver to you.",
-      "invalidPickupTime": "Choose a time inside the pickup window."
+      "invalidPickupTime": "Choose a time inside the pickup window.",
+      "onlyKitchens": "Donations are only for verified community kitchens."
     }
   },
   "notifications": {
@@ -390,7 +392,9 @@
     "HANDOVER_DONE": "Handover of “{title}” recorded. Tell {name} how it arrived.",
     "RECEPTION_OK": "{name} received “{title}” as agreed.",
     "RECEPTION_ISSUE": "{name} reported a problem with “{title}”.",
-    "NO_SALE": "“{title}” has gone {time} without a reservation."
+    "NO_SALE": "“{title}” has gone {time} without a reservation.",
+    "DONATION_AVAILABLE": "{name} is donating “{title}”. Reserve it before pickup closes.",
+    "DONATION_MADE": "“{title}” did not sell and became a donation, as you allowed."
   },
   "payment": {
     "title": "Payment",
@@ -496,7 +500,8 @@
     "scanToCheck": "Scan to check it is genuine",
     "valid": "✓ Genuine note, issued by WasteNot.",
     "invalid": "This link matches no note issued by WasteNot.",
-    "qrAlt": "Verification QR code"
+    "qrAlt": "Verification QR code",
+    "donationTitle": "Donation note"
   },
   "schedule": {
     "title": "Scheduled changes and promotions",
@@ -527,6 +532,14 @@
     "ignore": "Ignore",
     "applied": "✓ Price applied",
     "ignored": "Alert ignored",
-    "outdated": "The lot has changed: nothing was applied."
+    "outdated": "The lot has changed: nothing was applied.",
+    "donated": "✓ Lot donated"
+  },
+  "donation": {
+    "label": "Donation",
+    "type": "Type",
+    "give": "Donate",
+    "confirm": "Yes, give it away",
+    "onlyKitchens": "This donation is only for verified community kitchens."
   }
 }

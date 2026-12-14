@@ -18,7 +18,7 @@ async function findEditable(id: string, sellerId: string) {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const now = new Date();
   const lot = await getDb().flashLot.findFirst({
-    where: { id, sellerId, status: "AVAILABLE", pickupEnd: { gt: now } },
+    where: { id, sellerId, status: "AVAILABLE", donatedAt: null, pickupEnd: { gt: now } },
     include: { priceChanges: { orderBy: { createdAt: "desc" }, take: 10 }, ...activePromo(now) },
   });
   if (!lot) return null;

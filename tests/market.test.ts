@@ -22,7 +22,7 @@ function lot(id: string, changes: Partial<MarketLot> = {}, endsInHours = 2): Mar
       pickupEnd: now.getTime() + endsInHours * 3_600_000,
       currency: "BOB",
     },
-    hold: null,
+    hold: null, donation: false,
     delivers: false,
     distanceKm: 1,
     seller,

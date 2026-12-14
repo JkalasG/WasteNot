@@ -5,9 +5,11 @@ import type * as Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { PriceLevel } from "@/lib/pricing";
 
-export type Pin = { id: string; name: string; latitude: number; longitude: number; count: number; level: PriceLevel };
+export type Pin = { id: string; name: string; latitude: number; longitude: number; count: number; level: PriceLevel; donation?: boolean };
 
 const colors: Record<PriceLevel, string> = { NORMAL: "#1b4332", FLASH: "#b36b00", LAST_HOUR: "#c92a2a" };
+
+const donationColor = "#5f3dc4";
 
 type Props = {
   center: { latitude: number; longitude: number };
@@ -62,7 +64,7 @@ export function MarketMap({ center, radiusKm, pins, selected, onSelect }: Props)
   }, [radiusKm, ready]);
 
   // Prices tick every second: markers are redrawn only when they look different.
-  const signature = JSON.stringify([pins.map((p) => [p.id, p.count, p.level, p.latitude, p.longitude]), selected]);
+  const signature = JSON.stringify([pins.map((p) => [p.id, p.count, p.level, p.donation, p.latitude, p.longitude]), selected]);
   const currentPins = useEffectEvent(() => pins);
 
   useEffect(() => {
@@ -73,7 +75,7 @@ export function MarketMap({ center, radiusKm, pins, selected, onSelect }: Props)
     for (const pin of currentPins()) {
       const size = pin.id === selected ? 44 : 34;
       // Only fixed colours and a number go into the HTML, never text from users.
-      const html = `<span style="display:flex;width:${size}px;height:${size}px;align-items:center;justify-content:center;border-radius:999px;border:3px solid #fff;box-shadow:0 1px 6px #0006;background:${colors[pin.level]};color:#fff;font-weight:700">${Number(pin.count)}</span>`;
+      const html = `<span style="display:flex;width:${size}px;height:${size}px;align-items:center;justify-content:center;border-radius:999px;border:3px solid #fff;box-shadow:0 1px 6px #0006;background:${pin.donation ? donationColor : colors[pin.level]};color:#fff;font-weight:700">${Number(pin.count)}</span>`;
       L.marker([pin.latitude, pin.longitude], {
         title: pin.name,
         icon: L.divIcon({ html, className: "", iconSize: [size, size], iconAnchor: [size / 2, size / 2] }),

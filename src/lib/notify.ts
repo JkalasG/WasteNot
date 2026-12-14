@@ -16,9 +16,12 @@ export type NotificationType =
   | "DELIVERY_ON_WAY"
   | "HANDOVER_DONE"
   | "RECEPTION_OK"
-  | "RECEPTION_ISSUE";
+  | "RECEPTION_ISSUE"
+  | "DONATION_AVAILABLE"
+  | "DONATION_MADE";
 
-export type NotificationParams = { title: string; name: string; reservationId: string };
+/** Alerts about a lot, such as a donation, have no reservation yet. */
+export type NotificationParams = { title: string; name: string; reservationId?: string };
 
 /** "No sales yet". Numbers stay raw: they are written in the reader's language. */
 export type NoSaleParams = {
@@ -27,7 +30,7 @@ export type NoSaleParams = {
   waitingMs: number;
   currency: string;
   price: number | null;
-  handled?: "applied" | "ignored" | "outdated";
+  handled?: "applied" | "ignored" | "outdated" | "donated";
 };
 
 export async function notify(to: string, type: NotificationType, lotId: string, params: NotificationParams) {

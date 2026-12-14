@@ -29,7 +29,9 @@ async function cancelForClosedLots(now: Date) {
   await getDb().scheduledPrice.updateMany({
     where: {
       status: unapplied,
-      lot: { OR: [{ status: { notIn: ["AVAILABLE", "LOCKED"] } }, { pickupEnd: { lte: now } }] },
+      lot: {
+        OR: [{ status: { notIn: ["AVAILABLE", "LOCKED"] } }, { pickupEnd: { lte: now } }, { donatedAt: { not: null } }],
+      },
     },
     data: { status: "CANCELLED" },
   });
@@ -39,7 +41,7 @@ async function applyDueChanges(now: Date) {
   const db = getDb();
   // A held lot keeps its change waiting: it applies if the buyer lets go.
   const due = await db.scheduledPrice.findMany({
-    where: { kind: "CHANGE", status: "PENDING", startsAt: { lte: now }, lot: { status: "AVAILABLE" } },
+    where: { kind: "CHANGE", status: "PENDING", startsAt: { lte: now }, lot: { status: "AVAILABLE", donatedAt: null } },
     orderBy: { startsAt: "asc" },
     select: { id: true, lotId: true },
   });
@@ -98,6 +100,7 @@ async function savePrices(now: Date) {
   const lots = await db.flashLot.findMany({
     where: {
       status: "AVAILABLE",
+      donatedAt: null,
       pickupEnd: { gt: now },
       OR: [{ priceMode: "AUTO" }, { scheduledPrices: { some: { kind: "PROMO" } } }],
     },

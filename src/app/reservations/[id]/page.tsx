@@ -57,6 +57,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   const fee = reservation.deliveryFee.toNumber();
 
   const rows = [
+    ...(reservation.isDonation ? [[t("donation.type"), t("donation.label")]] : []),
     [t("reservation.how"), t(`enums.FulfillmentMethod.${method}`)],
     ...(reservation.pickupAt ? [[t("reservation.pickupAt"), time(reservation.pickupAt)]] : []),
     [t("reservation.price"), money(price)],

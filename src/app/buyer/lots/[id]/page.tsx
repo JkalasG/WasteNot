@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LivePrice } from "@/components/LivePrice";
 import { LiveRefresh } from "@/components/LiveRefresh";
-import { canReserve } from "@/lib/access";
+import { canReceiveDonations, canReserve } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { distanceKm } from "@/lib/distance";
@@ -93,6 +93,8 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
         <button type="button" disabled className="btn-primary w-full">
           {t("enums.LotStatus.LOCKED")}
         </button>
+      ) : lot.donatedAt && !canReceiveDonations(buyer) ? (
+        <p className="notice-warning">{t("donation.onlyKitchens")}</p>
       ) : canReserve(buyer) ? (
         <ReserveButton lotId={lot.id} pricing={pricing} country={seller.country} serverNow={serverNow} />
       ) : (

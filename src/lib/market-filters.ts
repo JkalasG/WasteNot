@@ -10,6 +10,8 @@ export type MarketLot = {
   photoPath: string;
   referencePrice: number;
   pricing: LivePricing;
+  /** Free, for community kitchens only. */
+  donation: boolean;
   /** Someone is confirming it: visible, but not for others to take. */
   hold: "mine" | "other" | null;
   /** The seller delivers this lot to this buyer. */
@@ -48,10 +50,11 @@ const urgency: PriceLevel[] = ["NORMAL", "FLASH", "LAST_HOUR"];
 
 /** One map marker per seller, coloured by its most urgent lot. */
 export function groupBySeller(lots: VisibleLot[]) {
-  const groups = new Map<string, { seller: MarketLot["seller"]; count: number; level: PriceLevel }>();
-  for (const { seller, level } of lots) {
-    const group = groups.get(seller.id) ?? { seller, count: 0, level };
+  const groups = new Map<string, { seller: MarketLot["seller"]; count: number; level: PriceLevel; donation: boolean }>();
+  for (const { seller, level, donation } of lots) {
+    const group = groups.get(seller.id) ?? { seller, count: 0, level, donation: false };
     group.count += 1;
+    group.donation ||= donation;
     if (urgency.indexOf(level) > urgency.indexOf(group.level)) group.level = level;
     groups.set(seller.id, group);
   }

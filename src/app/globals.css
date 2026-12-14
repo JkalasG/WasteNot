@@ -2,6 +2,7 @@
 
 /* Brand manual: official palette and typography. */
 @theme {
+  --color-donation: #5f3dc4;
   --color-forest: #1b4332; /* primary: navigation, headings */
   --color-fresh: #2ecc71; /* savings, available lots */
   --color-amber: #f59f00; /* countdowns, urgency */

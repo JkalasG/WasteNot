@@ -5,6 +5,7 @@
 import { Prisma } from "@/generated/prisma/client";
 import type { LotCategory } from "@/generated/prisma/enums";
 import { getDb } from "./db";
+import { donate } from "./donations";
 import { publishEvent } from "./live-feed";
 import { activePromo, lotPrice } from "./lot-pricing";
 import type { NoSaleParams } from "./notify";
@@ -102,6 +103,15 @@ export async function dismissAlert(sellerId: string, notificationId: string, now
   return true;
 }
 
+/** Gives the lot away instead. */
+export async function donateFromAlert(sellerId: string, notificationId: string, now = new Date()) {
+  const found = await findOpenAlert(sellerId, notificationId);
+  if (!found?.alert.lotId) return false;
+  const done = await donate(sellerId, found.alert.lotId, now);
+  await markHandled(found.alert.id, found.params, done ? "donated" : "outdated", now);
+  return done;
+}
+
 /** Applies the suggested price. It never raises it: the lot may have moved on. */
 export async function applySuggestion(sellerId: string, notificationId: string, now = new Date()) {
   const db = getDb();
@@ -112,7 +122,7 @@ export async function applySuggestion(sellerId: string, notificationId: string, 
   const price = found.params.price;
   const lotId = found.alert.lotId;
   const lot = await db.flashLot.findFirst({
-    where: { id: lotId, sellerId, status: "AVAILABLE", pickupEnd: { gt: now } },
+    where: { id: lotId, sellerId, status: "AVAILABLE", donatedAt: null, pickupEnd: { gt: now } },
     include: activePromo(now),
   });
   if (!lot || price >= lotPrice(lot, now)) {
@@ -124,7 +134,7 @@ export async function applySuggestion(sellerId: string, notificationId: string, 
   const charged = lotPrice(fixed, now);
   const applied = await db.$transaction(async (tx) => {
     const { count } = await tx.flashLot.updateMany({
-      where: { id: lotId, status: "AVAILABLE" },
+      where: { id: lotId, status: "AVAILABLE", donatedAt: null },
       data: { priceMode: "MANUAL", basePrice: price, minPrice: null, currentPrice: charged },
     });
     if (count) {

@@ -12,10 +12,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   if (!receipt) return new Response(null, { status: 404 });
 
   const t = await getTranslations();
-  const { sections, date } = describeReceipt(t, await getLocale(), receipt.snapshot);
+  const { title, sections, date } = describeReceipt(t, await getLocale(), receipt.snapshot);
   const number = receiptNumber(receipt.number);
   const pdf = await renderReceiptPdf({
-    title: t("receipt.title"),
+    title,
     disclaimer: t("receipt.disclaimer"),
     number,
     issued: date,

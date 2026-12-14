@@ -9,7 +9,8 @@ export async function Tracking({ status, paymentStatus, method }: Props) {
   const delivered = status === "COMPLETED";
   const steps = [
     { key: "reserved", done: true },
-    { key: "paid", done: isPaid(paymentStatus) },
+    // A donation has no payment step.
+    ...(paymentStatus === "NOT_REQUIRED" ? [] : [{ key: "paid", done: isPaid(paymentStatus) } as const]),
     ...(method === "DELIVERY" ? [{ key: "onWay", done: status === "IN_TRANSIT" || delivered } as const] : []),
     { key: "delivered", done: delivered },
   ] as const;

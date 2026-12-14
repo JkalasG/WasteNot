@@ -37,7 +37,7 @@ export default async function ReservePage({ params }: { params: Promise<{ id: st
       <ConfirmForm
         lotId={lot.id}
         price={lot.lockedPrice!.toNumber()}
-        deliveryFee={delivers ? (seller.deliveryFee?.toNumber() ?? 0) : null}
+        deliveryFee={delivers ? (lot.donatedAt ? 0 : (seller.deliveryFee?.toNumber() ?? 0)) : null}
         currency={lot.currency}
         country={seller.country}
         lockedUntil={lot.lockedUntil!.getTime()}

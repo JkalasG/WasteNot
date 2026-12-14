@@ -23,6 +23,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ token: 
   const { total, date } = describeReceipt(t, await getLocale(), snapshot);
   const rows = [
     [t("receipt.number"), receiptNumber(receipt.number)],
+    ...(snapshot.isDonation ? [[t("donation.type"), t("donation.label")]] : []),
     [t("handover.deliveredAt"), date],
     [t("reservation.seller"), snapshot.seller.name],
     [t("reservation.buyer"), snapshot.buyer.name],

@@ -4,6 +4,7 @@
  */
 import { applyPrices } from "@/lib/apply-prices";
 import { getDb } from "@/lib/db";
+import { donateUnsold } from "@/lib/donations";
 import { expireLots } from "@/lib/expire-lots";
 import { syncGeoIndex } from "@/lib/geo-index";
 import { sendNoSaleAlerts } from "@/lib/no-sale";
@@ -19,6 +20,7 @@ const jobs: Job[] = [
   { name: "expire-lots", run: expireLots },
   { name: "prices", run: applyPrices },
   { name: "no-sale-alerts", run: sendNoSaleAlerts },
+  { name: "donations", run: donateUnsold },
   { name: "geo-index", run: syncGeoIndex },
 ];
 

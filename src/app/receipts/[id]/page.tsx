@@ -15,7 +15,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
 
   const t = await getTranslations();
   const locale = await getLocale();
-  const { sections } = describeReceipt(t, locale, receipt.snapshot);
+  const { title, sections } = describeReceipt(t, locale, receipt.snapshot);
   const number = receiptNumber(receipt.number);
   const checkUrl = `${await baseUrl()}/verify/${receipt.verificationToken}`;
   const qr = await QRCode.toDataURL(checkUrl, { margin: 1, width: 320 });
@@ -26,7 +26,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
         {t("receipt.backToList")}
       </Link>
       <header>
-        <h1 className="text-2xl font-bold text-forest">{`${t("receipt.title")} ${number}`}</h1>
+        <h1 className="text-2xl font-bold text-forest">{`${title} ${number}`}</h1>
         <p className="font-semibold">{t("receipt.disclaimer")}</p>
       </header>
 
@@ -53,7 +53,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
       <a href={`/api/receipts/${receipt.id}/pdf`} className="btn-primary block text-center">
         {t("receipt.download")}
       </a>
-      <ShareReceipt url={checkUrl} title={`${t("receipt.title")} ${number}`} />
+      <ShareReceipt url={checkUrl} title={`${title} ${number}`} />
     </article>
   );
 }
