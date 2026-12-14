@@ -1,0 +1,100 @@
+/**
+ * The only place where prices are calculated. Server and browser import it,
+ * so what the screen shows is what the server charges.
+ */
+import type { LotCategory, PriceMode } from "@/generated/prisma/enums";
+import { perishableCategories } from "./lot-rules";
+
+export type PriceLevel = "NORMAL" | "FLASH" | "LAST_HOUR";
+
+export type PricingParams = {
+  mode: PriceMode;
+  basePrice: number;
+  minPrice: number | null;
+  publishedAt: Date;
+  pickupEnd: Date;
+  currency: string;
+};
+
+/** Some currencies have no cents. */
+export function roundMoney(value: number, currency: string) {
+  const format = new Intl.NumberFormat("en", { style: "currency", currency });
+  return Number(value.toFixed(Math.min(format.resolvedOptions().maximumFractionDigits ?? 2, 2)));
+}
+
+/** Urgency depends on how much of the publication → pickup end window is left. */
+export function priceLevel(publishedAt: Date, pickupEnd: Date, now: Date): PriceLevel {
+  const total = pickupEnd.getTime() - publishedAt.getTime();
+  const left = total > 0 ? (pickupEnd.getTime() - now.getTime()) / total : 0;
+  if (left > 0.5) return "NORMAL";
+  return left >= 0.2 ? "FLASH" : "LAST_HOUR";
+}
+
+/** Price of a lot at a given moment. Promotions arrive in a later phase. */
+export function currentPrice({ mode, basePrice, minPrice, publishedAt, pickupEnd, currency }: PricingParams, now: Date) {
+  if (mode !== "AUTO" || minPrice === null) return basePrice;
+
+  const level = priceLevel(publishedAt, pickupEnd, now);
+  if (level === "NORMAL") return basePrice;
+  return level === "FLASH" ? roundMoney((basePrice + minPrice) / 2, currency) : minPrice;
+}
+
+/** Guidance, not a limit: outside it the seller is only warned. */
+export const suggestedDiscount = { min: 0.4, max: 0.75 };
+
+export function discountOf(price: number, referencePrice: number) {
+  return 1 - price / referencePrice;
+}
+
+export function isOutsideSuggestedRange(price: number, referencePrice: number) {
+  const discount = discountOf(price, referencePrice);
+  const margin = 1e-9;
+  return discount < suggestedDiscount.min - margin || discount > suggestedDiscount.max + margin;
+}
+
+export const minSalesForHistory = 5;
+
+/** `ratio` is the median of sold price / reference price in one category. */
+export type SalesHistory = Partial<Record<LotCategory, { ratio: number; count: number }>>;
+
+export function median(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
+}
+
+export type Recommendation = {
+  price: number;
+  discountPercent: number;
+  hoursLeft: number;
+  perishable: boolean;
+  /** Present when the figure comes from past sales instead of the time table. */
+  salesCount?: number;
+};
+
+export function recommendPrice(input: {
+  referencePrice: number;
+  category: LotCategory;
+  currency: string;
+  pickupEnd: Date;
+  now: Date;
+  history?: SalesHistory;
+}): Recommendation {
+  const { referencePrice, category, currency, pickupEnd, now, history } = input;
+  const hoursLeft = Math.max(0, (pickupEnd.getTime() - now.getTime()) / 3_600_000);
+  const perishable = perishableCategories.includes(category);
+  const past = history?.[category];
+  const useHistory = past !== undefined && past.count >= minSalesForHistory;
+
+  const byTime = hoursLeft > 4 ? 0.4 : hoursLeft >= 2 ? 0.55 : 0.7;
+  const discount = useHistory ? 1 - past.ratio : byTime + (perishable ? 0.05 : 0);
+  const price = roundMoney(referencePrice * (1 - discount), currency);
+
+  return {
+    price,
+    discountPercent: Math.round(discount * 100),
+    hoursLeft,
+    perishable,
+    ...(useHistory ? { salesCount: past.count } : {}),
+  };
+}
