@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-export function ComingSoon({ section }: { section: "seller" | "buyer" | "impact" }) {
+export function ComingSoon({ section }: { section: "impact" }) {
   const t = useTranslations();
 
   return (

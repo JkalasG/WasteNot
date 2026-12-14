@@ -8,7 +8,11 @@
     "seller": "Sell",
     "buyer": "Buy",
     "impact": "Impact",
-    "language": "Language"
+    "language": "Language",
+    "profile": "My profile",
+    "switchAccount": "Switch account",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
   },
   "home": {
     "tagline": "Fresh surplus, zero loss.",
@@ -130,5 +134,23 @@
       "PROMO": "Promotion",
       "SUGGESTION": "Accepted suggestion"
     }
+  },
+  "auth": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "demoTitle": "Demo accounts",
+    "demoText": "One tap to sign in. These businesses are fictional."
+  },
+  "panel": {
+    "verified": "Verified",
+    "unverified": "Pending verification",
+    "cannotPublish": "Your business is not verified yet, so it cannot post lots.",
+    "cannotReserve": "Your business is not verified yet, so it cannot reserve lots."
+  },
+  "errors": {
+    "invalidCredentials": "Email or password do not match.",
+    "tooManyAttempts": "Too many attempts. Wait a few minutes."
   }
 }

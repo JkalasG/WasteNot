@@ -1,0 +1,58 @@
+"use server";
+
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { isLocale, localeCookie } from "@/i18n/config";
+import { saveLocaleCookie } from "@/i18n/cookie";
+import { homePathFor } from "@/lib/access";
+import { getDb } from "@/lib/db";
+import { isDemoMode } from "@/lib/demo";
+import { hashPassword, verifyPassword } from "@/lib/password";
+import { allowAttempt, resetAttempts } from "@/lib/rate-limit";
+import { createSession, destroySession } from "@/lib/session";
+import type { Role } from "@/generated/prisma/enums";
+
+export type LoginState = { error?: "invalidCredentials" | "tooManyAttempts"; email?: string };
+
+// Checked when the email does not exist, so both failures take as long.
+let dummyHash: Promise<string> | undefined;
+
+async function startSession(business: { id: string; role: Role; language: string }) {
+  await createSession(business.id);
+  // A language already chosen on this device wins over the profile one.
+  if (!(await cookies()).has(localeCookie) && isLocale(business.language)) {
+    await saveLocaleCookie(business.language);
+  }
+  redirect(homePathFor(business.role));
+}
+
+export async function login(_: LoginState, formData: FormData): Promise<LoginState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 254);
+  const password = String(formData.get("password") ?? "").slice(0, 200);
+
+  if (!(await allowAttempt(`login:${email}`, 5, 300))) return { error: "tooManyAttempts", email };
+
+  const business = await getDb().business.findUnique({ where: { email } });
+  const hash = business?.passwordHash ?? (await (dummyHash ??= hashPassword("unused")));
+  const valid = await verifyPassword(password, hash);
+  if (!business || !valid) return { error: "invalidCredentials", email };
+
+  await resetAttempts(`login:${email}`);
+  await startSession(business);
+  return {};
+}
+
+export async function demoLogin(businessId: string) {
+  if (!isDemoMode()) redirect("/login");
+
+  // The id comes from the browser: only demo accounts can be entered this way.
+  const business = await getDb().business.findFirst({ where: { id: businessId, isDemo: true } });
+  if (!business) redirect("/login");
+
+  await startSession(business);
+}
+
+export async function logout() {
+  await destroySession();
+  redirect("/");
+}

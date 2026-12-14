@@ -1,15 +1,17 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { isLocale, localeCookie } from "./config";
+import { getDb } from "@/lib/db";
+import { readSessionBusinessId } from "@/lib/session";
+import { isLocale } from "./config";
+import { saveLocaleCookie } from "./cookie";
 
 /** Saving the cookie re-renders the page in place, so client state is kept. */
 export async function setLocale(locale: string) {
   if (!isLocale(locale)) return;
 
-  (await cookies()).set(localeCookie, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
+  await saveLocaleCookie(locale);
+
+  // Also remembered on the account: background alerts are written in it.
+  const id = await readSessionBusinessId();
+  if (id) await getDb().business.updateMany({ where: { id }, data: { language: locale } });
 }

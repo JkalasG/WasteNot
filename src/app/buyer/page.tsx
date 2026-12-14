@@ -1,5 +1,6 @@
-import { ComingSoon } from "@/components/ComingSoon";
+import { BusinessPanel } from "@/components/BusinessPanel";
+import { requireRole } from "@/lib/auth";
 
-export default function BuyerPage() {
-  return <ComingSoon section="buyer" />;
+export default async function BuyerPage() {
+  return <BusinessPanel business={await requireRole("BUYER")} />;
 }

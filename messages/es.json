@@ -8,7 +8,11 @@
     "seller": "Vender",
     "buyer": "Comprar",
     "impact": "Impacto",
-    "language": "Idioma"
+    "language": "Idioma",
+    "profile": "Mi perfil",
+    "switchAccount": "Cambiar cuenta",
+    "signIn": "Ingresar",
+    "signOut": "Salir"
   },
   "home": {
     "tagline": "Excedente fresco, cero pérdida.",
@@ -130,5 +134,23 @@
       "PROMO": "Promoción",
       "SUGGESTION": "Sugerencia aceptada"
     }
+  },
+  "auth": {
+    "title": "Ingresar",
+    "email": "Correo",
+    "password": "Contraseña",
+    "signIn": "Ingresar",
+    "demoTitle": "Cuentas de demo",
+    "demoText": "Entra con un toque. Son comercios ficticios."
+  },
+  "panel": {
+    "verified": "Verificado",
+    "unverified": "Pendiente de verificación",
+    "cannotPublish": "Tu comercio aún no está verificado, así que no puede publicar lotes.",
+    "cannotReserve": "Tu comercio aún no está verificado, así que no puede reservar lotes."
+  },
+  "errors": {
+    "invalidCredentials": "El correo o la contraseña no coinciden.",
+    "tooManyAttempts": "Demasiados intentos. Espera unos minutos."
   }
 }
