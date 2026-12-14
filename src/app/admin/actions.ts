@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { isDemoMode } from "@/lib/demo";
 import { resetDemo } from "@/lib/demo-data";
@@ -15,6 +16,8 @@ export async function approveBusiness(businessId: string) {
 
 export async function restartDemo() {
   await requireRole("ADMIN");
-  if (isDemoMode()) await resetDemo();
+  if (!isDemoMode()) return;
+  await resetDemo();
   revalidatePath("/", "layout");
+  redirect("/admin?reset=1");
 }

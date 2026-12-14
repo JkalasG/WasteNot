@@ -651,6 +651,7 @@
     "demoTitle": "Demo data",
     "demoText": "Creates the demo lots again with short windows. Deletes what was done with the demo accounts.",
     "reset": "Reset the demo",
-    "confirmReset": "Yes, delete and start again"
+    "confirmReset": "Yes, delete and start again",
+    "resetDone": "✓ The demo is back to the start."
   }
 }

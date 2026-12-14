@@ -22,7 +22,13 @@ export function ConfirmButton({ label, confirmLabel, action }: { label: string; 
       <button
         type="button"
         disabled={pending}
-        onClick={() => startTransition(action)}
+        onClick={() =>
+          startTransition(async () => {
+            await action();
+            // Some screens stay as they are: the question must not linger.
+            setAsking(false);
+          })
+        }
         className="rounded-full bg-red-800 px-3 py-1 font-semibold text-white disabled:opacity-60"
       >
         {confirmLabel}
