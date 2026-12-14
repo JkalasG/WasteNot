@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* Brand manual: official palette and typography. */
+@theme {
+  --color-forest: #1b4332; /* primary: navigation, headings */
+  --color-fresh: #2ecc71; /* savings, available lots */
+  --color-amber: #f59f00; /* countdowns, urgency */
+  --color-paper: #f8f9fa; /* background */
+  --color-slate-ink: #1e293b; /* text */
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-slate-ink);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
