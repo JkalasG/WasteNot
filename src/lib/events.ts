@@ -9,6 +9,7 @@ export const liveEventTypes = [
   "LOT_REMOVED",
   "RESERVATION_CHANGED",
   "NOTIFICATION",
+  "IMPACT_UPDATED",
 ] as const;
 
 export type LiveEvent = {

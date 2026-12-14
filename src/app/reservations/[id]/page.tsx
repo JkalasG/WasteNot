@@ -5,10 +5,17 @@ import { ConfirmButton } from "@/components/ConfirmButton";
 import { requireBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatDateTime, formatMoney } from "@/lib/format";
+import { maxNoteLength, needsTemperature } from "@/lib/handover";
 import { isUuid } from "@/lib/ids";
-import { answerDelivery, cancel, reportNoShow } from "../actions";
+import { isPaid } from "@/lib/payments";
+import { celsiusToFahrenheit } from "@/lib/units";
+import { answerDelivery, cancel, reportNoShow, sendDelivery } from "../actions";
 import { LiveList } from "../LiveList";
+import { HandoverForm } from "./HandoverForm";
 import { PaymentSection } from "./PaymentSection";
+import { ReceptionForm } from "./ReceptionForm";
+import { Tracking } from "./Tracking";
+import { Voucher } from "./Voucher";
 
 /** Only the two parties of a reservation can open it. */
 async function findMine(id: string, businessId: string) {
@@ -20,6 +27,7 @@ async function findMine(id: string, businessId: string) {
       buyer: contact,
       lot: { include: { seller: { omit: { passwordHash: true } } } },
       paymentProofs: { orderBy: { uploadedAt: "desc" }, take: 1 },
+      receptionCheck: true,
     },
   });
   return reservation && { reservation, windowClosed: reservation.lot.pickupEnd <= new Date() };
@@ -37,7 +45,11 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   const locale = await getLocale();
   const selling = business.id === seller.id;
   const other = selling ? buyer : seller;
-  const open = status === "PENDING_SELLER" || status === "CONFIRMED";
+  const open = status === "PENDING_SELLER" || status === "CONFIRMED" || status === "IN_TRANSIT";
+  const handing = status === "CONFIRMED" || status === "IN_TRANSIT";
+  const imperial = business.unitSystem === "IMPERIAL";
+  const degrees = (celsius: number) => (imperial ? `${celsiusToFahrenheit(celsius)} °F` : `${celsius} °C`);
+  const check = reservation.receptionCheck;
   const money = (amount: number) => formatMoney(amount, reservation.currency, locale, seller.country);
   const time = (date: Date) => formatDateTime(date, seller.timezone, locale);
   const price = reservation.agreedPrice.toNumber();
@@ -50,6 +62,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
     ...(method === "DELIVERY" ? [[t("reservation.fee"), money(fee)]] : []),
     [t("reservation.total"), money(price + fee)],
     [t("reservation.createdAt"), time(reservation.createdAt)],
+    ...(reservation.pickedUpAt ? [[t("handover.deliveredAt"), time(reservation.pickedUpAt)]] : []),
+    ...(reservation.handoverTempC ? [[t("handover.temperatureRecorded"), degrees(reservation.handoverTempC.toNumber())]] : []),
   ];
 
   return (
@@ -59,10 +73,66 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
         {t("reservation.back")}
       </Link>
       <h1 className="text-2xl font-bold text-forest">{lot.title}</h1>
-      <p role="status" className={status === "CONFIRMED" ? "notice-success" : "notice-warning"}>
+      <p role="status" className={handing || status === "COMPLETED" ? "notice-success" : "notice-warning"}>
         <strong>{t(`enums.ReservationStatus.${status}`)}</strong>
         {status === "PENDING_SELLER" && ` · ${t("reservation.waiting")}`}
       </p>
+
+      {(open || status === "COMPLETED") && (
+        <Tracking status={status} paymentStatus={reservation.paymentStatus} method={method} />
+      )}
+      {!selling && handing && <Voucher token={reservation.qrToken} code={reservation.shortCode} />}
+
+      {selling && handing && (
+        <section className="card space-y-3 text-sm">
+          <h2 className="text-base font-bold text-forest">{t("handover.title")}</h2>
+          {!isPaid(reservation.paymentStatus) ? (
+            <p>{t("handover.errors.notPaid")}</p>
+          ) : method === "DELIVERY" && status === "CONFIRMED" ? (
+            <form action={sendDelivery.bind(null, reservation.id)}>
+              <button type="submit" className="btn-primary w-full">
+                {t("handover.sendNow")}
+              </button>
+            </form>
+          ) : (
+            <>
+              <p>{t("handover.sellerHow")}</p>
+              <HandoverForm
+                reservationId={reservation.id}
+                temperatureUnit={needsTemperature(lot.storage) ? (imperial ? "°F" : "°C") : null}
+              />
+            </>
+          )}
+        </section>
+      )}
+
+      {status === "COMPLETED" && (check || !selling) && (
+        <section className="card space-y-2 text-sm">
+          <h2 className="text-base font-bold text-forest">{t("reception.title")}</h2>
+          {check ? (
+            <>
+              <p className={check.weightOk && check.conditionOk ? "notice-success" : "notice-warning"}>
+                {t(check.weightOk && check.conditionOk ? "reception.allGood" : "reception.problem")}
+              </p>
+              {!check.weightOk && <p>{t("reception.weightBad")}</p>}
+              {!check.conditionOk && <p>{t("reception.conditionBad")}</p>}
+              {check.note && <p className="whitespace-pre-wrap">{check.note}</p>}
+              {check.photoPath && (
+                <a
+                  href={`/api/reception/${reservation.id}/photo`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block font-semibold underline"
+                >
+                  {t("reception.viewPhoto")}
+                </a>
+              )}
+            </>
+          ) : (
+            <ReceptionForm reservationId={reservation.id} maxLength={maxNoteLength} />
+          )}
+        </section>
+      )}
 
       <dl className="card divide-y divide-forest/10 text-sm tabular-nums">
         {rows.map(([label, value]) => (
@@ -92,9 +162,9 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             {other.phone}
           </a>
         )}
-        {!selling && method === "PICKUP" && open && (
+        {open && (selling ? method === "DELIVERY" : method === "PICKUP") && (
           <a
-            href={`https://www.google.com/maps/dir/?api=1&destination=${seller.latitude},${seller.longitude}`}
+            href={`https://www.google.com/maps/dir/?api=1&destination=${other.latitude},${other.longitude}`}
             target="_blank"
             rel="noreferrer"
             className="btn-primary !mt-3 block text-center"
@@ -131,7 +201,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
               action={reportNoShow.bind(null, reservation.id)}
             />
           )}
-          {!(selling && status === "PENDING_SELLER") && (
+          {!(selling && status === "PENDING_SELLER") && (selling || status !== "IN_TRANSIT") && (
             <ConfirmButton
               label={t("reservation.cancel")}
               confirmLabel={t("reservation.confirmCancel")}

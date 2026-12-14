@@ -20,6 +20,11 @@ function directory(folder: "" | "proofs") {
   return path.resolve(/* turbopackIgnore: true */ process.env.UPLOADS_DIR || "uploads", folder);
 }
 
+function location(folder: "" | "proofs", name: string) {
+  // The uploads folder is data: the build must not trace it.
+  return path.join(/* turbopackIgnore: true */ directory(folder), name);
+}
+
 function startsWith(bytes: Uint8Array, signature: number[], at = 0) {
   return signature.every((byte, i) => bytes[at + i] === byte);
 }
@@ -46,7 +51,7 @@ async function store(file: File, detect: (bytes: Uint8Array) => Extension | null
 
   const name = `${randomUUID()}.${extension}`;
   await mkdir(directory(folder), { recursive: true });
-  await writeFile(path.join(directory(folder), name), bytes);
+  await writeFile(location(folder, name), bytes);
   return { name, type: types[extension] };
 }
 
@@ -54,7 +59,7 @@ async function load(name: string, pattern: RegExp, folder: "" | "proofs") {
   // Only names this module generates, so no path can escape the folder.
   if (!pattern.test(name)) return null;
   try {
-    const bytes = await readFile(path.join(directory(folder), name));
+    const bytes = await readFile(location(folder, name));
     return { bytes, type: types[name.split(".").pop() as Extension] };
   } catch {
     return null;
@@ -62,7 +67,7 @@ async function load(name: string, pattern: RegExp, folder: "" | "proofs") {
 }
 
 async function remove(name: string, pattern: RegExp, folder: "" | "proofs") {
-  if (pattern.test(name)) await rm(path.join(directory(folder), name), { force: true });
+  if (pattern.test(name)) await rm(location(folder, name), { force: true });
 }
 
 /** Returns the stored name, or null if it is not an acceptable image. */
@@ -73,5 +78,7 @@ export const readImage = (name: string) => load(name, photoName, "");
 export const deleteImage = (name: string) => remove(name, photoName, "");
 
 export const saveProof = (file: File) => store(file, detectProof, "proofs");
+/** Reception photos are as private as proofs and share their folder. */
+export const saveReceptionPhoto = (file: File) => store(file, detectImage, "proofs");
 export const readProof = (name: string) => load(name, proofName, "proofs");
 export const deleteProof = (name: string) => remove(name, proofName, "proofs");

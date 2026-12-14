@@ -369,7 +369,11 @@
     "NO_SHOW": "{name} indicó que no recogiste «{title}».",
     "PAYMENT_SENT": "{name} envió el comprobante de pago de «{title}».",
     "PAYMENT_CONFIRMED": "{name} confirmó tu pago de «{title}».",
-    "PAYMENT_REJECTED": "{name} rechazó tu comprobante de «{title}». Revisa el motivo."
+    "PAYMENT_REJECTED": "{name} rechazó tu comprobante de «{title}». Revisa el motivo.",
+    "DELIVERY_ON_WAY": "{name} ya envió «{title}»: va en camino.",
+    "HANDOVER_DONE": "Entrega de «{title}» registrada. Confirma a {name} cómo llegó.",
+    "RECEPTION_OK": "{name} recibió conforme «{title}».",
+    "RECEPTION_ISSUE": "{name} reportó un problema con «{title}»."
   },
   "payment": {
     "title": "Pago",
@@ -395,6 +399,55 @@
     "errors": {
       "invalidFile": "Sube una foto o un PDF de hasta 3 MB.",
       "notAllowed": "Ahora no se puede cargar un comprobante en esta reserva."
+    }
+  },
+  "handover": {
+    "title": "Entrega",
+    "voucher": "Tu vale de entrega",
+    "qrAlt": "Código QR del vale de entrega",
+    "showIt": "Muestra este QR o dicta el código al recibir el lote.",
+    "sellerHow": "Escanea el QR del comprador con la cámara de tu celular, o escribe su código.",
+    "code": "Código del comprador",
+    "temperature": "Temperatura al entregar ({unit})",
+    "confirm": "Confirmar entrega",
+    "sendNow": "Marcar en camino",
+    "deliveredAt": "Entregado el",
+    "temperatureRecorded": "Temperatura al entregar",
+    "steps": {
+      "reserved": "Reservado",
+      "paid": "Pagado",
+      "onWay": "En camino",
+      "delivered": "Entregado"
+    },
+    "errors": {
+      "notFound": "Este vale no corresponde a un lote tuyo.",
+      "wrongCode": "El código no coincide.",
+      "alreadyDone": "Esta entrega ya se registró.",
+      "closed": "Esta reserva ya no está vigente.",
+      "notPaid": "La entrega se habilita cuando confirmes el pago.",
+      "notOnWay": "Primero marca el envío como en camino.",
+      "temperatureRequired": "Anota la temperatura.",
+      "unsafeTemperature": "La temperatura está fuera del rango seguro. No entregues el lote: cancela la reserva."
+    }
+  },
+  "reception": {
+    "title": "Conforme de recepción",
+    "weightOk": "¿El peso o la cantidad es correcto?",
+    "conditionOk": "¿Llegó en buen estado?",
+    "yes": "Sí",
+    "no": "No",
+    "note": "Describe el problema",
+    "photo": "Adjuntar una foto (opcional)",
+    "send": "Enviar conformidad",
+    "allGood": "Recibido conforme.",
+    "problem": "Recibido con observaciones.",
+    "weightBad": "El peso o la cantidad no coincide.",
+    "conditionBad": "El estado no es bueno.",
+    "viewPhoto": "Ver foto",
+    "errors": {
+      "notAllowed": "Ya no se puede enviar la conformidad.",
+      "noteRequired": "Describe el problema.",
+      "invalidFile": "Sube una foto JPG o PNG de hasta 3 MB."
     }
   }
 }

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireBusiness, requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { startDelivery, submitReception, verifyHandover, type HandoverError, type HandoverTarget } from "@/lib/handover";
 import { isUuid } from "@/lib/ids";
 import { reviewProof, submitProof } from "@/lib/payments";
 import {
@@ -16,6 +17,7 @@ import {
   type StartResult,
 } from "@/lib/reservations";
 import { fromZonedInput } from "@/lib/time";
+import { fahrenheitToCelsius, parseDecimal } from "@/lib/units";
 
 export async function reserveLot(lotId: string, expectedPrice: number): Promise<StartResult> {
   const buyer = await requireRole("BUYER");
@@ -89,4 +91,51 @@ export async function reviewPayment(reservationId: string, accept: boolean, reas
     await reviewProof(seller.id, reservationId, accept === true ? { accept: true } : { accept: false, reason: String(reason) });
   }
   revalidatePath("/reservations", "layout");
+}
+
+export async function sendDelivery(reservationId: string) {
+  const seller = await requireRole("SELLER");
+  if (isUuid(reservationId)) await startDelivery(seller.id, reservationId);
+  revalidatePath("/reservations", "layout");
+}
+
+export type HandoverState = { error?: HandoverError };
+
+export async function confirmHandover(
+  target: { token?: string; reservationId?: string },
+  _: HandoverState,
+  formData: FormData,
+): Promise<HandoverState> {
+  const seller = await requireRole("SELLER");
+  let read: HandoverTarget;
+  if (target.token) read = { token: String(target.token) };
+  else if (target.reservationId && isUuid(target.reservationId)) {
+    read = { reservationId: target.reservationId, code: String(formData.get("code") ?? "") };
+  } else return { error: "notFound" };
+
+  // Typed in the units the seller reads; stored in °C.
+  const typed = parseDecimal(String(formData.get("temperature") ?? ""));
+  const temperature = typed === null || seller.unitSystem !== "IMPERIAL" ? typed : fahrenheitToCelsius(typed);
+
+  const result = await verifyHandover(seller.id, read, temperature);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/reservations", "layout");
+  redirect(`/reservations/${result.reservationId}`);
+}
+
+export type ReceptionState = { error?: "notAllowed" | "noteRequired" | "invalidFile" };
+
+export async function sendReception(reservationId: string, _: ReceptionState, formData: FormData): Promise<ReceptionState> {
+  const buyer = await requireRole("BUYER");
+  if (!isUuid(reservationId)) return { error: "notAllowed" };
+
+  const photo = formData.get("photo");
+  const result = await submitReception(buyer.id, reservationId, {
+    weightOk: formData.get("weightOk") === "yes",
+    conditionOk: formData.get("conditionOk") === "yes",
+    note: String(formData.get("note") ?? ""),
+    photo: photo instanceof File && photo.size > 0 ? photo : null,
+  });
+  revalidatePath("/reservations", "layout");
+  return result.ok ? {} : { error: result.error };
 }

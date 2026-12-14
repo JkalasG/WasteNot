@@ -4,6 +4,7 @@ x-app-env: &app-env
   DATABASE_URL: postgresql://wastenot:wastenot@db:5432/wastenot
   REDIS_URL: redis://redis:6379
   DEMO_MODE: ${DEMO_MODE:-true}
+  APP_URL: ${APP_URL:-}
 
 services:
   db:

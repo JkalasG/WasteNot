@@ -209,7 +209,7 @@ async function findReservation(where: Prisma.ReservationWhereInput) {
 async function close(
   id: string,
   lotId: string,
-  from: readonly ("PENDING_SELLER" | "CONFIRMED")[],
+  from: readonly ("PENDING_SELLER" | "CONFIRMED" | "IN_TRANSIT")[],
   status: "REJECTED" | "CANCELLED" | "NO_SHOW",
   now: Date,
 ) {
@@ -252,14 +252,18 @@ export async function respondToDelivery(sellerId: string, reservationId: string,
   return true;
 }
 
-/** Either side may cancel before the handover. */
+/** Either side may cancel before the handover; once on the way, only the seller. */
 export async function cancelReservation(businessId: string, reservationId: string, now = new Date()) {
   const found = await findReservation({
     id: reservationId,
-    status: { in: [...open] },
-    OR: [{ buyerId: businessId }, { lot: { sellerId: businessId } }],
+    OR: [
+      { buyerId: businessId, status: { in: [...open] } },
+      { lot: { sellerId: businessId }, status: { in: [...open, "IN_TRANSIT"] } },
+    ],
   });
-  if (!found || !(await close(found.id, found.lot.id, open, "CANCELLED", now))) return false;
+  // The status is checked again when writing: the parcel may leave in between.
+  const from = found && businessId === found.lot.sellerId ? ([...open, "IN_TRANSIT"] as const) : open;
+  if (!found || !(await close(found.id, found.lot.id, from, "CANCELLED", now))) return false;
 
   const { lot, buyer } = found;
   const byBuyer = businessId === buyer.id;

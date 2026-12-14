@@ -369,7 +369,11 @@
     "NO_SHOW": "{name} reported that you did not pick up “{title}”.",
     "PAYMENT_SENT": "{name} sent the payment proof for “{title}”.",
     "PAYMENT_CONFIRMED": "{name} confirmed your payment for “{title}”.",
-    "PAYMENT_REJECTED": "{name} rejected your proof for “{title}”. Check the reason."
+    "PAYMENT_REJECTED": "{name} rejected your proof for “{title}”. Check the reason.",
+    "DELIVERY_ON_WAY": "{name} sent “{title}”: it is on the way.",
+    "HANDOVER_DONE": "Handover of “{title}” recorded. Tell {name} how it arrived.",
+    "RECEPTION_OK": "{name} received “{title}” as agreed.",
+    "RECEPTION_ISSUE": "{name} reported a problem with “{title}”."
   },
   "payment": {
     "title": "Payment",
@@ -395,6 +399,55 @@
     "errors": {
       "invalidFile": "Upload a photo or a PDF up to 3 MB.",
       "notAllowed": "A proof cannot be uploaded for this reservation now."
+    }
+  },
+  "handover": {
+    "title": "Handover",
+    "voucher": "Your handover voucher",
+    "qrAlt": "QR code of the handover voucher",
+    "showIt": "Show this QR or say the code when you receive the lot.",
+    "sellerHow": "Scan the buyer’s QR with your phone camera, or type their code.",
+    "code": "Buyer’s code",
+    "temperature": "Temperature at handover ({unit})",
+    "confirm": "Confirm handover",
+    "sendNow": "Mark as on the way",
+    "deliveredAt": "Delivered on",
+    "temperatureRecorded": "Temperature at handover",
+    "steps": {
+      "reserved": "Reserved",
+      "paid": "Paid",
+      "onWay": "On the way",
+      "delivered": "Delivered"
+    },
+    "errors": {
+      "notFound": "This voucher is not for one of your lots.",
+      "wrongCode": "The code does not match.",
+      "alreadyDone": "This handover is already recorded.",
+      "closed": "This reservation is no longer active.",
+      "notPaid": "The handover opens once you confirm the payment.",
+      "notOnWay": "First mark the delivery as on the way.",
+      "temperatureRequired": "Enter the temperature.",
+      "unsafeTemperature": "The temperature is outside the safe range. Do not hand over the lot: cancel the reservation."
+    }
+  },
+  "reception": {
+    "title": "Reception check",
+    "weightOk": "Is the weight or quantity right?",
+    "conditionOk": "Did it arrive in good condition?",
+    "yes": "Yes",
+    "no": "No",
+    "note": "Describe the problem",
+    "photo": "Attach a photo (optional)",
+    "send": "Send reception check",
+    "allGood": "Received as agreed.",
+    "problem": "Received with issues.",
+    "weightBad": "The weight or quantity does not match.",
+    "conditionBad": "The condition is not good.",
+    "viewPhoto": "View photo",
+    "errors": {
+      "notAllowed": "The reception check can no longer be sent.",
+      "noteRequired": "Describe the problem.",
+      "invalidFile": "Upload a JPG or PNG photo up to 3 MB."
     }
   }
 }
