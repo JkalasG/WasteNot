@@ -263,7 +263,6 @@
     "pickupUntil": "Pickup until: {time}",
     "withdraw": "Withdraw",
     "confirmWithdraw": "Yes, withdraw",
-    "keep": "No",
     "editPrice": "Edit price",
     "updated": "Price saved.",
     "viewReservation": "View reservation"

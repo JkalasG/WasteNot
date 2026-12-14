@@ -9,6 +9,8 @@ import { getRedis } from "../../src/lib/redis";
 import {
   cancelReservation,
   confirmReservation,
+  markNoShow,
+  rejectUnansweredDeliveries,
   releaseExpiredLocks,
   respondToDelivery,
   startReservation,
@@ -144,4 +146,36 @@ test("a rejected delivery and a cancellation put the lot back on sale", async ()
   assert.equal(await cancelReservation(buyers[3]!.id, second.reservationId), false);
   assert.equal(await cancelReservation(buyers[2]!.id, second.reservationId), true);
   assert.equal(await status(lot.id), "AVAILABLE");
+});
+
+test("a delivery the seller never answers is dropped after ten minutes", async () => {
+  const lot = await newLot();
+  await startReservation(buyers[4]!, lot.id, 40);
+  const delivery = await confirmReservation(buyers[4]!, lot.id, { method: "DELIVERY" });
+  assert.ok(delivery.ok);
+  const reservation = () => db().reservation.findUniqueOrThrow({ where: { id: delivery.reservationId } });
+
+  await rejectUnansweredDeliveries(new Date());
+  assert.equal((await reservation()).status, "PENDING_SELLER");
+
+  // Aged in place, so other pending deliveries in this database are left alone.
+  await db().reservation.update({ where: { id: delivery.reservationId }, data: { createdAt: new Date(Date.now() - 11 * 60_000) } });
+  await rejectUnansweredDeliveries(new Date());
+  assert.equal((await reservation()).status, "REJECTED");
+  assert.equal(await status(lot.id), "AVAILABLE");
+});
+
+test("a no-show can only be reported once the pick-up window closed", async () => {
+  const lot = await newLot();
+  await startReservation(buyers[5]!, lot.id, 40);
+  const confirmed = await confirmReservation(buyers[5]!, lot.id, pickup());
+  assert.ok(confirmed.ok);
+
+  assert.equal(await markNoShow(sellerId, confirmed.reservationId), false);
+  await db().flashLot.update({
+    where: { id: lot.id },
+    data: { pickupStart: new Date(Date.now() - 2 * hour), pickupEnd: new Date(Date.now() - 1000) },
+  });
+  assert.equal(await markNoShow(sellerId, confirmed.reservationId), true);
+  assert.equal(await status(lot.id), "EXPIRED");
 });
