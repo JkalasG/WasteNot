@@ -41,7 +41,8 @@ Con dos navegadores (o una ventana normal y otra privada) se ven los dos lados.
 1. Como vendedor, publica un lote con foto: se sugiere un precio y tú decides.
 2. Como comprador, encuéntralo en el mapa y resérvalo.
 3. Carga un comprobante de pago (cualquier imagen o PDF); el vendedor lo confirma.
-4. El vendedor escanea el QR del comprador o escribe el código corto.
+4. El vendedor lee el QR del comprador con la cámara desde la app, o escribe el
+   código corto.
 5. Ambos reciben la nota de compra digital y suben los contadores de impacto.
 
 Los lotes de demo tienen plazos cortos. A los pocos minutos de cargarlos empiezan
@@ -62,10 +63,13 @@ El administrador tiene el mismo botón en pantalla.
 - **Mercado:** mapa y lista en vivo, con filtros. El lote queda retenido mientras
   un comprador confirma, así no se vende dos veces.
 - **Entrega:** recojo o envío, ficha de inocuidad, control de temperatura, vale
-  con QR, conforme de recepción y nota de compra con enlace público y PDF.
+  con QR, conforme de recepción y nota de compra con enlace público y PDF. Un
+  problema reportado queda abierto hasta que el administrador lo resuelve.
 - **Donaciones:** lo que no se vende va gratis a comedores verificados.
-- **Avisos:** el comprador se entera de los lotes que le convienen, con el motivo,
-  y puede seguir vendedores.
+- **Avisos:** el comprador se entera de los lotes que le convienen (distancia,
+  tipo de cocina, lo que compra), con el motivo, elige hasta qué distancia y puede
+  seguir vendedores. Cualquier aviso puede llegar también al dispositivo con la
+  app cerrada (web push).
 - **Confianza:** registro con licencia sanitaria, aprobación y calificación mutua.
 - **Impacto:** kg rescatados, CO₂e evitado, raciones, ingreso recuperado y ahorro,
   CSV y PDF mensual, con la fuente de cada factor.
@@ -107,7 +111,9 @@ npm run lint
 ## Antes de usarlo con datos reales
 
 - `DEMO_MODE=false` antes de crear la base: las cuentas de demo dejan entrar a cualquiera.
-- Servirlo con HTTPS y poner la dirección pública en `APP_URL`.
+- Servirlo con HTTPS y poner la dirección pública en `APP_URL`. Los avisos al
+  dispositivo solo funcionan con HTTPS o en `localhost`, así que no desde un
+  celular por la dirección Wi-Fi.
 - Cambiar la contraseña de la base en `docker-compose.yml`.
 
 ## Volver a un paso anterior

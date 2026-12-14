@@ -42,7 +42,8 @@ Use two browsers (or one normal and one private window) to see both sides.
 1. As the seller, publish a lot with a photo: a price is suggested, you decide.
 2. As the buyer, find it on the map and reserve it.
 3. Upload a payment proof (any image or PDF); the seller confirms it.
-4. The seller scans the buyer's QR, or types the short code.
+4. The seller scans the buyer's QR with the camera from the app, or types the short
+   code.
 5. Both get the digital purchase note; the impact counters move.
 
 The demo lots have short windows. A few minutes after loading them, a promotion
@@ -63,10 +64,12 @@ The administrator has the same button on screen.
 - **Market:** live map and list, with filters. A lot is held for one buyer while
   they confirm, so it cannot be sold twice.
 - **Handover:** pickup or delivery, safety sheet, temperature check, QR voucher,
-  reception check, purchase note with a public verification link and PDF.
+  reception check, purchase note with a public verification link and PDF. A
+  reported problem stays open until the administrator settles it.
 - **Donations:** unsold food goes to verified community kitchens, free.
-- **Alerts:** buyers hear about lots that match them, with the reason, and can
-  follow sellers.
+- **Alerts:** buyers hear about lots that match them (distance, kind of kitchen,
+  what they buy), with the reason, choose how far, and can follow sellers. Any
+  alert can also reach the device with the app closed (web push).
 - **Trust:** registration with sanitary licence, approval, mutual ratings.
 - **Impact:** food rescued, CO₂e avoided, meals, money recovered and saved,
   monthly CSV and PDF, with the sources of every factor.
@@ -130,5 +133,6 @@ npm run lint
 ## Before using real data
 
 - Set `DEMO_MODE=false` before creating the database: demo accounts let anyone in.
-- Serve it over HTTPS and set `APP_URL` to the public address.
+- Serve it over HTTPS and set `APP_URL` to the public address. Push alerts only
+  work over HTTPS or on `localhost`, so not from a phone on the Wi-Fi address.
 - Change the database password in `docker-compose.yml`.
