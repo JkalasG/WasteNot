@@ -1,6 +1,7 @@
 "use server";
 
 import { getDb } from "@/lib/db";
+import { setPushDeviceLocale } from "@/lib/push-device";
 import { readSessionBusinessId } from "@/lib/session";
 import { isLocale } from "./config";
 import { saveLocaleCookie } from "./cookie";
@@ -10,6 +11,7 @@ export async function setLocale(locale: string) {
   if (!isLocale(locale)) return;
 
   await saveLocaleCookie(locale);
+  await setPushDeviceLocale(locale);
 
   // Also remembered on the account: background alerts are written in it.
   const id = await readSessionBusinessId();

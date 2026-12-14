@@ -11,6 +11,7 @@ import { activePromo, lotPrice } from "./lot-pricing";
 import type { NoSaleParams } from "./notify";
 import { salesHistory } from "./price-history";
 import { recommendPrice, roundMoney, type SalesHistory } from "./pricing";
+import { pushNotification } from "./push";
 
 /** The latest moment already reached: if the worker was off, only one alert goes out. */
 export function dueAlert(percents: number[], publishedAt: Date, pickupEnd: Date, now: Date) {
@@ -81,6 +82,7 @@ export async function sendNoSaleAlerts(now: Date) {
       throw error;
     }
     await publishEvent({ type: "NOTIFICATION", lotId: lot.id, to: [lot.sellerId] });
+    await pushNotification(lot.sellerId, { type: "NO_SALE", params, lotId: lot.id });
   }
 }
 

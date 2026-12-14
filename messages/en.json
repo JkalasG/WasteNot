@@ -665,5 +665,14 @@
     "noDisputes": "No receptions with problems.",
     "resolution": "How it was settled",
     "settle": "Close dispute"
+  },
+  "push": {
+    "activate": "Turn on alerts on this device",
+    "deactivate": "Turn off on this device",
+    "active": "This device gets alerts even with the app closed.",
+    "hint": "Get alerts even with the app closed.",
+    "denied": "The browser blocked the alerts. Allow them in the site settings.",
+    "failed": "They could not be turned on. Try again.",
+    "unsupported": "Device alerts need a compatible browser and a secure connection (HTTPS). On iPhone, add the app to the home screen first."
   }
 }

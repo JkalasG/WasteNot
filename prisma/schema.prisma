@@ -186,6 +186,7 @@ model Business {
   ratingsReceived Rating[]       @relation("ratingsReceived")
   favorites       Favorite[]     @relation("favoritesOfBuyer")
   followers       Favorite[]     @relation("followersOfSeller")
+  pushDevices     PushSubscription[]
 
   @@map("businesses")
 }
@@ -426,4 +427,28 @@ model Notification {
 
   @@index([businessId, createdAt])
   @@map("notifications")
+}
+
+/// A device that asked to be told about notifications with the app closed.
+model PushSubscription {
+  id         String   @id @default(uuid()) @db.Uuid
+  businessId String   @map("business_id") @db.Uuid
+  endpoint   String   @unique
+  p256dh     String
+  auth       String
+  locale     Language
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@map("push_subscriptions")
+}
+
+/// Values the installation creates for itself, such as the push signing keys.
+model AppSetting {
+  key   String @id
+  value Json
+
+  @@map("app_settings")
 }

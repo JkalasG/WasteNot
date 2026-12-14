@@ -9,6 +9,7 @@ import { homePathFor } from "@/lib/access";
 import { getDb } from "@/lib/db";
 import { isDemoMode } from "@/lib/demo";
 import { hashPassword, verifyPassword } from "@/lib/password";
+import { forgetPushDevice } from "@/lib/push-device";
 import { allowAttempt, resetAttempts } from "@/lib/rate-limit";
 import { createSession, destroySession } from "@/lib/session";
 import type { Role } from "@/generated/prisma/enums";
@@ -20,6 +21,8 @@ let dummyHash: Promise<string> | undefined;
 
 async function startSession(business: { id: string; role: Role; language: string }) {
   await createSession(business.id);
+  // Signing in as someone else on this browser ends the previous push.
+  await forgetPushDevice(business.id);
   // A language already chosen on this device wins over the profile one.
   if (!(await cookies()).has(localeCookie) && isLocale(business.language)) {
     await saveLocaleCookie(business.language);
@@ -58,5 +61,6 @@ export async function demoLogin(businessId: string) {
 
 export async function logout() {
   await destroySession();
+  await forgetPushDevice();
   redirect("/");
 }

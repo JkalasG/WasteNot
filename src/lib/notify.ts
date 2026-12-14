@@ -2,6 +2,7 @@
 import { getDb } from "./db";
 import { publishEvent } from "./live-feed";
 import type { MatchReason } from "./matching";
+import { pushNotification } from "./push";
 
 export type NotificationType =
   | "RESERVATION_NEW"
@@ -54,10 +55,13 @@ export async function notifyOnce(to: string, type: NotificationType, lotId: stri
     data: [{ businessId: to, type, lotId, params, dedupeKey }],
     skipDuplicates: true,
   });
-  if (count) await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });
+  if (!count) return;
+  await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });
+  await pushNotification(to, { type, params, lotId });
 }
 
 export async function notify(to: string, type: NotificationType, lotId: string, params: NotificationParams) {
   await getDb().notification.create({ data: { businessId: to, type, lotId, params } });
   await publishEvent({ type: "NOTIFICATION", lotId, to: [to] });
+  await pushNotification(to, { type, params, lotId });
 }

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { formatDateTime, formatDistance, formatMoney } from "@/lib/format";
-import type { MatchParams, NoSaleParams, NotificationParams, NotificationType } from "@/lib/notify";
+import { formatDateTime } from "@/lib/format";
+import { notificationContent } from "@/lib/notification-text";
+import type { NoSaleParams } from "@/lib/notify";
+import { vapidKeys } from "@/lib/push";
+import { pushDeviceId } from "@/lib/push-device";
 import { MarkRead } from "./MarkRead";
 import { NoSaleAlert } from "./NoSaleAlert";
-
-/** Alerts to buyers, which carry a price and the reasons they arrived. */
-const matchTypes = ["LOT_MATCH", "FAVORITE_LOT", "PRICE_DROP"];
+import { PushToggle } from "./PushToggle";
 
 export default async function NotificationsPage() {
   const business = await requireBusiness();
@@ -19,11 +20,16 @@ export default async function NotificationsPage() {
     orderBy: { createdAt: "desc" },
     take: 30,
   });
+  const deviceId = await pushDeviceId();
+  const pushActive = deviceId
+    ? (await getDb().pushSubscription.count({ where: { id: deviceId, businessId: business.id } })) > 0
+    : false;
 
   return (
     <div className="mx-auto max-w-2xl space-y-3">
       <MarkRead unread={notifications.filter((item) => !item.readAt).length} />
       <h1 className="text-2xl font-bold text-forest">{t("nav.notifications")}</h1>
+      <PushToggle publicKey={(await vapidKeys()).publicKey} active={pushActive} />
       {notifications.length === 0 && <p className="card">{t("notifications.empty")}</p>}
       <ul className="space-y-2">
         {notifications.map((item) => {
@@ -42,29 +48,12 @@ export default async function NotificationsPage() {
               </li>
             );
           }
-          const params = item.params as NotificationParams;
-          const match = matchTypes.includes(item.type) ? (item.params as MatchParams) : null;
-          const values = match
-            ? { title: match.title, name: match.name, price: formatMoney(match.price, match.currency, locale, business.country) }
-            : params;
-          const why = match && [
-            t("notifications.away", { distance: formatDistance(match.distanceKm, business.unitSystem, locale) }),
-            ...match.reasons.map((reason) => t(`notifications.reasons.${reason}`)),
-          ];
+          const { title, detail, href } = notificationContent(t, locale, business, item);
           return (
             <li key={item.id}>
-              <Link
-                href={
-                  params.reservationId
-                    ? `/reservations/${params.reservationId}`
-                    : business.role === "BUYER"
-                      ? `/buyer/lots/${item.lotId}`
-                      : "/seller"
-                }
-                className={`${look} hover:border-forest`}
-              >
-                <span className="block font-semibold">{t(`notifications.${item.type as NotificationType}`, values)}</span>
-                {why && <span className="block">{why.join(" · ")}</span>}
+              <Link href={href} className={`${look} hover:border-forest`}>
+                <span className="block font-semibold">{title}</span>
+                {detail && <span className="block">{detail}</span>}
                 <span className="text-xs">{when}</span>
               </Link>
             </li>
