@@ -579,7 +579,7 @@
     "waitHint": "Promedio desde que se publica",
     "noData": "Sin datos todavía",
     "empty": "Todavía no hay entregas. Los contadores suben al validar el primer QR.",
-    "baseline": "En los últimos 30 días rescataste {share} de tu merma habitual ({weight}).",
+    "baseline": "En los últimos 30 días rescataste {weight}: el {share} de tu merma habitual.",
     "sources": "Cómo se calcula",
     "co2Note": "Factores de emisión en kg de CO₂e por kg de alimento. Son promedios mundiales de un producto representativo de cada categoría: una estimación, no una medición.",
     "co2Source": "Poore y Nemecek (2018), publicados por Our World in Data",

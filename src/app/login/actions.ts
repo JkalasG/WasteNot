@@ -2,7 +2,8 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { isLocale, localeCookie } from "@/i18n/config";
+import { getLocale } from "next-intl/server";
+import { isLocale, localeCookie, type Locale } from "@/i18n/config";
 import { saveLocaleCookie } from "@/i18n/cookie";
 import { homePathFor } from "@/lib/access";
 import { getDb } from "@/lib/db";
@@ -49,6 +50,9 @@ export async function demoLogin(businessId: string) {
   const business = await getDb().business.findFirst({ where: { id: businessId, isDemo: true } });
   if (!business) redirect("/login");
 
+  // Whoever tries the demo keeps reading in the language they arrived with,
+  // whatever the fictional business prefers.
+  await saveLocaleCookie((await getLocale()) as Locale);
   await startSession(business);
 }
 

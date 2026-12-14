@@ -579,7 +579,7 @@
     "waitHint": "Average since publishing",
     "noData": "No data yet",
     "empty": "No handovers yet. The counters move when the first QR is validated.",
-    "baseline": "In the last 30 days you rescued {share} of your usual waste ({weight}).",
+    "baseline": "In the last 30 days you rescued {weight}: {share} of your usual waste.",
     "sources": "How it is calculated",
     "co2Note": "Emission factors in kg CO₂e per kg of food. They are global averages of one representative product per category: an estimate, not a measurement.",
     "co2Source": "Poore and Nemecek (2018), as published by Our World in Data",
