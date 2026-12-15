@@ -12,7 +12,7 @@ export const matchThreshold = 35;
 const nearKm = 1.5;
 const urgentMs = 3 * 3_600_000;
 
-export type MatchReason = "near" | "often" | "urgent" | "known" | "kind";
+export type MatchReason = "near" | "often" | "urgent" | "ripe" | "known" | "kind";
 
 /** What each kind of kitchen usually cooks with, before it has bought anything. */
 export const typeAffinity: Record<BusinessType, readonly LotCategory[]> = {
@@ -38,6 +38,8 @@ export type MatchInput = {
   radiusKm?: number;
   /** The category suits this kind of business. */
   suitsType?: boolean;
+  /** The photo classifier saw the food ageing: it is worth using soon. */
+  ripe?: boolean;
 };
 
 /** Too far is never a match, whatever else it has in favour. */
@@ -45,13 +47,14 @@ export function matchScore({ distanceKm, purchases, purchasesOfCategory, boughtF
   if (distanceKm > (buyer.radiusKm ?? maxMatchKm)) return { score: 0, reasons: [] as MatchReason[] };
 
   const affinity = purchases > 0 ? purchasesOfCategory / purchases : 0;
-  const urgent = msLeft <= urgentMs;
+  const urgent = msLeft <= urgentMs || buyer.ripe === true;
   const reasons: MatchReason[] = [];
   if (distanceKm <= nearKm) reasons.push("near");
   if (purchasesOfCategory >= 2 && affinity >= 0.4) reasons.push("often");
   if (boughtFromSeller) reasons.push("known");
   if (buyer.suitsType) reasons.push("kind");
-  if (urgent) reasons.push("urgent");
+  if (msLeft <= urgentMs) reasons.push("urgent");
+  else if (buyer.ripe) reasons.push("ripe");
 
   const score = 40 * (1 - distanceKm / maxMatchKm) + 30 * affinity + (urgent ? 15 : 0) + (boughtFromSeller ? 15 : 0) + (buyer.suitsType ? 10 : 0);
   return { score: Math.round(score), reasons };

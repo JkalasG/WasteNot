@@ -43,7 +43,7 @@ export function filterLots(lots: MarketLot[], filters: MarketFilters, now: Date)
       (filters.maxPrice === null || price <= filters.maxPrice) &&
       (!filters.deliveryOnly || lot.delivers);
 
-    return shown ? [{ ...lot, price, level: priceLevel(publishedAt, pickupEnd, now) }] : [];
+    return shown ? [{ ...lot, price, level: priceLevel(publishedAt, pickupEnd, now, lot.pricing.urgencyBoost) }] : [];
   });
 }
 

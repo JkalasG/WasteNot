@@ -1,6 +1,9 @@
 # One image for the app, the worker and the migrations.
-FROM node:24-alpine
-RUN apk add --no-cache openssl
+# Debian, not Alpine: onnxruntime-node ships no binaries for musl.
+FROM node:24-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openssl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 

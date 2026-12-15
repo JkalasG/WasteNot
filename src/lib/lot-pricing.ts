@@ -32,6 +32,7 @@ export function pricingOf(lot: PricedLot): PricingParams {
     pickupEnd: lot.pickupEnd,
     currency: lot.currency,
     promo: promo ? { price: promo.price.toNumber(), endsAt: promo.endsAt! } : null,
+    urgencyBoost: lot.urgencyBoost,
   };
 }
 

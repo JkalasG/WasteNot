@@ -109,6 +109,21 @@ npm run typecheck
 npm run lint
 ```
 
+## Clasificador de fotos
+
+Cada foto de un lote pasa por un modelo ONNX que la lee como `FRESH` (fresco),
+`AGING` (madurando) o `SPOILED` (deteriorado). El administrador elige, en su
+panel, qué efecto tiene: adelantar la urgencia de los lotes que maduran (nivel de
+precio rebajado antes y aviso «conviene usarlo pronto» a los compradores) y
+bloquear fotos de comida deteriorada por encima de una seguridad elegida. Las dos
+cosas empiezan apagadas. Si el modelo falla, el lote se publica sin lectura.
+
+El modelo es `models/freshness.onnx`, con `models/freshness.json` que dice su
+tamaño de entrada, normalización y etiquetas. **El del repositorio es de
+prueba**: solo sigue la luz de la foto (`models/make_placeholder.py` lo crea).
+Para usar uno real, pon su `.onnx` y su `.json` ahí, o apunta `FRESHNESS_MODEL` a
+otra ruta, y pon `"placeholder": false`.
+
 ## Antes de usarlo con datos reales
 
 - Dejar `DEMO_MODE` apagado (docker compose lo hace salvo que `.env` lo active): las cuentas de demo dejan entrar a cualquiera.

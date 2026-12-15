@@ -131,6 +131,20 @@ npm run typecheck
 npm run lint
 ```
 
+## Photo classifier
+
+Every lot photo goes through an ONNX model that reads it as `FRESH`, `AGING` or
+`SPOILED`. The administrator chooses, in the admin panel, what that counts for:
+advance the urgency of ageing lots (lower price level sooner, and a "best used
+soon" alert to buyers) and block photos of spoiled food above a chosen
+certainty. Both start off. If the model fails, lots are published without a reading.
+
+The model is `models/freshness.onnx`, with `models/freshness.json` describing
+its input size, normalisation and labels. **The one in the repository is a test
+stand-in**: it only follows how bright the photo is (`models/make_placeholder.py`
+builds it). To use a real one, put its `.onnx` and `.json` there, or point
+`FRESHNESS_MODEL` at another path, and set `"placeholder": false`.
+
 ## Before using real data
 
 - Keep `DEMO_MODE` off (docker compose does unless `.env` turns it on): demo accounts let anyone in.

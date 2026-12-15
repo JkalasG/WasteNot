@@ -4,6 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   // The folder sits inside a larger workspace: keep Next from picking a parent as root.
   turbopack: { root: __dirname },
+  // Native modules: loaded from node_modules, never bundled.
+  serverExternalPackages: ["onnxruntime-node", "sharp"],
   // Stop `next dev` from writing AGENTS.md into the repository.
   agentRules: false,
   // Room for one lot photo (3 MB) plus the form fields.

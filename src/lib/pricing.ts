@@ -16,6 +16,8 @@ export type PricingParams = {
   currency: string;
   /** The promotion running now, if any. Future ones are never put here. */
   promo?: { price: number; endsAt: Date } | null;
+  /** Levels the photo classifier advanced: an ageing lot is as urgent as one with less time left. */
+  urgencyBoost?: number;
 };
 
 /** Some currencies have no cents. */
@@ -25,18 +27,23 @@ export function roundMoney(value: number, currency: string) {
 }
 
 /** Urgency depends on how much of the publication → pickup end window is left. */
-export function priceLevel(publishedAt: Date, pickupEnd: Date, now: Date): PriceLevel {
+const levels: PriceLevel[] = ["NORMAL", "FLASH", "LAST_HOUR"];
+
+export function priceLevel(publishedAt: Date, pickupEnd: Date, now: Date, boost = 0): PriceLevel {
   const total = pickupEnd.getTime() - publishedAt.getTime();
   const left = total > 0 ? (pickupEnd.getTime() - now.getTime()) / total : 0;
-  if (left > 0.5) return "NORMAL";
-  return left >= 0.2 ? "FLASH" : "LAST_HOUR";
+  const byTime = left > 0.5 ? 0 : left >= 0.2 ? 1 : 2;
+  return levels[Math.min(levels.length - 1, byTime + Math.max(0, boost))]!;
 }
 
 /** The price without any promotion. */
-export function regularPrice({ mode, basePrice, minPrice, publishedAt, pickupEnd, currency }: PricingParams, now: Date) {
+export function regularPrice(
+  { mode, basePrice, minPrice, publishedAt, pickupEnd, currency, urgencyBoost }: PricingParams,
+  now: Date,
+) {
   if (mode !== "AUTO" || minPrice === null) return basePrice;
 
-  const level = priceLevel(publishedAt, pickupEnd, now);
+  const level = priceLevel(publishedAt, pickupEnd, now, urgencyBoost);
   if (level === "NORMAL") return basePrice;
   return level === "FLASH" ? roundMoney((basePrice + minPrice) / 2, currency) : minPrice;
 }

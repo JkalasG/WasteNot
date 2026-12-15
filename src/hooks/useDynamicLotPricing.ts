@@ -12,7 +12,7 @@ export function useDynamicLotPricing(pricing: LivePricing, serverNow: number) {
 
   return {
     price,
-    level: priceLevel(params.publishedAt, params.pickupEnd, now),
+    level: priceLevel(params.publishedAt, params.pickupEnd, now, params.urgencyBoost),
     msLeft: Math.max(0, params.pickupEnd.getTime() - now.getTime()),
     promoMsLeft: onPromo ? Math.max(0, params.promo!.endsAt.getTime() - now.getTime()) : 0,
   };

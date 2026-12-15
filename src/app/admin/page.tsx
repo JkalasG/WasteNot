@@ -5,10 +5,11 @@ import { isDemoMode } from "@/lib/demo";
 import { listForReview } from "@/lib/registration";
 import { approveBusiness, restartDemo } from "./actions";
 import { Disputes } from "./Disputes";
+import { FreshnessSettings } from "./FreshnessSettings";
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ reset?: string }> }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ reset?: string; freshness?: string }> }) {
   const admin = await requireRole("ADMIN");
-  const { reset } = await searchParams;
+  const { reset, freshness } = await searchParams;
   const t = await getTranslations();
   const locale = await getLocale();
   const businesses = await listForReview();
@@ -56,6 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </li>
         ))}
       </ul>
+      <FreshnessSettings result={freshness} />
       <Disputes timeZone={admin.timezone} />
       {isDemoMode() && (
         <section className="card space-y-2 text-sm">

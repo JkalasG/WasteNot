@@ -35,6 +35,13 @@ enum Language {
   en
 }
 
+/// What the photo classifier saw in a lot.
+enum Freshness {
+  FRESH
+  AGING
+  SPOILED
+}
+
 enum UnitSystem {
   METRIC
   IMPERIAL
@@ -239,6 +246,12 @@ model FlashLot {
   offersDelivery  Boolean   @default(false) @map("offers_delivery")
   donationAllowed Boolean   @default(false) @map("donation_allowed")
   donatedAt       DateTime? @map("donated_at") @db.Timestamptz(3) // set = now a donation
+
+  // Photo classifier: what it saw, how sure it was, and how many price levels it advanced.
+  freshness      Freshness?
+  freshnessScore Float?     @map("freshness_score")
+  freshnessModel String?    @map("freshness_model")
+  urgencyBoost   Int        @default(0) @map("urgency_boost")
 
   status LotStatus @default(AVAILABLE)
 

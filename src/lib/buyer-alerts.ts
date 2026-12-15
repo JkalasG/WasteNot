@@ -20,6 +20,7 @@ type Lot = {
   category: LotCategory;
   currency: string;
   pickupEnd: Date;
+  urgencyBoost: number;
   sellerId: string;
   seller: { name: string; latitude: number; longitude: number };
 };
@@ -69,6 +70,7 @@ async function tell(
       msLeft: lot.pickupEnd.getTime() - now.getTime(),
       radiusKm: buyer.alertRadiusKm,
       suitsType: typeAffinity[buyer.type].includes(lot.category),
+      ripe: lot.urgencyBoost > 0,
     });
     if (!follows && match.score < matchThreshold) continue;
 

@@ -71,6 +71,7 @@ export default async function LotPage({ params }: { params: Promise<{ id: string
     [t("lot.storage"), t(`enums.StorageType.${lot.storage}`)],
     [t("market.temperature"), temperature],
     [t("lot.itemState"), t(`enums.ItemState.${lot.itemState}`)],
+    ...(lot.freshness ? [[t("lot.visualState"), t(`enums.Freshness.${lot.freshness}`)]] : []),
     [t("lot.prepared"), time(lot.preparedAt)],
     [t("lot.allergens"), allergens || t("market.noneDeclared")],
     [t("lot.limit"), time(lot.expiresAt)],

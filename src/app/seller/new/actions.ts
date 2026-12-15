@@ -11,6 +11,7 @@ import { parseLot } from "@/lib/lot-schema";
 import { salesHistory } from "@/lib/price-history";
 import { recommendPrice } from "@/lib/pricing";
 import type { FieldErrors } from "@/lib/profile-schema";
+import { analyzePhoto } from "@/lib/freshness-model";
 import { deleteImage, saveImage } from "@/lib/uploads";
 
 export type PublishState = { errors?: FieldErrors };
@@ -34,6 +35,13 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
   const photoPath = await saveImage(photo);
   if (!photoPath) return { errors: { photo: "invalidPhoto" } };
 
+  // What the classifier sees in the photo: it may refuse the lot, or make it more urgent.
+  const reading = await analyzePhoto(new Uint8Array(await photo.arrayBuffer()));
+  if (reading?.block) {
+    await deleteImage(photoPath);
+    return { errors: { photo: "photoSpoiled" } };
+  }
+
   const { price, ...lot } = data;
   const suggestion = recommendPrice({
     referencePrice: lot.referencePrice,
@@ -55,6 +63,12 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
         suggestedPrice: suggestion.price,
         publishedAt: now,
         photoPath,
+        ...(reading && {
+          freshness: reading.freshness,
+          freshnessScore: reading.score,
+          freshnessModel: reading.model,
+          urgencyBoost: reading.urgencyBoost,
+        }),
         priceChanges: { create: { newPrice: price, source: "INITIAL" } },
       },
     });

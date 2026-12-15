@@ -92,6 +92,11 @@
       "MANUAL": "Manual",
       "AUTO": "Automático"
     },
+    "Freshness": {
+      "FRESH": "Fresco",
+      "AGING": "Madurando",
+      "SPOILED": "Deteriorado"
+    },
     "LotStatus": {
       "AVAILABLE": "Disponible",
       "LOCKED": "Reservando…",
@@ -189,6 +194,7 @@
     "allergensRequired": "Marca los alérgenos o elige «Ninguno».",
     "allergensConflict": "Quita «Ninguno» si hay alérgenos.",
     "photoRequired": "Toma una foto del lote.",
+    "photoSpoiled": "La foto parece mostrar comida en mal estado, y no se puede publicar así. Si es un error, toma otra foto con buena luz.",
     "invalidPhoto": "La foto debe ser JPG, PNG o WebP de hasta 3 MB.",
     "deliveryNotOffered": "Activa los envíos en tu perfil antes de ofrecerlos.",
     "cannotPublish": "Tu comercio aún no está verificado.",
@@ -250,6 +256,7 @@
     "photoRetake": "Cambiar foto",
     "photoBusy": "Preparando foto…",
     "photoAlt": "Vista previa de la foto del lote",
+    "visualState": "Estado visual (según la foto)",
     "category": "Categoría",
     "title": "Producto",
     "titlePlaceholder": "Ej. Tomate maduro",
@@ -413,6 +420,7 @@
       "near": "muy cerca",
       "often": "lo compras seguido",
       "urgent": "cierra pronto",
+      "ripe": "conviene usarlo pronto",
       "known": "ya le compraste",
       "kind": "va con tu tipo de cocina"
     },
@@ -662,6 +670,21 @@
     "confirmReset": "Sí, borrar y empezar de nuevo",
     "resetDone": "✓ La demo quedó como al principio.",
     "disputes": "Disputas",
+    "freshness": {
+      "title": "Clasificador de fotos",
+      "text": "Cada foto de un lote la mira un modelo que dice si la comida se ve fresca, madurando o en mal estado. Tú decides cuánto pesa.",
+      "model": "Modelo en uso: {name}",
+      "placeholder": "Es un modelo de prueba: no mira la comida de verdad, solo la luz de la foto. No actives nada de esto con datos reales hasta cambiarlo por el definitivo.",
+      "noModel": "No se pudo cargar el modelo. Los lotes se publican sin lectura de la foto.",
+      "urgency": "Adelantar la urgencia",
+      "urgencyHint": "Un lote que se ve madurando pasa antes al precio rebajado y avisa a más compradores; uno deteriorado, aún antes.",
+      "block": "Bloquear fotos en mal estado",
+      "blockHint": "No deja publicar una foto que muestra comida deteriorada con la seguridad indicada abajo.",
+      "threshold": "Seguridad mínima para bloquear",
+      "save": "Guardar",
+      "saved": "✓ Guardado.",
+      "invalid": "Los datos no son válidos."
+    },
     "noDisputes": "No hay recepciones con problemas.",
     "resolution": "Cómo se resolvió",
     "settle": "Cerrar disputa"

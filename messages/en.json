@@ -92,6 +92,11 @@
       "MANUAL": "Manual",
       "AUTO": "Automatic"
     },
+    "Freshness": {
+      "FRESH": "Fresh",
+      "AGING": "Ageing",
+      "SPOILED": "Spoiled"
+    },
     "LotStatus": {
       "AVAILABLE": "Available",
       "LOCKED": "Being reserved",
@@ -189,6 +194,7 @@
     "allergensRequired": "Mark the allergens or choose “None”.",
     "allergensConflict": "Untick “None” if there are allergens.",
     "photoRequired": "Take a photo of the lot.",
+    "photoSpoiled": "The photo seems to show spoiled food, so it cannot be published. If this is a mistake, take another one in good light.",
     "invalidPhoto": "The photo must be JPG, PNG or WebP up to 3 MB.",
     "deliveryNotOffered": "Turn on delivery in your profile before offering it.",
     "cannotPublish": "Your business is not verified yet.",
@@ -250,6 +256,7 @@
     "photoRetake": "Change photo",
     "photoBusy": "Preparing photo…",
     "photoAlt": "Preview of the lot photo",
+    "visualState": "Visual state (from the photo)",
     "category": "Category",
     "title": "Product",
     "titlePlaceholder": "e.g. Ripe tomatoes",
@@ -413,6 +420,7 @@
       "near": "very close",
       "often": "you buy this often",
       "urgent": "closing soon",
+      "ripe": "best used soon",
       "known": "you have bought from them",
       "kind": "suits your kind of kitchen"
     },
@@ -662,6 +670,21 @@
     "confirmReset": "Yes, delete and start again",
     "resetDone": "✓ The demo is back to the start.",
     "disputes": "Disputes",
+    "freshness": {
+      "title": "Photo classifier",
+      "text": "A model looks at each lot photo and says whether the food looks fresh, ageing or spoiled. You decide how much that counts.",
+      "model": "Model in use: {name}",
+      "placeholder": "This is a test model: it does not look at food, only at how bright the photo is. Do not turn any of this on with real data until it is replaced by the final one.",
+      "noModel": "The model could not be loaded. Lots are published without a reading of the photo.",
+      "urgency": "Advance urgency",
+      "urgencyHint": "A lot that looks ageing moves earlier to the reduced price and alerts more buyers; a spoiled one, earlier still.",
+      "block": "Block photos of spoiled food",
+      "blockHint": "Does not let a photo that shows spoiled food be published when the model is at least as sure as set below.",
+      "threshold": "Minimum certainty to block",
+      "save": "Save",
+      "saved": "✓ Saved.",
+      "invalid": "The values are not valid."
+    },
     "noDisputes": "No receptions with problems.",
     "resolution": "How it was settled",
     "settle": "Close dispute"
