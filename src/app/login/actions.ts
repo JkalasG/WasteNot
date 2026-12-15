@@ -6,6 +6,7 @@ import { getLocale } from "next-intl/server";
 import { isLocale, localeCookie, type Locale } from "@/i18n/config";
 import { saveLocaleCookie } from "@/i18n/cookie";
 import { homePathFor } from "@/lib/access";
+import { clientAddress } from "@/lib/client-address";
 import { getDb } from "@/lib/db";
 import { isDemoMode } from "@/lib/demo";
 import { hashPassword, verifyPassword } from "@/lib/password";
@@ -34,14 +35,22 @@ export async function login(_: LoginState, formData: FormData): Promise<LoginSta
   const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 254);
   const password = String(formData.get("password") ?? "").slice(0, 200);
 
-  if (!(await allowAttempt(`login:${email}`, 5, 300))) return { error: "tooManyAttempts", email };
+  // Per caller and email, so that typing someone's email wrongly cannot lock them out;
+  // per caller, against trying many emails; per email, against many callers.
+  const from = await clientAddress();
+  const attempt = `login:${from}:${email}`;
+  const allowed =
+    (await allowAttempt(attempt, 5, 300)) &&
+    (await allowAttempt(`login-from:${from}`, 30, 300)) &&
+    (await allowAttempt(`login-email:${email}`, 50, 3600));
+  if (!allowed) return { error: "tooManyAttempts", email };
 
   const business = await getDb().business.findUnique({ where: { email } });
   const hash = business?.passwordHash ?? (await (dummyHash ??= hashPassword("unused")));
   const valid = await verifyPassword(password, hash);
   if (!business || !valid) return { error: "invalidCredentials", email };
 
-  await resetAttempts(`login:${email}`);
+  await resetAttempts(attempt);
   await startSession(business);
   return {};
 }

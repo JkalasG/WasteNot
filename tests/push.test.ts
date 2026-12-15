@@ -8,6 +8,8 @@ test("only the push services of the browsers are called", () => {
   assert.ok(isPushEndpoint("https://web.push.apple.com/abc"));
   assert.ok(isPushEndpoint("https://wns2-par02p.notify.windows.com/w/?token=abc"));
 
+  assert.equal(isPushEndpoint("https://storage.googleapis.com/bucket/abc"), false);
+  assert.equal(isPushEndpoint("https://sites.google.com/abc"), false);
   assert.equal(isPushEndpoint("http://fcm.googleapis.com/fcm/send/abc"), false);
   assert.equal(isPushEndpoint("https://localhost/abc"), false);
   assert.equal(isPushEndpoint("https://192.168.0.1/abc"), false);

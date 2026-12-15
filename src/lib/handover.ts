@@ -11,6 +11,7 @@ import { publishEvent } from "./live-feed";
 import { temperatureRanges } from "./lot-rules";
 import { notify } from "./notify";
 import { isPaid } from "./payments";
+import { allowAttempt } from "./rate-limit";
 import { buildSnapshot } from "./receipt";
 import { deleteProof, saveReceptionPhoto } from "./uploads";
 
@@ -76,7 +77,11 @@ export async function verifyHandover(
   });
   const fail = (error: HandoverError) => ({ ok: false, error }) as const;
   if (!found) return fail("notFound");
-  if ("code" in target && target.code.trim().toUpperCase() !== found.shortCode) return fail("wrongCode");
+  if ("code" in target) {
+    // The code is short: guessing it must not be possible by trying.
+    if (!(await allowAttempt(`handover:${found.id}`, 10, 600))) return fail("wrongCode");
+    if (target.code.trim().toUpperCase() !== found.shortCode) return fail("wrongCode");
+  }
 
   const { lot, buyer, status, method, paymentStatus } = found;
   if (status === "COMPLETED") return fail("alreadyDone");

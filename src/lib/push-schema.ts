@@ -4,9 +4,9 @@
  */
 import { z } from "zod";
 
+// `fcm.googleapis.com` exactly: other `googleapis.com` hosts, such as public storage, are not push services.
 const pushHosts = [
-  ".googleapis.com", // Chrome, Edge on Android, Opera
-  ".google.com",
+  "fcm.googleapis.com", // Chrome, Edge on Android, Opera
   ".push.services.mozilla.com", // Firefox
   ".push.apple.com", // Safari
   ".notify.windows.com", // Edge on Windows
@@ -24,7 +24,7 @@ export function isPushEndpoint(value: string) {
     !url.username &&
     !url.password &&
     !url.port &&
-    pushHosts.some((host) => url.hostname.endsWith(host))
+    pushHosts.some((host) => (host.startsWith(".") ? url.hostname.endsWith(host) : url.hostname === host))
   );
 }
 

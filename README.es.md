@@ -16,6 +16,7 @@ español e inglés.
 Hace falta Docker.
 
 ```bash
+cp .env.example .env     # en Windows: copy .env.example .env
 docker compose up --build
 ```
 
@@ -110,11 +111,13 @@ npm run lint
 
 ## Antes de usarlo con datos reales
 
-- `DEMO_MODE=false` antes de crear la base: las cuentas de demo dejan entrar a cualquiera.
+- Dejar `DEMO_MODE` apagado (docker compose lo hace salvo que `.env` lo active): las cuentas de demo dejan entrar a cualquiera.
 - Servirlo con HTTPS y poner la dirección pública en `APP_URL`. Los avisos al
   dispositivo solo funcionan con HTTPS o en `localhost`, así que no desde un
   celular por la dirección Wi-Fi.
-- Cambiar la contraseña de la base en `docker-compose.yml`.
+- Poner `POSTGRES_PASSWORD` en `.env` antes de crear la base por primera vez.
+- Ponerlo detrás de un proxy que ponga `x-forwarded-for`: los límites de intentos
+  de ingreso y registro distinguen a quien llama por esa cabecera.
 
 ## Volver a un paso anterior
 

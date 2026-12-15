@@ -16,6 +16,7 @@ paperless, in English and Spanish.
 You need Docker.
 
 ```bash
+cp .env.example .env     # on Windows: copy .env.example .env
 docker compose up --build
 ```
 
@@ -132,7 +133,9 @@ npm run lint
 
 ## Before using real data
 
-- Set `DEMO_MODE=false` before creating the database: demo accounts let anyone in.
+- Keep `DEMO_MODE` off (docker compose does unless `.env` turns it on): demo accounts let anyone in.
 - Serve it over HTTPS and set `APP_URL` to the public address. Push alerts only
   work over HTTPS or on `localhost`, so not from a phone on the Wi-Fi address.
-- Change the database password in `docker-compose.yml`.
+- Set `POSTGRES_PASSWORD` in `.env` before the database is first created.
+- Put the app behind a proxy that sets `x-forwarded-for`: the rate limits on
+  sign-in and sign-up tell callers apart by it.
