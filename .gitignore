@@ -17,3 +17,12 @@ src/generated/
 
 # user uploads
 uploads/
+
+# local ML datasets and training workspace
+dataset/
+ml/data/
+ml/.venv/
+ml/*.zip
+ml/*.pt
+ml/*.onnx
+ml/wastenot_dataset.zip 

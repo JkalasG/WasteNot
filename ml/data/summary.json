@@ -1,0 +1,38 @@
+{
+  "train": {
+    "0_FRESH": 6009,
+    "0_FRESH_domains": {
+      "fruit": 2436,
+      "meat": 1162,
+      "veg": 2411
+    },
+    "1_SPOILED": 5303,
+    "1_SPOILED_domains": {
+      "fruit": 2354,
+      "meat": 735,
+      "veg": 2214
+    }
+  },
+  "val": {
+    "0_FRESH": 1383,
+    "0_FRESH_domains": {
+      "fruit": 610,
+      "meat": 171,
+      "veg": 602
+    },
+    "1_SPOILED": 1266,
+    "1_SPOILED_domains": {
+      "fruit": 588,
+      "meat": 125,
+      "veg": 553
+    }
+  },
+  "aging_probe": {
+    "meat_half_fresh": 789
+  },
+  "stats": {
+    "converted_ok": 14750,
+    "failed_corrupt": 0,
+    "short_side_max": 280
+  }
+}
