@@ -145,6 +145,12 @@ stand-in**: it only follows how bright the photo is (`models/make_placeholder.py
 builds it). To use a real one, put its `.onnx` and `.json` there, or point
 `FRESHNESS_MODEL` at another path, and set `"placeholder": false`.
 
+An optional first model, `models/gatekeeper.onnx` with its `.json` (or
+`GATEKEEPER_MODEL`), looks first at what the photo shows. A photo that is not
+food can be refused (off by default), a sealed package is not judged by its
+looks, and only open food goes on to the freshness model. It is trained with
+`ml/train_dos_modelos_colab.ipynb`; without the file, the app works as before.
+
 ## Before using real data
 
 - Keep `DEMO_MODE` off (docker compose does unless `.env` turns it on): demo accounts let anyone in.

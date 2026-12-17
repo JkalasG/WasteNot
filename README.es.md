@@ -124,6 +124,12 @@ prueba**: solo sigue la luz de la foto (`models/make_placeholder.py` lo crea).
 Para usar uno real, pon su `.onnx` y su `.json` ahí, o apunta `FRESHNESS_MODEL` a
 otra ruta, y pon `"placeholder": false`.
 
+Un primer modelo opcional, `models/gatekeeper.onnx` con su `.json` (o
+`GATEKEEPER_MODEL`), mira antes qué es la foto. Si no es comida se puede
+rechazar (empieza apagado), un envase cerrado no se juzga por su aspecto y solo
+los alimentos abiertos pasan al modelo de frescura. Se entrena con
+`ml/train_dos_modelos_colab.ipynb`; sin el archivo, la app funciona igual.
+
 ## Antes de usarlo con datos reales
 
 - Dejar `DEMO_MODE` apagado (docker compose lo hace salvo que `.env` lo active): las cuentas de demo dejan entrar a cualquiera.

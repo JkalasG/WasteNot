@@ -6,6 +6,7 @@ import { listForReview } from "@/lib/registration";
 import { approveBusiness, restartDemo } from "./actions";
 import { Disputes } from "./Disputes";
 import { FreshnessSettings } from "./FreshnessSettings";
+import { PhotoTester } from "./PhotoTester";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ reset?: string; freshness?: string }> }) {
   const admin = await requireRole("ADMIN");
@@ -58,6 +59,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         ))}
       </ul>
       <FreshnessSettings result={freshness} />
+      <PhotoTester />
       <Disputes timeZone={admin.timezone} />
       {isDemoMode() && (
         <section className="card space-y-2 text-sm">

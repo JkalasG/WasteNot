@@ -195,6 +195,7 @@
     "allergensConflict": "Untick “None” if there are allergens.",
     "photoRequired": "Take a photo of the lot.",
     "photoSpoiled": "The photo seems to show spoiled food, so it cannot be published. If this is a mistake, take another one in good light.",
+    "photoNotFood": "The photo does not seem to show food. Take a photo of the lot in good light.",
     "invalidPhoto": "The photo must be JPG, PNG or WebP up to 3 MB.",
     "deliveryNotOffered": "Turn on delivery in your profile before offering it.",
     "cannotPublish": "Your business is not verified yet.",
@@ -676,6 +677,10 @@
       "model": "Model in use: {name}",
       "placeholder": "This is a test model: it does not look at food, only at how bright the photo is. Do not turn any of this on with real data until it is replaced by the final one.",
       "noModel": "The model could not be loaded. Lots are published without a reading of the photo.",
+      "gateModel": "First filter in use: {name}",
+      "noGateModel": "There is no first filter: photos are not checked for being food or a sealed package.",
+      "blockNotFood": "Refuse photos that are not food",
+      "blockNotFoodHint": "A photo that clearly shows something else cannot be published. The filter may not recognise cans: try it before turning this on.",
       "urgency": "Advance urgency",
       "urgencyHint": "A lot that looks ageing moves earlier to the reduced price and alerts more buyers; a spoiled one, earlier still.",
       "block": "Block photos of spoiled food",
@@ -683,7 +688,9 @@
       "threshold": "Minimum certainty to block",
       "save": "Save",
       "saved": "✓ Saved.",
-      "invalid": "The values are not valid."
+      "invalid": "The values are not valid.",
+      "tryTitle": "Try a photo",
+      "tryText": "Shows what both models say. Nothing is published or saved. Uses the saved settings."
     },
     "noDisputes": "No receptions with problems.",
     "resolution": "How it was settled",
@@ -698,5 +705,30 @@
     "failed": "They could not be turned on. Try again.",
     "unsupported": "Device alerts need a compatible browser and a secure connection (HTTPS). On iPhone, add the app to the home screen first.",
     "activating": "Turning on…"
+  },
+  "photoAi": {
+    "title": "What the AI sees",
+    "analyzing": "Reading the photo…",
+    "failed": "The photo could not be read. Fill in the form yourself.",
+    "what": "What is it?",
+    "howFresh": "How fresh does it look?",
+    "gate": {
+      "PRODUCE": "Fruit or vegetables",
+      "PROTEIN": "Meat or fish",
+      "BAKERY": "Bread",
+      "PACKAGED": "Packaged",
+      "NOT_FOOD": "Not food"
+    },
+    "titles": {
+      "VEGETABLES": "Fruit and vegetables",
+      "PROTEINS": "Meat or fish",
+      "BAKERY": "Bread"
+    },
+    "filled": "The AI filled in: {values}. Check it before posting.",
+    "unsure": "The AI is not sure what this is. Choose the category and condition yourself.",
+    "manual": "Quantity, prices, allergens and times cannot be seen in a photo: fill them in yourself.",
+    "packaged": "It looks packaged: freshness is not judged, the expiry date rules.",
+    "notFood": "It does not look like food: freshness is not judged.",
+    "time": "Read in {seconds} s by the app's models."
   }
 }

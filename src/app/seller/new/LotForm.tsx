@@ -3,14 +3,17 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { Allergen, ItemState, LotCategory, PriceMode, QuantityUnit, StorageType } from "@/generated/prisma/enums";
+import { PhotoScores } from "@/components/PhotoScores";
 import { PriceAdvice } from "@/components/PriceAdvice";
 import { PriceModeFields } from "@/components/PriceModeFields";
 import { useServerNow } from "@/hooks/useServerNow";
+import { suggestFields, type PhotoFields } from "@/lib/freshness";
+import type { PhotoReport } from "@/lib/freshness-model";
 import { defaultStorage, limitHourChoices, preparedAgoChoices } from "@/lib/lot-rules";
 import type { SalesHistory } from "@/lib/pricing";
 import { fromZonedInput } from "@/lib/time";
 import { parseDecimal } from "@/lib/units";
-import { publishLot, type PublishState } from "./actions";
+import { inspectLotPhoto, publishLot, type PublishState } from "./actions";
 import { PhotoInput } from "./PhotoInput";
 
 const categories: LotCategory[] = ["VEGETABLES", "PROTEINS", "DAIRY", "BAKERY", "PREPARED_BASES"];
@@ -67,6 +70,20 @@ export function LotForm({ defaults, currency, country, timeZone, imperial, selle
   const [priceMode, setPriceMode] = useState(defaults.priceMode);
   const [minPrice, setMinPrice] = useState(defaults.minPrice);
   const [pickupEnd, setPickupEnd] = useState(defaults.pickupEnd);
+  const [title, setTitle] = useState(defaults.title);
+  const [itemState, setItemState] = useState(defaults.itemState);
+  const [report, setReport] = useState<PhotoReport | null>(null);
+  const [analysis, setAnalysis] = useState<"idle" | "running" | "done" | "failed">("idle");
+  const [filled, setFilled] = useState<PhotoFields>({ category: null, itemState: null });
+  const latest = useRef(0);
+  // What the seller chose, or copied from an earlier lot, is never overwritten.
+  const touched = useRef(
+    new Set<string>([
+      ...(defaults.title ? ["title"] : []),
+      ...(defaults.category ? ["category", "storage"] : []),
+      ...(defaults.itemState ? ["itemState"] : []),
+    ]),
+  );
   const now = useServerNow(serverNow, 30_000);
 
   const weightUnit = imperial ? "lb" : "kg";
@@ -83,7 +100,38 @@ export function LotForm({ defaults, currency, country, timeZone, imperial, selle
     startTransition(() => formAction(data));
   }
 
+  async function choosePhoto(next: Blob | null) {
+    const request = ++latest.current;
+    setPhoto(next);
+    setReport(null);
+    if (!next) return setAnalysis("idle");
+    setAnalysis("running");
+    const data = new FormData();
+    data.set("photo", next, "lot.jpg");
+    const result = await inspectLotPhoto(data).catch(() => null);
+    // A newer photo was chosen while this one was being read.
+    if (request !== latest.current) return;
+    setReport(result);
+    setAnalysis(result ? "done" : "failed");
+    fill(suggestFields(result?.gate ?? null));
+  }
+
+  function fill(fields: PhotoFields) {
+    const free = (name: string) => !touched.current.has(name);
+    setFilled({
+      category: free("category") ? fields.category : null,
+      itemState: free("itemState") ? fields.itemState : null,
+    });
+    if (free("category")) {
+      setCategory(fields.category);
+      if (fields.category && free("storage")) setStorage(defaultStorage[fields.category]);
+    }
+    if (free("itemState")) setItemState(fields.itemState);
+    if (free("title")) setTitle(fields.category ? t(`photoAi.titles.${fields.category}`) : "");
+  }
+
   function pickCategory(category: LotCategory) {
+    touched.current.add("category");
     setCategory(category);
     setStorage(defaultStorage[category]);
     // Dairy always carries milk; the seller can still untick it.
@@ -130,24 +178,58 @@ export function LotForm({ defaults, currency, country, timeZone, imperial, selle
   return (
     <form ref={form} method="post" onSubmit={submit} noValidate className="space-y-5">
       <div>
-        <PhotoInput photo={photo} onChange={setPhoto} />
+        <PhotoInput photo={photo} onChange={choosePhoto} />
         {error("photo")}
       </div>
+
+      {analysis !== "idle" && (
+        <section aria-live="polite" className="card space-y-3 text-sm">
+          <h2 className="text-base font-bold text-forest">{t("photoAi.title")}</h2>
+          {analysis === "running" && <p>{t("photoAi.analyzing")}</p>}
+          {analysis === "failed" && <p>{t("photoAi.failed")}</p>}
+          {report && (
+            <>
+              <PhotoScores report={report} />
+              <p className="font-semibold">
+                {filled.category || filled.itemState
+                  ? t("photoAi.filled", {
+                      values: [
+                        filled.category && t(`enums.LotCategory.${filled.category}`),
+                        filled.itemState && t(`enums.ItemState.${filled.itemState}`),
+                      ]
+                        .filter(Boolean)
+                        .join(", "),
+                    })
+                  : t("photoAi.unsure")}
+              </p>
+              <p>{t("photoAi.manual")}</p>
+            </>
+          )}
+        </section>
+      )}
 
       <div className="card space-y-4">
         {group(
           "category",
           t("lot.category"),
-          categories.map((category) =>
-            chip(t(`enums.LotCategory.${category}`), {
+          categories.map((option) =>
+            chip(t(`enums.LotCategory.${option}`), {
               name: "category",
-              value: category,
-              defaultChecked: defaults.category === category,
-              onChange: () => pickCategory(category),
+              value: option,
+              checked: category === option,
+              onChange: () => pickCategory(option),
             }),
           ),
         )}
-        {input("title", t("lot.title"), { defaultValue: defaults.title, placeholder: t("lot.titlePlaceholder"), maxLength: 80 })}
+        {input("title", t("lot.title"), {
+          value: title,
+          onChange: (e) => {
+            touched.current.add("title");
+            setTitle(e.target.value);
+          },
+          placeholder: t("lot.titlePlaceholder"),
+          maxLength: 80,
+        })}
         <div className="grid grid-cols-2 gap-3">
           {input("quantity", t("lot.quantity"), { defaultValue: defaults.quantity, inputMode: "decimal" })}
           <label className="block text-sm font-semibold">
@@ -201,7 +283,15 @@ export function LotForm({ defaults, currency, country, timeZone, imperial, selle
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-sm font-semibold">
             {t("lot.storage")}
-            <select name="storage" value={storage} onChange={(e) => setStorage(e.target.value as StorageType)} className="field">
+            <select
+              name="storage"
+              value={storage}
+              onChange={(e) => {
+                touched.current.add("storage");
+                setStorage(e.target.value as StorageType);
+              }}
+              className="field"
+            >
               {storages.map((option) => (
                 <option key={option} value={option}>
                   {t(`enums.StorageType.${option}`)}
@@ -222,7 +312,11 @@ export function LotForm({ defaults, currency, country, timeZone, imperial, selle
             chip(t(`enums.ItemState.${option}`), {
               name: "itemState",
               value: option,
-              defaultChecked: defaults.itemState === option,
+              checked: itemState === option,
+              onChange: () => {
+                touched.current.add("itemState");
+                setItemState(option);
+              },
             }),
           ),
         )}

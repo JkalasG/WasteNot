@@ -1,10 +1,22 @@
 {
-  "name": "placeholder-brightness-v0",
-  "placeholder": true,
+  "name": "mobilenetv3-small-2026-12-v1",
+  "placeholder": false,
   "size": 224,
-  "mean": [0.485, 0.456, 0.406],
-  "std": [0.229, 0.224, 0.225],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
   "input": "image",
   "output": "scores",
-  "labels": ["FRESH", "AGING", "SPOILED"]
+  "labels": [
+    "FRESH",
+    "AGING",
+    "SPOILED"
+  ]
 }

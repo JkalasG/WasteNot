@@ -12,9 +12,16 @@ import { salesHistory } from "@/lib/price-history";
 import { recommendPrice } from "@/lib/pricing";
 import type { FieldErrors } from "@/lib/profile-schema";
 import { analyzePhoto } from "@/lib/freshness-model";
+import { reportOnPhoto } from "@/lib/photo-report";
 import { deleteImage, saveImage } from "@/lib/uploads";
 
 export type PublishState = { errors?: FieldErrors };
+
+/** What the models see, as soon as the photo is chosen: fills the form in. */
+export async function inspectLotPhoto(formData: FormData) {
+  const seller = await requireRole("SELLER");
+  return canPublish(seller) ? reportOnPhoto(formData) : null;
+}
 
 export async function publishLot(_: PublishState, formData: FormData): Promise<PublishState> {
   const seller = await requireRole("SELLER");
@@ -35,11 +42,13 @@ export async function publishLot(_: PublishState, formData: FormData): Promise<P
   const photoPath = await saveImage(photo);
   if (!photoPath) return { errors: { photo: "invalidPhoto" } };
 
-  // What the classifier sees in the photo: it may refuse the lot, or make it more urgent.
-  const reading = await analyzePhoto(new Uint8Array(await photo.arrayBuffer()));
-  if (reading?.block) {
+  // What the models see in the photo: they may refuse the lot, or make it more urgent.
+  const { rejection, reading } = await analyzePhoto(new Uint8Array(await photo.arrayBuffer()), {
+    sealed: data.itemState === "FACTORY_SEALED",
+  });
+  if (rejection) {
     await deleteImage(photoPath);
-    return { errors: { photo: "photoSpoiled" } };
+    return { errors: { photo: rejection } };
   }
 
   const { price, ...lot } = data;
