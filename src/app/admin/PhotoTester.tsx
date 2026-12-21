@@ -7,7 +7,7 @@ import type { PhotoReport } from "@/lib/freshness-model";
 import { PhotoInput } from "../seller/new/PhotoInput";
 import { testPhoto } from "./actions";
 
-export function PhotoTester() {
+export function PhotoTester({ withSamples = false }: { withSamples?: boolean }) {
   const t = useTranslations();
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [report, setReport] = useState<PhotoReport | null>(null);
@@ -32,7 +32,7 @@ export function PhotoTester() {
     <section className="card space-y-3 text-sm">
       <h2 className="text-base font-bold text-forest">{t("admin.freshness.tryTitle")}</h2>
       <p>{t("admin.freshness.tryText")}</p>
-      <PhotoInput photo={photo} onChange={choosePhoto} />
+      <PhotoInput photo={photo} onChange={choosePhoto} withSamples={withSamples} />
       <div aria-live="polite">
         {status === "running" && <p>{t("photoAi.analyzing")}</p>}
         {status === "failed" && <p>{t("photoAi.failed")}</p>}

@@ -20,12 +20,10 @@ export default async function SellerPage({ searchParams }: { searchParams: Promi
         </p>
       )}
       {seller.verified && (
-        <Link href="/seller/new" className="btn-primary mt-4 block text-center sm:inline-block">
-          {t("publish")}
-        </Link>
-      )}
-      {seller.verified && (
-        <div className="mt-3 sm:max-w-xs">
+        <div className="seller-actions mt-4 space-y-3">
+          <Link href="/seller/new" className="btn-primary block text-center">
+            {t("publish")}
+          </Link>
           <ScanVoucher />
         </div>
       )}

@@ -15,18 +15,14 @@ test("both languages define the same keys", () => {
   assert.deepEqual(keys(es).sort(), keys(en).sort());
 });
 
-test("the saved choice wins over the browser", () => {
-  assert.equal(pickLocale("es", "en-US,en;q=0.9"), "es");
+test("the saved choice is kept", () => {
+  assert.equal(pickLocale("es"), "es");
+  assert.equal(pickLocale("en"), "en");
 });
 
-test("first visit follows browser priority", () => {
-  assert.equal(pickLocale(undefined, "es-BO,es;q=0.9,en;q=0.8"), "es");
-  assert.equal(pickLocale(undefined, "en;q=0.3, es;q=0.9"), "es");
-});
-
-test("unsupported or missing languages fall back to English", () => {
-  assert.equal(pickLocale(undefined, "fr-FR,de;q=0.8"), "en");
-  assert.equal(pickLocale("xx", null), "en");
+test("the app opens in English, whatever the browser language is", () => {
+  assert.equal(pickLocale(undefined), "en");
+  assert.equal(pickLocale("xx"), "en");
 });
 
 test("every stored enum value has a translation", () => {

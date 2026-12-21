@@ -18,7 +18,7 @@ export default async function ReceiptsPage() {
       </Link>
       <h1 className="text-2xl font-bold text-forest">{t("receipt.history")}</h1>
       {receipts.length === 0 && <p className="card">{t("receipt.empty")}</p>}
-      <ul className="space-y-3">
+      <ul className="web-cols space-y-3">
         {receipts.map(({ id, number, snapshot, reservation }) => {
           const bought = reservation.buyerId === business.id;
           const { seller, lot } = snapshot;

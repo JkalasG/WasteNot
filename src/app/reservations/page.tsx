@@ -27,7 +27,7 @@ export default async function ReservationsPage() {
         {t("receipt.history")}
       </Link>
       {reservations.length === 0 && <p className="card">{t("reservation.empty")}</p>}
-      <ul className="space-y-3">
+      <ul className="web-cols space-y-3">
         {reservations.map((reservation) => {
           const { lot } = reservation;
           const total = reservation.agreedPrice.toNumber() + reservation.deliveryFee.toNumber();

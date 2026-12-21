@@ -5,7 +5,16 @@ import { freshnessLabels, gateLabels } from "@/lib/freshness";
 import type { PhotoReport } from "@/lib/freshness-model";
 
 /** The probabilities of both models, as they come out of them. */
-export function PhotoScores({ report, allFreshness = false }: { report: PhotoReport; allFreshness?: boolean }) {
+export function PhotoScores({
+  report,
+  allFreshness = false,
+  hideVerdict = false,
+}: {
+  report: PhotoReport;
+  allFreshness?: boolean;
+  /** The caller shows the verdict itself. */
+  hideVerdict?: boolean;
+}) {
   const t = useTranslations();
   const format = useFormatter();
 
@@ -46,7 +55,7 @@ export function PhotoScores({ report, allFreshness = false }: { report: PhotoRep
       {report.kind !== "OPEN_FOOD" && (
         <p className="font-semibold">{t(report.kind === "PACKAGED" ? "photoAi.packaged" : "photoAi.notFood")}</p>
       )}
-      {report.rejection && (
+      {report.rejection && !hideVerdict && (
         <p role="alert" className="notice-error">
           {t(`errors.${report.rejection}`)}
         </p>

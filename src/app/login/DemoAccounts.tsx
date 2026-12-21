@@ -31,7 +31,7 @@ export function DemoAccounts({ accounts }: { accounts: DemoAccount[] }) {
                   <form action={demoLogin.bind(null, account.id)}>
                     <button
                       type="submit"
-                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-forest/15 px-3 py-2 text-left hover:border-forest"
+                      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-forest/15 bg-paper px-3.5 py-2.5 text-left active:scale-[0.99] hover:border-forest"
                     >
                       <span>
                         <span className="block font-semibold">{account.name}</span>

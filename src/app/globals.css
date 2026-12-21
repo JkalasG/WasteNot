@@ -6,18 +6,37 @@
   --color-forest: #1b4332; /* primary: navigation, headings */
   --color-fresh: #2ecc71; /* savings, available lots */
   --color-amber: #f59f00; /* countdowns, urgency */
-  --color-paper: #f8f9fa; /* background */
+  --color-paper: #f4f6f5; /* background */
   --color-slate-ink: #1e293b; /* text */
 
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * The app is a phone-sized column everywhere (on a desktop it is drawn inside a
+   * phone frame), so the width-based variants never apply: one layout to keep right.
+   */
+  --breakpoint-sm: 200rem;
+  --breakpoint-md: 200rem;
+  --breakpoint-lg: 200rem;
+  --breakpoint-xl: 200rem;
+  --breakpoint-2xl: 200rem;
 }
 
 @layer base {
+  html {
+    background-color: #0d2a1f;
+  }
+
   body {
-    background-color: var(--color-paper);
+    background-color: #0d2a1f;
+    background-image:
+      radial-gradient(800px 600px at 15% 10%, rgb(46 204 113 / 0.28), transparent 60%),
+      radial-gradient(700px 600px at 90% 90%, rgb(95 61 196 / 0.3), transparent 60%);
+    background-attachment: fixed;
     color: var(--color-slate-ink);
     min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
@@ -28,27 +47,31 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-forest/15 bg-white p-5;
+    @apply rounded-[22px] border border-forest/10 bg-white p-4 shadow-[0_1px_3px_rgb(0_0_0/0.05)];
   }
 
   .field {
-    @apply mt-1 w-full rounded-xl border border-forest/25 bg-white px-3 py-2.5 text-base;
+    @apply mt-1 w-full rounded-xl border border-forest/20 bg-white px-3.5 py-2.5 text-[0.95rem];
   }
 
   .btn-primary {
-    @apply rounded-xl bg-forest px-5 py-3 font-semibold text-white disabled:opacity-60;
+    @apply rounded-2xl bg-forest px-5 py-3 text-center font-extrabold text-white shadow-[0_8px_20px_-6px_rgb(27_67_50/0.6)] active:scale-[0.98] disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply rounded-2xl bg-white px-5 py-3 text-center font-extrabold text-forest shadow-[inset_0_0_0_2px_var(--color-forest)] active:scale-[0.98] disabled:opacity-60;
   }
 
   .notice-error {
-    @apply rounded-xl border border-red-700/30 bg-red-50 px-3 py-2 text-sm font-medium text-red-800;
+    @apply rounded-2xl border border-red-700/30 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800;
   }
 
   .notice-success {
-    @apply rounded-xl border border-fresh bg-fresh/10 px-4 py-3 text-sm font-medium;
+    @apply rounded-2xl border border-fresh bg-fresh/10 px-4 py-3 text-sm font-medium;
   }
 
   .notice-warning {
-    @apply rounded-xl border border-amber bg-amber/10 px-4 py-3 text-sm font-medium;
+    @apply rounded-2xl border border-amber bg-amber/10 px-4 py-3 text-sm font-medium;
   }
 }
 
@@ -56,7 +79,7 @@
   /* Radio and checkbox options shown as buttons, quicker to tap than a list. */
   /* `relative` keeps the hidden input inside scrolling rows. */
   .chip {
-    @apply relative flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-forest/25 bg-white px-4 text-center text-sm font-semibold;
+    @apply relative flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-forest/20 bg-white px-3.5 text-center text-[0.85rem] font-bold;
   }
 
   .chip:has(:checked) {
@@ -66,5 +89,530 @@
   .chip:has(:focus-visible) {
     outline: 3px solid var(--color-amber);
     outline-offset: 2px;
+  }
+}
+
+/* ---- App shell: a phone frame on a screen, the whole page on a phone ---- */
+@layer components {
+  .stage {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .stage-row {
+    display: grid;
+    width: 100%;
+    max-width: 1400px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 3rem;
+  }
+
+  .phone {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    height: min(880px, calc(100dvh - 2rem));
+    min-height: 600px;
+    border-radius: 54px;
+    background: #0a0f0d;
+    padding: 11px;
+    box-shadow:
+      0 0 0 2px #2b3a33,
+      0 50px 100px -20px rgb(0 0 0 / 0.7),
+      0 0 120px rgb(46 204 113 / 0.18);
+  }
+
+  .screen {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 44px;
+    background: var(--color-paper);
+  }
+
+  .notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 60;
+    width: 110px;
+    height: 30px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    background: #0a0f0d;
+  }
+
+  .statusbar {
+    display: flex;
+    height: 46px;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-forest);
+    padding: 6px 28px 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .scroller {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  .scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .appbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--color-forest);
+    color: #fff;
+    border-radius: 0 0 26px 26px;
+  }
+
+  .tabbar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border-top: 1px solid rgb(27 67 50 / 0.12);
+    background: rgb(255 255 255 / 0.94);
+    padding: 0.5rem 0.5rem calc(0.8rem + env(safe-area-inset-bottom));
+    backdrop-filter: blur(14px);
+  }
+
+  .tab {
+    position: relative;
+    display: grid;
+    min-height: 48px;
+    justify-items: center;
+    gap: 0.15rem;
+    border-radius: 14px;
+    padding: 0.3rem 0.1rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #6b7a8a;
+    text-align: center;
+  }
+
+  .tab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tab[aria-current="page"] {
+    color: var(--color-forest);
+  }
+
+  .tab[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 28px;
+    height: 4px;
+    border-radius: 0 0 6px 6px;
+    background: var(--color-fresh);
+  }
+
+  .aside-col {
+    display: none;
+  }
+}
+
+/* A wide screen gets the pitch on both sides of the phone. */
+@media (min-width: 1180px) {
+  .stage-row {
+    grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr);
+  }
+
+  .aside-col {
+    display: block;
+  }
+}
+
+/* A phone gets no frame: the app is the page. */
+@media (max-width: 560px) {
+  body {
+    background: var(--color-paper);
+  }
+
+  .stage {
+    display: block;
+    padding: 0;
+  }
+
+  .phone {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .screen {
+    display: block;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .scroller {
+    overflow: visible;
+  }
+
+  .notch,
+  .statusbar {
+    display: none;
+  }
+
+  .tabbar {
+    position: fixed;
+  }
+}
+
+/* ---- The view switch, and the wide "web" layout ---- */
+@layer components {
+  .view-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.95);
+    padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--color-forest);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+  }
+
+  .view-toggle:hover {
+    background: #fff;
+  }
+
+  /* Small controls, for filters. */
+  .chip-sm {
+    @apply relative flex min-h-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-forest/20 bg-white px-3 text-center text-xs font-bold;
+  }
+
+  .chip-sm:has(:checked) {
+    @apply border-forest bg-forest text-white;
+  }
+
+  .seg {
+    @apply inline-flex shrink-0 rounded-full bg-forest/10 p-0.5;
+  }
+
+  .seg > button {
+    @apply min-h-8 rounded-full px-3 text-xs font-extrabold text-forest;
+  }
+
+  .seg > button[aria-pressed="true"] {
+    @apply bg-forest text-white;
+  }
+
+  .field-sm {
+    @apply mt-0.5 w-full rounded-xl border border-forest/20 bg-white px-3 py-2 text-sm;
+  }
+}
+
+@media (min-width: 561px) {
+  .view-toggle {
+    display: inline-flex;
+  }
+
+  /*
+   * Web mode: the same app as a desktop page. A side menu on the left, the content in a
+   * wide column, the app bar across the top. No scroll box inside: the page scrolls.
+   */
+  body[data-view="web"] {
+    --appbar-h: 4.5rem;
+    --side-w: 15rem;
+    background: var(--color-paper);
+  }
+
+  body[data-view="web"] .stage {
+    display: block;
+    padding: 0;
+  }
+
+  body[data-view="web"] .stage-row {
+    display: block;
+    max-width: none;
+  }
+
+  body[data-view="web"] .aside-col,
+  body[data-view="web"] .notch,
+  body[data-view="web"] .statusbar {
+    display: none;
+  }
+
+  body[data-view="web"] .phone {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  body[data-view="web"] .screen {
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    grid-template-rows: var(--appbar-h) 1fr;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  /* The scroll box disappears: its children (bar and page) join the grid. */
+  body[data-view="web"] .scroller {
+    display: contents;
+  }
+
+  body[data-view="web"] .appbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    height: var(--appbar-h);
+    align-items: center;
+    border-radius: 0;
+    padding: 0 12rem 0 1.5rem;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+  }
+
+  body[data-view="web"] .appbar-row {
+    display: contents;
+  }
+
+  body[data-view="web"] .appbar-brand {
+    width: calc(var(--side-w) - 1.5rem);
+    flex: none;
+  }
+
+  body[data-view="web"] .appbar-who {
+    order: 1;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  body[data-view="web"] .appbar-actions {
+    order: 2;
+  }
+
+  body[data-view="web"] .tabbar {
+    position: sticky;
+    top: var(--appbar-h);
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 30;
+    display: flex;
+    height: calc(100dvh - var(--appbar-h));
+    flex-direction: column;
+    gap: 0.25rem;
+    align-self: start;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid rgb(27 67 50 / 0.12);
+    border-radius: 0;
+    background: #fff;
+    padding: 1rem 0.75rem;
+    backdrop-filter: none;
+  }
+
+  body[data-view="web"] .tab {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-items: start;
+    gap: 0.8rem;
+    border-radius: 14px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+
+  body[data-view="web"] .tab:hover {
+    background: rgb(27 67 50 / 0.06);
+  }
+
+  body[data-view="web"] .tab[aria-current="page"] {
+    background: rgb(46 204 113 / 0.16);
+  }
+
+  body[data-view="web"] .tab[aria-current="page"]::before {
+    display: none;
+  }
+
+  body[data-view="web"] main {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 1.75rem 2rem 3rem;
+  }
+
+  /* The market: the map stays in view while the list scrolls. */
+  body[data-view="web"] .market-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  body[data-view="web"] .market-grid.is-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-view="web"] .market-map-col {
+    position: sticky;
+    top: calc(var(--appbar-h) + 1rem);
+  }
+
+  body[data-view="web"] .market-map-col .leaflet-container {
+    height: calc(100dvh - var(--appbar-h) - 6rem);
+    min-height: 26rem;
+  }
+
+  body[data-view="web"] .market-grid.is-list .lot-list {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+
+  body[data-view="web"] .impact-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body[data-view="web"] .tiles-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  body[data-view="web"] .tiles-3 > li {
+    margin: 0;
+  }
+
+  body[data-view="web"] .home-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body[data-view="web"] .home-tiles > * {
+    grid-column: auto;
+  }
+
+  body[data-view="web"] .impact-tiles > :not(:first-child) {
+    grid-column: auto;
+  }
+
+  body[data-view="web"] .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  /* Pages written as a narrow centred column line up with the rest on the left. */
+  body[data-view="web"] main > .mx-auto {
+    max-width: 960px;
+    margin-inline: 0;
+  }
+
+  body[data-view="web"] main > .new-lot {
+    max-width: 1100px;
+  }
+
+  body[data-view="web"] .web-cols,
+  body[data-view="web"] .seller-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  body[data-view="web"] .web-cols > li,
+  body[data-view="web"] .seller-actions > * {
+    margin: 0;
+  }
+
+  body[data-view="web"] .lot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-view="web"] .web-split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+}
+
+/* A narrower web window keeps only the icons in the side menu. */
+@media (min-width: 561px) and (max-width: 940px) {
+  body[data-view="web"] {
+    --side-w: 4.75rem;
+  }
+
+  body[data-view="web"] .tab-label,
+  body[data-view="web"] .appbar-who {
+    display: none;
+  }
+
+  body[data-view="web"] .tab {
+    justify-content: center;
+  }
+
+  body[data-view="web"] .appbar-brand {
+    width: auto;
+  }
+
+  body[data-view="web"] .appbar {
+    padding-right: 11rem;
+  }
+
+  body[data-view="web"] .market-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-view="web"] .market-map-col {
+    position: static;
+  }
+}
+
+/* Leaflet draws its own controls: keep them under the app bar. */
+.leaflet-container {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

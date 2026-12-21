@@ -16,7 +16,7 @@ docs/
 src/generated/
 
 # user uploads
-uploads/
+/uploads/
 
 # local ML datasets and training workspace
 dataset/

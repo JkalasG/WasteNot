@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteNot · 6 propuestas de diseño</title>
+<style>
+:root{--forest:#1B4332;--fresh:#2ECC71;--amber:#F59F00;--ink:#1E293B;--mute:#5d6b7b;--line:rgba(27,67,50,.14)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:#F4F6F5;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{width:min(1240px,100% - 2rem);margin-inline:auto}
+header{background:var(--forest);color:#fff;padding:3rem 0 3.2rem}
+.k{color:var(--fresh);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.05;margin:.6rem 0 .8rem}
+header p{color:#bfd8c9;max-width:46rem}
+.note{display:inline-block;margin-top:1.2rem;background:rgba(255,255,255,.1);border-radius:12px;padding:.6rem 1rem;font-size:.88rem;color:#e3f3ea}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.4rem;padding:2.2rem 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px -18px rgba(27,67,50,.4)}
+.shot{position:relative;height:250px;overflow:hidden;background:#dfe6e2;border-bottom:1px solid var(--line)}
+.shot iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.shot a{position:absolute;inset:0;z-index:2}
+.body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.num{font-weight:800;color:var(--fresh);font-size:.8rem;letter-spacing:.12em}
+h2{font-size:1.35rem;letter-spacing:-.02em;line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}.tags span{font-size:.72rem;font-weight:700;background:#eef3f0;color:var(--forest);border-radius:99px;padding:.15rem .6rem}
+.card p{font-size:.92rem;color:#425468}
+.pc{font-size:.84rem;display:grid;gap:.2rem;color:#425468}.pc b{color:var(--forest)}
+.sw{display:flex;gap:.3rem}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.btns{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem;flex-wrap:wrap}
+.btn{border:0;font:inherit;font-weight:700;border-radius:12px;padding:.7rem 1.1rem;cursor:pointer;text-decoration:none;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+.btn.p{background:var(--forest);color:#fff}.btn.p:hover{background:#12301f}.btn.s{background:#eef3f0;color:var(--forest)}.btn.s:hover{background:#dfe9e3}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:3rem}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f0;color:var(--forest);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border:0}
+h3{font-size:1.4rem;margin:1rem 0 .8rem;letter-spacing:-.02em}
+.rec{background:#fff;border:2px solid var(--fresh);border-radius:20px;padding:1.3rem 1.5rem;margin-bottom:1.5rem}.rec b{color:var(--forest)}
+dialog{border:0;border-radius:36px;padding:14px;background:#0a0f0d;box-shadow:0 40px 100px rgba(0,0,0,.5);width:fit-content;max-width:calc(100% - 1rem)}
+dialog::backdrop{background:rgba(10,30,20,.7);backdrop-filter:blur(4px)}
+dialog iframe{display:block;width:390px;max-width:100%;height:min(780px,calc(100dvh - 8rem));border:0;border-radius:24px;background:#fff}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:0 .3rem .6rem;font-weight:700;font-size:.9rem}
+dialog .bar button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:99px;padding:.3rem .9rem;font:inherit;cursor:pointer;font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 0 3rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="k">WasteNot · Arbiter Hacks V1 · Theme Track</div><h1>6 propuestas de diseño</h1>
+<p>Páginas HTML independientes y responsivas, con los mismos datos de la app (La Paz, lotes en Bs, lectura de frescura de la IA, QR de entrega). Todas se pueden usar: filtra por categoría, toca los marcadores del mapa y reserva un lote hasta ver el QR.</p>
+<span class="note">Son maquetas. No se ha cambiado nada de la app real.</span></div></header>
+
+<main class="wrap">
+<div class="grid" id="g"></div>
+
+<div class="rec"><b>Mi recomendación para la competencia.</b> El jurado ve una demo de 2 a 3 minutos y juzga que el tema (residuos) sea el centro del proyecto. Para eso encaja la <b>06 App móvil primero</b>: el flujo completo (mapa, ficha con IA, reserva, QR, impacto) cabe en una sola pantalla de teléfono y se graba bien. Si prefieres no alejarte de la identidad actual, la <b>01 Marca fresca</b> es la evolución más segura. La <b>04 Bento</b> es la que mejor luce en capturas para Devpost.</div>
+
+<h3>Comparación rápida</h3>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Propuesta</th><th>Sensación</th><th>Mejor para</th><th>Esfuerzo al aplicarla</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Marca fresca</td><td>Limpia, confiable, B2B</td><td>Seguir la identidad actual, riesgo bajo</td><td>Bajo: casi solo clases de Tailwind</td></tr>
+<tr><td>02</td><td>Sala de control</td><td>Tecnológica, logística en vivo</td><td>Destacar tiempo real, IA y datos</td><td>Medio: tema oscuro y mapa oscuro</td></tr>
+<tr><td>03</td><td>Editorial cosecha</td><td>Cálida, humana, con historia</td><td>Contar el problema social (banco de alimentos)</td><td>Medio: tipografía y maquetación nuevas</td></tr>
+<tr><td>04</td><td>Bento studio</td><td>Moderna, tipo producto SaaS</td><td>Capturas e imágenes de portada</td><td>Medio: rejilla de paneles en inicio e impacto</td></tr>
+<tr><td>05</td><td>Neobrutal mercado</td><td>Atrevida, juvenil, memorable</td><td>Diferenciarse en un hackatón</td><td>Medio: bordes, sombras y color por componente</td></tr>
+<tr><td>06</td><td>App móvil primero</td><td>Nativa, táctil, directa</td><td>La demo en video y el uso en cocina</td><td>Alto: barra inferior y pantallas tipo app</td></tr>
+</tbody></table></div>
+</main>
+<footer>Abre cualquier archivo con doble clic. No necesitan servidor ni internet.</footer>
+
+<dialog id="mob"><div class="bar"><span id="mt"></span><button id="mc">Cerrar</button></div><iframe id="mf" title="Vista móvil"></iframe></dialog>
+<script>
+const D=[
+['01-marca-fresca','Marca fresca','Evolución de la identidad actual: verde bosque, hoja de marca, tarjetas redondeadas y mapa con lista a la vez.',['Seguro','B2B','Claro'],['#1B4332','#2ECC71','#F59F00','#F8F9FA'],'Reconocible y fácil de aplicar.','Menos sorprendente que el resto.'],
+['02-sala-de-control','Sala de control','Tema oscuro con mapa que brilla, transmisión de eventos en vivo, mediciones en tipografía monoespaciada.',['Oscuro','Tiempo real','Tech'],['#07130E','#2ECC71','#F59F00','#9A7BFF'],'Hace visible el tiempo real y la IA.','El mapa oscuro cambia el estilo de Leaflet.'],
+['03-editorial-cosecha','Editorial cosecha','Revista: serifas grandes, papel crema, terracota y numeración romana. Cuenta una historia antes de vender.',['Cálido','Serif','Narrativo'],['#F6EFE2','#1B4332','#C4562B','#5F3DC4'],'Humaniza el problema del desperdicio.','Se aparta bastante de la marca verde.'],
+['04-bento-studio','Bento studio','Rejilla de paneles de distintos tamaños: mapa, cifras, IA, precio que baja y QR a la vista.',['Moderno','Paneles','SaaS'],['#EEF0F2','#16202B','#2ECC71','#5F3DC4'],'Todo el producto en una sola pantalla.','Exige reordenar el inicio.'],
+['05-neobrutal-mercado','Neobrutal mercado','Bordes gruesos, sombras duras, color a bloques y pegatinas. Divertida y difícil de olvidar.',['Atrevido','Juvenil','Color'],['#FFD43B','#2ECC71','#FF7AB6','#8B6CFF'],'Se distingue entre muchos proyectos.','Menos formal para compradores B2B.'],
+['06-app-movil-primero','App móvil primero','Aplicación con barra inferior, ficha, hoja de reserva y vale QR. En escritorio se muestra dentro de un teléfono.',['Móvil','PWA','Demo'],['#1B4332','#2ECC71','#F4F6F5','#F59F00'],'La mejor para grabar el video de la demo.','Es el cambio de estructura más grande.']];
+const g=document.getElementById('g');
+g.innerHTML=D.map((d,i)=>`<article class="card"><div class="shot"><iframe src="${d[0]}.html" loading="lazy" title="${d[1]}" tabindex="-1"></iframe><a href="${d[0]}.html" aria-label="Abrir ${d[1]}"></a></div>
+<div class="body"><span class="num">PROPUESTA ${d[0].slice(0,2)}</span><h2>${d[1]}</h2><div class="tags">${d[3].map(t=>`<span>${t}</span>`).join('')}</div><p>${d[2]}</p>
+<div class="sw" aria-hidden="true">${d[4].map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+<div class="pc"><span><b>＋</b> ${d[5]}</span><span><b>－</b> ${d[6]}</span></div>
+<div class="btns"><a class="btn p" href="${d[0]}.html">Abrir</a><button class="btn s" data-m="${i}">Ver en móvil</button></div></div></article>`).join('');
+function fit(){document.querySelectorAll('.shot').forEach(s=>{const f=s.querySelector('iframe'),k=s.clientWidth/1280;f.style.transform='scale('+k+')';s.style.height=Math.round(800*k*.62)+'px'})}
+addEventListener('resize',fit);fit();
+const m=document.getElementById('mob'),f=document.getElementById('mf');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const d=D[+b.dataset.m];f.src=d[0]+'.html';document.getElementById('mt').textContent=d[1]+' · 390 px';m.showModal()}});
+document.getElementById('mc').onclick=()=>{m.close();f.src='about:blank'};
+m.addEventListener('click',e=>{if(e.target===m){m.close();f.src='about:blank'}});
+</script>
+</body></html>

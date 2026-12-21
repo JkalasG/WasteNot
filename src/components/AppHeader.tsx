@@ -1,58 +1,34 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { logout } from "@/app/login/actions";
 import { getCurrentBusiness } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { Logo } from "./icons";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { NotificationBell } from "./NotificationBell";
-import { sectionsFor } from "./sections";
 
+/** The top of every screen: the brand, who is signed in, alerts and language. */
 export async function AppHeader() {
-  const t = await getTranslations("nav");
+  const t = await getTranslations();
   const business = await getCurrentBusiness();
   const unread = business ? await getDb().notification.count({ where: { businessId: business.id, readAt: null } }) : 0;
-  const trades = business?.role === "SELLER" || business?.role === "BUYER";
 
   return (
-    <header className="bg-forest text-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" className="text-lg font-bold">
+    <header className="appbar">
+      <div className="appbar-row flex items-center justify-between gap-3 px-4 pt-3 pb-3.5">
+        <Link href="/" className="appbar-brand flex min-w-0 items-center gap-2 text-lg font-extrabold tracking-tight">
+          <Logo className="size-8 shrink-0 text-white" />
           WasteNot
         </Link>
-        {business && <NotificationBell unread={unread} />}
-        <LocaleSwitcher />
-        <nav
-          aria-label={t("main")}
-          className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium sm:order-none sm:w-auto"
-        >
-          {sectionsFor(business?.role).map((section) => (
-            <Link key={section} href={`/${section}`} className="py-1 hover:text-fresh">
-              {t(section)}
-            </Link>
-          ))}
-          {trades && (
-            <Link href="/reservations" className="py-1 hover:text-fresh">
-              {t("reservations")}
-            </Link>
-          )}
-          {business ? (
-            <>
-              <Link href="/profile" className="py-1 hover:text-fresh">
-                {t("profile")}
-              </Link>
-              <form action={logout}>
-                <button type="submit" className="py-1 hover:text-fresh">
-                  {t("signOut")}
-                </button>
-              </form>
-            </>
-          ) : (
-            <Link href="/login" className="py-1 hover:text-fresh">
-              {t("signIn")}
-            </Link>
-          )}
-        </nav>
+        <div className="appbar-actions flex items-center gap-2">
+          {business && <NotificationBell unread={unread} />}
+          <LocaleSwitcher />
+        </div>
       </div>
+      {business && (
+        <p className="appbar-who -mt-1.5 truncate px-4 pb-3 text-xs font-semibold text-[#9fd3b5]">
+          {`${business.name} · ${t(`enums.Role.${business.role}`)}`}
+        </p>
+      )}
     </header>
   );
 }

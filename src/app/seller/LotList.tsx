@@ -39,7 +39,7 @@ export async function LotList({ seller }: { seller: CurrentBusiness }) {
   if (lots.length === 0) return <p className="card">{t("myLots.empty")}</p>;
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="lot-grid grid gap-3">
       {lots.map((lot) => {
         const status = effectiveStatus(lot, now);
         const money = (amount: number) => formatMoney(amount, lot.currency, locale, seller.country);

@@ -1,9 +1,8 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
-import { isLocale, localeCookie, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { saveLocaleCookie } from "@/i18n/cookie";
 import { homePathFor } from "@/lib/access";
 import { clientAddress } from "@/lib/client-address";
@@ -24,10 +23,6 @@ async function startSession(business: { id: string; role: Role; language: string
   await createSession(business.id);
   // Signing in as someone else on this browser ends the previous push.
   await forgetPushDevice(business.id);
-  // A language already chosen on this device wins over the profile one.
-  if (!(await cookies()).has(localeCookie) && isLocale(business.language)) {
-    await saveLocaleCookie(business.language);
-  }
   redirect(homePathFor(business.role));
 }
 

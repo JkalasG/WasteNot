@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FollowButton } from "@/components/FollowButton";
+import { logout } from "@/app/login/actions";
 import { requireBusiness } from "@/lib/auth";
 import { listFavorites } from "@/lib/favorites";
 import { countries, currencies } from "@/lib/regions";
@@ -22,16 +23,23 @@ export default async function ProfilePage() {
   const favorites = business.role === "BUYER" ? await listFavorites(business.id) : [];
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold text-forest">{t("nav.profile")}</h1>
         <p className="text-sm">
           {t(`enums.BusinessType.${business.type}`)}
           {` · ${t(business.verified ? "panel.verified" : "panel.unverified")}`}
         </p>
-        <Link href="/login" className="text-sm font-semibold underline">
-          {t("nav.switchAccount")}
-        </Link>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Link href="/login" className="btn-secondary !px-4 !py-2 text-sm">
+            {t("nav.switchAccount")}
+          </Link>
+          <form action={logout}>
+            <button type="submit" className="btn-secondary !px-4 !py-2 text-sm">
+              {t("nav.signOut")}
+            </button>
+          </form>
+        </div>
       </div>
       <ProfileForm
         // A new account means a new form, not the previous one's state.

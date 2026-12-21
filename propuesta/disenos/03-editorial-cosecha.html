@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteNot · Propuesta 3 · Editorial Cosecha</title>
+<style>
+:root{--cream:#F6EFE2;--cream2:#EFE5D2;--forest:#1B4332;--terra:#C4562B;--fresh:#2ECC71;--amber:#F59F00;--violet:#5F3DC4;--ink:#241d15;--mute:#6f6455;--line:#241d15;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+--map-bg:#EFE5D2;--map-road:#FBF6EA;--map-road2:#F5ECDA;--map-park:#CFDDB5;--map-water:#BFD6D6;--map-label:#8a7a5f;--map-block:rgba(36,29,21,.07)}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
+.wrap{width:min(1180px,100% - 2.4rem);margin-inline:auto}
+.serif{font-family:var(--serif)}
+.mast{border-bottom:2px solid var(--line)}
+.mast .t{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--line)}
+.mast .m{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em;color:var(--forest)}
+.logo svg{width:40px;height:40px;color:var(--forest)}.logo .lg{fill:var(--terra)}
+.mast nav{display:flex;gap:1.6rem;font-weight:700;font-size:.88rem}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}.mast nav a:hover{border-color:var(--terra)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;padding:3.5rem 0 3rem;align-items:end}
+.kick{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--terra)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.8rem,7.4vw,6.2rem);line-height:.95;letter-spacing:-.035em;margin:1rem 0 1.4rem;color:var(--forest)}
+h1 i{color:var(--terra);font-weight:400}
+.lead{font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.5;max-width:36rem}
+.lead:first-letter{font-size:3.6em;float:left;line-height:.8;padding:.08em .1em 0 0;font-weight:700;color:var(--terra)}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;padding:.95rem 1.5rem;border:2px solid var(--line);text-decoration:none;border-radius:0;letter-spacing:.02em;transition:.15s}
+.btn.p{background:var(--forest);color:var(--cream);border-color:var(--forest)}.btn.p:hover{background:var(--terra);border-color:var(--terra)}
+.btn.s{background:transparent;color:var(--ink)}.btn.s:hover{background:var(--ink);color:var(--cream)}
+.cover{position:relative;border:2px solid var(--line);background:var(--cream2);padding:1rem}
+.cover .ph{width:100%;aspect-ratio:4/5;display:block}
+.cover figcaption{display:flex;justify-content:space-between;gap:.5rem;font-size:.76rem;margin-top:.7rem;font-weight:600;color:var(--mute);border-top:1px solid var(--line);padding-top:.6rem}
+.stamp{position:absolute;right:-18px;top:28px;rotate:8deg;background:var(--terra);color:var(--cream);padding:.5rem .9rem;font-weight:800;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink)}
+.ticker{background:var(--forest);color:var(--cream);overflow:hidden;white-space:nowrap;border-block:2px solid var(--line)}
+.ticker div{display:inline-block;padding:.8rem 0;animation:mq 38s linear infinite;font-family:var(--serif);font-size:1.1rem;font-style:italic}
+.ticker span{margin:0 1.6rem}.ticker b{font-style:normal;color:#9be3b8;font-family:var(--sans);font-weight:800}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--line)}
+.num{padding:2rem 1.4rem;border-right:1px solid var(--line)}.num:last-child{border:0}
+.num b{display:block;font-family:var(--serif);font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--forest);letter-spacing:-.03em}
+.num>span{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+section{padding:4.5rem 0 0}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:2rem;border-top:2px solid var(--line);padding-top:1.2rem}
+.sec .no{font-family:var(--serif);font-size:4rem;line-height:.9;color:var(--terra);font-style:italic}
+.sec .lb{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;margin-top:.5rem}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.04;letter-spacing:-.025em;color:var(--forest);margin-bottom:1rem;max-width:30ch}
+.sub{max-width:42rem;color:#43392b}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2rem;border:2px solid var(--line)}
+.story article{padding:1.4rem;border-right:1px solid var(--line);background:var(--cream)}.story article:last-child{border:0}
+.story .n{font-family:var(--serif);font-style:italic;color:var(--terra);font-size:2.4rem;line-height:1}
+.story h3{font-family:var(--serif);font-size:1.3rem;margin:.6rem 0 .4rem;color:var(--forest)}.story p{font-size:.9rem;color:#4a3f31}
+/* market */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+.fc{min-height:42px;padding:0 1rem;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
+.fc.on{background:var(--ink);color:var(--cream)}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.map{position:relative;border:2px solid var(--line);aspect-ratio:1/1.02;background:var(--map-bg);position:sticky;top:1rem}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.m-bg{fill:var(--map-bg)}.m-park{fill:var(--map-park)}.m-water{fill:var(--map-water)}
+.m-block path{stroke:var(--map-block);fill:none;stroke-width:1.2}
+.m-road path{stroke:var(--map-road);stroke-width:12;fill:none;stroke-linecap:round}
+.m-road2 path{stroke:var(--map-road2);stroke-width:6;fill:none}
+.m-label text{fill:var(--map-label);font-size:14px;font-style:italic;font-family:var(--serif)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--terra);color:var(--cream);font-family:var(--serif);font-weight:700;font-size:1.2rem;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;transition:.15s}
+.pin.on,.pin:hover{background:var(--amber);color:var(--ink);translate:-2px -2px;box-shadow:5px 5px 0 var(--ink)}
+.pin-don{background:var(--violet)}.pin-me{width:18px;height:18px;border-width:3px;background:#fff;box-shadow:0 0 0 7px rgba(36,29,21,.15)}.pin-me i{display:none}
+.cap{position:absolute;left:10px;bottom:10px;background:var(--cream);border:1.5px solid var(--line);padding:.3rem .6rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.count{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;color:var(--terra);margin-bottom:.6rem}
+.list{display:grid;gap:0;border:2px solid var(--line)}
+.lot{display:grid;grid-template-columns:104px minmax(0,1fr);gap:1rem;padding:1rem;border-bottom:1px solid var(--line);background:var(--cream);transition:.15s}
+.lot:last-child{border:0}.lot:hover,.lot.hl{background:#FBF5E8}.lot.hl{box-shadow:inset 5px 0 0 var(--terra)}
+.lot .ph{width:104px;height:100%;min-height:104px;display:block;border:1.5px solid var(--line)}
+.lot h3{font-family:var(--serif);font-size:1.3rem;line-height:1.1;color:var(--forest)}
+.lot .by{font-size:.8rem;color:var(--mute);margin:.25rem 0 .6rem;font-style:italic;font-family:var(--serif)}
+.lot .f{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.lot .pr{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--ink)}.lot .pr s{font-size:.9rem;color:var(--mute);font-weight:400;margin-left:.3rem}
+.lot .tm{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}.lot .tm.urgent{color:#b3261e}
+.lot .row2{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.tg{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--forest);color:var(--forest);padding:.05rem .45rem;margin-right:.35rem}
+.tg.aging{border-color:var(--amber);color:#8a5600;background:#FFF0CF}
+.go{border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1rem;min-height:40px}.go:hover{background:var(--terra);border-color:var(--terra)}
+/* pull quote + ai */
+.quote{font-family:var(--serif);font-size:clamp(1.6rem,3.6vw,2.8rem);line-height:1.15;letter-spacing:-.02em;color:var(--forest)}
+.quote em{color:var(--terra)}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;align-items:center}
+.plate{border:2px solid var(--line);padding:1rem;background:var(--cream2)}
+.plate .ph{width:100%;aspect-ratio:16/10;display:block;border:1.5px solid var(--line)}
+.plate table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+.plate td{padding:.5rem 0;border-top:1px solid var(--line)}.plate td:last-child{text-align:right;font-family:var(--serif);font-size:1.2rem;font-weight:700}
+.plate .bar{height:6px;background:rgba(36,29,21,.12);margin-top:.3rem}.plate .bar i{display:block;height:100%}
+.imp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2rem;border:2px solid var(--line)}
+.imp div{padding:1.5rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.imp div:nth-child(3n){border-right:0}.imp div:nth-last-child(-n+3){border-bottom:0}
+.imp small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:var(--mute)}
+.imp b{display:block;font-family:var(--serif);font-size:2.6rem;color:var(--forest);line-height:1.1;margin:.3rem 0}
+.imp p{font-size:.8rem;color:var(--mute)}
+.don{margin-top:2rem;background:var(--violet);color:#fff;padding:2rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;border:2px solid var(--line);box-shadow:8px 8px 0 var(--ink)}
+.don h3{font-family:var(--serif);font-size:1.8rem;line-height:1.1}.don p{max-width:34rem;opacity:.92}.don div{flex:1;min-width:240px}
+footer{margin-top:5rem;background:var(--ink);color:var(--cream);padding:2.4rem 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}footer .serif{font-size:1.4rem;font-style:italic}
+.empty{padding:1.5rem;font-family:var(--serif);font-style:italic}
+dialog{border:2px solid var(--line);border-radius:0;padding:0;width:min(440px,calc(100% - 1.5rem));background:var(--cream);color:var(--ink);box-shadow:10px 10px 0 var(--ink)}
+dialog::backdrop{background:rgba(36,29,21,.65)}
+.dl{padding:1.6rem}.dl h3{font-family:var(--serif);font-size:1.7rem;line-height:1.05;color:var(--forest);padding-right:2rem}
+.dl .x{position:absolute;right:.8rem;top:.8rem;background:none;border:1.5px solid var(--line);width:34px;height:34px;font-size:1.2rem}
+.pr2{font-family:var(--serif);font-size:2.6rem;font-weight:700;margin-top:.7rem}.pr2 s{font-size:1rem;color:var(--mute);font-weight:400;margin-left:.5rem}
+.dsave{font-weight:800;color:var(--terra);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.s2,.s3{display:none}dialog[data-stage="2"] .s1,dialog[data-stage="3"] .s1{display:none}dialog[data-stage="2"] .s2{display:block}dialog[data-stage="3"] .s3{display:block}
+.dsteps{display:flex;gap:.3rem;margin-bottom:1rem}.dsteps i{flex:1;height:4px;background:rgba(36,29,21,.15)}
+dialog[data-stage="1"] .dsteps i:nth-child(-n+1),dialog[data-stage="2"] .dsteps i:nth-child(-n+2),dialog[data-stage="3"] .dsteps i{background:var(--terra)}
+.qrbox{width:200px;margin:1rem auto;color:var(--ink);background:#fff;padding:10px;border:2px solid var(--line)}
+.code{text-align:center;font-family:var(--serif);font-weight:700;letter-spacing:.2em;font-size:1.5rem;color:var(--terra)}
+.dl .btn{width:100%;justify-content:center;margin-top:1rem}
+.pay{border:1.5px dashed var(--line);padding:.9rem;font-size:.88rem;margin-top:.8rem}
+@media(max-width:980px){
+ .hero{grid-template-columns:1fr;gap:2.4rem}.cover{max-width:420px}.stamp{right:-6px}
+ .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .sec{grid-template-columns:1fr;gap:.6rem}.sec .no{font-size:3rem}
+ .story{grid-template-columns:1fr 1fr}.story article:nth-child(2){border-right:0}.story article:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .mk,.ai{grid-template-columns:1fr}.map{position:relative;top:0;aspect-ratio:4/3.2}
+ .mast nav{display:none}.imp{grid-template-columns:1fr 1fr}.imp div:nth-child(3n){border-right:1px solid var(--line)}.imp div:nth-child(2n){border-right:0}.imp div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.imp div:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:560px){.story,.imp{grid-template-columns:1fr}.story article{border-right:0!important;border-bottom:1px solid var(--line)}.story article:last-child{border-bottom:0}.imp div{border-right:0!important;border-bottom:1px solid var(--line)!important}.imp div:last-child{border-bottom:0!important}
+ .lot{grid-template-columns:84px minmax(0,1fr);gap:.7rem}.lot .ph{width:84px;min-height:84px}.mast .t span:last-child{display:none}.num{padding:1.3rem 1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-bread" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="#F3E3C3"/><ellipse cx="32" cy="38" rx="23" ry="14" fill="#B8702A"/><ellipse cx="32" cy="35" rx="20" ry="11.5" fill="#E2A24F"/><path d="M19 32l5 8M29 29l5 9M40 29l5 8" stroke="#F8DDA6" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-veg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="#DCF2E3"/><path d="M14 50 40 24l4 4z" fill="#F08A24"/><path d="M40 24c2-8 8-12 12-12-1 6-4 11-8 14zM38 26c-6-3-9-8-9-12 6 1 10 5 11 10z" fill="#2E9E57"/><circle cx="20" cy="26" r="9" fill="#E5493A"/><path d="M16 18c2 2 5 2 8 0-1 3-3 4-4 4s-3-1-4-4z" fill="#2E9E57"/><circle cx="46" cy="46" r="8" fill="#8E5BD6"/></symbol>
+<symbol id="i-dairy" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="#FFF1BE"/><path d="M8 40 40 16l16 10v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#F7C531"/><path d="M8 40 40 16l16 10-32 20z" fill="#FBDD6B"/><circle cx="40" cy="38" r="3.5" fill="#E0A800"/><circle cx="26" cy="44" r="2.5" fill="#E0A800"/><circle cx="48" cy="33" r="2" fill="#E0A800"/></symbol>
+<symbol id="i-protein" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="#FBDFD3"/><path d="M40 40 49 49" stroke="#FFF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="52" r="4" fill="#FFF"/><circle cx="54" cy="48" r="4" fill="#FFF"/><ellipse cx="29" cy="28" rx="17" ry="14" transform="rotate(-35 29 28)" fill="#C8672F"/><ellipse cx="26" cy="25" rx="11" ry="8" transform="rotate(-35 26 25)" fill="#E08A4A"/></symbol>
+<symbol id="i-dough" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="#E9E1FA"/><path d="M8 34h48a24 22 0 0 1-48 0z" fill="#7A57D1"/><path d="M12 34c0-10 9-17 20-17s20 7 20 17z" fill="#FBF3E2"/><path d="M22 26c3-3 8-4 12-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+
+<symbol id="logo" viewBox="0 0 100 100"><path fill="currentColor" d="M52 14.5C57 26.5 56.5 44 46.5 55.5 39.5 63.5 31.5 66.2 26.2 66.8 24.3 74.5 26.8 84 36.2 93 24.5 87.5 19.2 78 20.5 65.5 21.8 53 29 42.5 40.5 33.8 29.5 40 21.5 49.5 16 64.8 10.2 54.5 11.2 40.5 20.8 31.2 29.5 23.2 42.5 22.8 52 14.5Z"/><path class="lg" d="M59.2 25.5C66.2 27 72 30.2 76.4 34.3L81.8 29.2 84.8 50.2 64.2 45.6 69.7 40.5C66.5 37.8 63 36 59.2 34.8Z"/><path class="lg" d="M78.5 57H87.6C88.6 76.5 73.5 95.2 52 95.5 42.5 95.6 34.5 88.8 31.4 78.8 38.5 85 46.2 87.2 53 86.8 68.5 86.2 79.2 73.5 78.5 57Z"/></symbol>
+
+<symbol id="s-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="s-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></g><path d="M14 14h3v3h-3zM19 14h2M14 20h3M20 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19c3-5 6-8 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="17.5" r="2" fill="var(--bg,#fff)"/><circle cx="17" cy="17.5" r="2" fill="var(--bg,#fff)"/></g></symbol>
+<symbol id="s-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></symbol>
+<symbol id="s-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="s-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="s-plate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></g></symbol>
+<symbol id="s-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9 5.5 4h13L20 9a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0zM5 12v8h14v-8"/></g></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="s-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="s-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></g></symbol>
+<symbol id="s-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<header class="mast"><div class="wrap">
+ <div class="t"><span>La Paz · Austin</span><span>Edición de hoy · Excedente fresco, cero pérdida</span><span>Arbiter Hacks V1</span></div>
+ <div class="m"><div class="logo"><svg><use href="#logo"/></svg>WasteNot</div><nav aria-label="Principal"><a href="#mercado">Mercado</a><a href="#historia">Cómo funciona</a><a href="#ia">La IA</a><a href="#impacto">Impacto</a></nav></div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <div class="kick">Reportaje · Red B2B de rescate de comida</div>
+  <h1>Lo que sobra hoy, <i>alimenta</i> mañana.</h1>
+  <p class="lead">Una panadería de Sopocachi hornea de más. A tres cuadras, una cocina comunitaria necesita pan. WasteNot los une con un mapa, un precio justo y un código QR, antes de que el excedente se convierta en basura.</p>
+  <div class="cta"><a class="btn p" href="#mercado">Ver lo disponible <svg class="ic"><use href="#s-arrow"/></svg></a><a class="btn s" href="#historia">Leer cómo funciona</a></div>
+ </div>
+ <figure class="cover"><span class="stamp">−60% hoy</span><svg class="ph"><use href="#i-bread"/></svg><figcaption><span>Marraquetas y pan integral</span><span>Panadería La Espiga</span></figcaption></figure>
+</div>
+<div class="ticker" aria-hidden="true"><div><span><b>RESCATADO</b> 21 kg de comida</span><span>·</span><span><b>EVITADO</b> 21,5 kg de CO₂e</span><span>·</span><span><b>RACIONES</b> 50 equivalentes</span><span>·</span><span><b>ENTREGAS</b> 5 validadas con QR</span><span>·</span><span><b>DONADO</b> 3 kg a Manos Unidas</span><span>·</span><span><b>RESCATADO</b> 21 kg de comida</span><span>·</span><span><b>EVITADO</b> 21,5 kg de CO₂e</span><span>·</span><span><b>RACIONES</b> 50 equivalentes</span><span>·</span><span><b>ENTREGAS</b> 5 validadas con QR</span><span>·</span><span><b>DONADO</b> 3 kg a Manos Unidas</span><span>·</span></div></div>
+<div class="wrap"><div class="nums">
+ <div class="num"><b><span data-to="21">21</span> kg</b><span>Comida rescatada</span></div>
+ <div class="num"><b><span data-to="21.5" data-dec="1">21,5</span></b><span>kg de CO₂e evitado</span></div>
+ <div class="num"><b data-to="50">50</b><span>Raciones equivalentes</span></div>
+ <div class="num"><b><span data-to="100">100</span>%</b><span>Tasa de rescate</span></div>
+</div></div>
+
+<section id="historia"><div class="wrap sec"><div><div class="no">i.</div><div class="lb">Cómo funciona</div></div><div>
+ <h2>De la puerta del horno a la mesa del comedor</h2>
+ <p class="sub">Cuatro gestos, ninguna llamada y ni un papel. Y un lote nunca se vende dos veces.</p>
+ <div class="story">
+  <article><div class="n">1</div><h3>Una foto</h3><p>El vendedor fotografía el excedente. La IA lo reconoce, lee su frescura y sugiere precio.</p></article>
+  <article><div class="n">2</div><h3>Un aviso</h3><p>Las cocinas cercanas reciben el lote con el motivo: distancia, tipo de cocina, lo que suelen comprar.</p></article>
+  <article><div class="n">3</div><h3>Un precio que baja</h3><p>Cambios programados y promociones mientras corre el reloj. Si no se vende, se dona.</p></article>
+  <article><div class="n">4</div><h3>Un código</h3><p>El QR cierra la entrega, anota la temperatura y emite la nota de compra digital.</p></article>
+ </div></div></div></section>
+
+<section id="mercado"><div class="wrap sec"><div><div class="no">ii.</div><div class="lb">Mercado en vivo</div></div><div>
+ <h2>Disponible cerca de tu cocina</h2>
+ <div class="filters" role="group" aria-label="Categoría"><button class="fc on" data-cat="ALL" aria-pressed="true">Todas</button><button class="fc" data-cat="BAKERY" aria-pressed="false">Panadería</button><button class="fc" data-cat="VEGETABLES" aria-pressed="false">Verduras</button><button class="fc" data-cat="PROTEINS" aria-pressed="false">Proteínas</button><button class="fc" data-cat="DAIRY" aria-pressed="false">Lácteos</button><button class="fc" data-cat="PREPARED_BASES" aria-pressed="false">Bases</button></div>
+ <div class="mk"><div><div class="map" id="map">
+<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect class="m-bg" width="800" height="520"/>
+<path class="m-water" d="M-20 430C120 400 200 470 330 450S560 380 640 420 780 520 840 500V560H-20z"/>
+<path class="m-park" d="M520 60l130-20 70 70-40 100-150 10-40-70z"/>
+<path class="m-park" d="M90 330l90-30 50 50-30 70-100 10z"/>
+<g class="m-block"><path d="M0 120H800M0 210H800M0 300H800M0 390H800M110 0V520M230 0V520M350 0V520M470 0V520M590 0V520M710 0V520"/></g>
+<g class="m-road"><path d="M-10 70 810 250"/><path d="M180 -10 420 530"/><path d="M0 330C200 300 400 360 810 310"/><path d="M600 -10C640 140 560 300 640 530"/></g>
+<g class="m-road2"><path d="M-10 190H810M-10 450H810M300 -10V530M520 -10V530"/></g>
+<g class="m-label"><text x="410" y="205" transform="rotate(12 410 205)">Av. 20 de Octubre</text><text x="130" y="326">Sopocachi</text><text x="560" y="130">Plaza Abaroa</text><text x="600" y="490">San Jorge</text><text x="205" y="105" transform="rotate(66 205 105)">Calle Landaeta</text></g>
+</svg>
+<button class="pin pin-me" style="left:26%;top:29%" aria-label="Tu local" tabindex="-1"><i></i></button>
+<button class="pin" data-ids="1,2" style="left:45%;top:60%" aria-label="Panadería La Espiga, 2 lotes"><span>2</span></button>
+<button class="pin" data-ids="3,4,5" style="left:64%;top:36%" aria-label="Restaurante Mesa Andina, 3 lotes"><span>3</span></button>
+<button class="pin pin-don" style="left:80%;top:68%" aria-label="Comedor Manos Unidas, recibe donaciones" tabindex="-1"><span>♥</span></button>
+</div>
+</div><div><div class="count" data-count-lots></div><div class="list" data-list="lot"></div></div></div>
+</div></div></section>
+
+<section id="ia"><div class="wrap sec"><div><div class="no">iii.</div><div class="lb">La IA</div></div><div>
+ <p class="quote">Una foto basta. Dos modelos leen <em>qué es</em> y <em>qué tan fresco se ve</em>, y la última palabra siempre es de quien vende.</p>
+ <div class="ai">
+  <p class="sub">El primer modelo identifica el producto; el segundo clasifica su estado como fresco, madurando o deteriorado. Lo que madura adelanta su urgencia de precio y avisa a los compradores. Si el modelo falla, el lote se publica igual. El bloqueo de fotos en mal estado lo decide el administrador, y empieza apagado.</p>
+  <div class="plate"><svg class="ph"><use href="#i-dairy"/></svg>
+   <table><tr><td>Fresco<div class="bar"><i style="width:22%;background:var(--forest)"></i></div></td><td>22%</td></tr><tr><td>Madurando · «conviene usarlo pronto»<div class="bar"><i style="width:71%;background:var(--amber)"></i></div></td><td>71%</td></tr><tr><td>Deteriorado<div class="bar"><i style="width:7%;background:#b3261e"></i></div></td><td>7%</td></tr></table></div>
+ </div></div></div></section>
+
+<section id="impacto"><div class="wrap sec"><div><div class="no">iv.</div><div class="lb">Impacto</div></div><div>
+ <h2>Los números, con su fuente</h2>
+ <p class="sub">Cada factor de CO₂e y cada ración se calcula con una referencia pública. Es una estimación, y la app lo dice.</p>
+ <div class="imp">
+  <div><small>Ingreso recuperado</small><b>Bs <span data-to="58">58</span></b><p>35% del valor de referencia</p></div>
+  <div><small>Ahorro al comprar</small><b>Bs <span data-to="107">107</span></b><p>65% del valor de referencia</p></div>
+  <div><small>Entregas</small><b data-to="5">5</b><p>validadas con QR</p></div>
+  <div><small>Tiempo hasta la reserva</small><b>3 h 00</b><p>promedio desde que se publica</p></div>
+  <div><small>Vendida</small><b>18 kg</b><p>a cocinas cercanas</p></div>
+  <div><small>Donada</small><b>3 kg</b><p>a comedores verificados</p></div>
+ </div>
+ <div class="don"><div><h3>Lo que no se vende, se regala.</h3><p>Antes de ser basura, el lote pasa gratis a un comedor comunitario verificado.</p></div><a class="btn" style="background:#fff;border-color:#fff;color:var(--violet)" href="#mercado">Ver comedores</a></div>
+ <p class="sub" style="font-size:.8rem;margin-top:1rem">Cifras de la demostración del repositorio.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span class="serif">WasteNot</span><span>Next.js · PostgreSQL · Redis · ONNX · Tema: Rethinking Waste</span></div></footer>
+
+<dialog id="dlg"><div class="dl"><button class="x" data-close aria-label="Cerrar">×</button><div class="dsteps"><i></i><i></i><i></i></div>
+ <h3 id="dlgTitle"></h3><small id="dlgSeller" style="color:var(--mute);font-style:italic"></small>
+ <div class="s1"><div class="pr2"><span id="dlgPrice"></span><s id="dlgOld"></s></div><div class="dsave" id="dlgSave"></div><p style="font-size:.85rem;color:var(--mute);margin-top:.4rem" id="dlgKg"></p><button class="btn p" data-go="2">Reservar este lote</button></div>
+ <div class="s2"><div class="pay">Pago fuera de la app: transferencia — Banco Demo, cuenta 000-000000 (ficticia). Sube el comprobante y el vendedor lo confirma.</div><button class="btn p" data-go="3">Subir comprobante</button></div>
+ <div class="s3"><div class="qrbox" id="dlgQR"></div><div class="code" id="dlgCode"></div><p style="text-align:center;font-size:.85rem;color:var(--mute)">Muestra este QR al recibir el lote.</p><button class="btn s" data-close>Cerrar</button></div>
+</div></dialog>
+<script>
+const LOTS=[
+{id:1,t:'Marraquetas y pan integral',s:'Panadería La Espiga',d:.4,c:'BAKERY',k:6,p:24,r:60,m:92,f:'FRESH',del:1,ic:'bread',pf:[93,6,1]},
+{id:2,t:'Masa madre para pizza',s:'Panadería La Espiga',d:.4,c:'PREPARED_BASES',k:4,p:40,r:80,m:300,f:'FRESH',del:1,ic:'dough',pf:[90,8,2]},
+{id:3,t:'Mix de verduras picadas',s:'Restaurante Mesa Andina',d:.9,c:'VEGETABLES',k:8,p:35,r:70,m:180,f:'FRESH',del:0,ic:'veg',pf:[88,10,2]},
+{id:4,t:'Pollo deshuesado porcionado',s:'Restaurante Mesa Andina',d:.9,c:'PROTEINS',k:5,p:75,r:150,m:240,f:'FRESH',del:0,ic:'protein',pf:[91,7,2]},
+{id:5,t:'Queso fresco en bloques',s:'Restaurante Mesa Andina',d:.9,c:'DAIRY',k:3,p:45,r:90,m:64,f:'AGING',del:0,ic:'dairy',pf:[22,71,7]}];
+const CAT={ALL:'Todas',BAKERY:'Panadería',VEGETABLES:'Verduras',PROTEINS:'Proteínas',DAIRY:'Lácteos',PREPARED_BASES:'Bases'};
+const FR={FRESH:'Fresco',AGING:'Madurando',SPOILED:'Deteriorado'};
+const bs=n=>'Bs '+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const off=l=>Math.round((1-l.p/l.r)*100);
+const dist=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
+const lt=m=>{m=Math.max(0,m);const h=Math.floor(m/60),mm=Math.floor(m%60);return h?h+' h '+String(mm).padStart(2,'0')+' min':mm+' min'};
+const T0=Date.now();
+const left=m=>lt(+m-(Date.now()-T0)/60000);
+const ico=(id,c='')=>'<svg class="ic '+c+'" aria-hidden="true"><use href="#s-'+id+'"/></svg>';
+const ph=(l,c='ph')=>'<svg class="'+c+'" aria-hidden="true"><use href="#i-'+l.ic+'"/></svg>';
+const st={cat:'ALL',hl:null,q:''};
+window.TPL=window.TPL||{};
+function render(){
+  document.querySelectorAll('[data-list]').forEach(el=>{
+    const f=TPL[el.dataset.list];if(!f)return;
+    let ls=LOTS.filter(l=>st.cat==='ALL'||l.c===st.cat);
+    const n=document.querySelectorAll('[data-count-lots]');
+    n.forEach(x=>x.textContent=ls.length+(ls.length===1?' lote disponible':' lotes disponibles'));
+    el.innerHTML=ls.length?ls.map(f).join(''):'<p class="empty">No hay lotes con este filtro. Aquí aparecerán solos cuando alguien publique cerca.</p>';
+  });
+  paint();tick();
+}
+function paint(){
+  document.querySelectorAll('[data-id]').forEach(e=>e.classList.toggle('hl',!!st.hl&&st.hl.includes(+e.dataset.id)));
+  document.querySelectorAll('.pin[data-ids]').forEach(p=>p.classList.toggle('on',!!st.hl&&p.dataset.ids===st.hl.join(',')));
+}
+function tick(){document.querySelectorAll('[data-m]').forEach(e=>{const m=+e.dataset.m-(Date.now()-T0)/60000;e.textContent=lt(m);e.classList.toggle('urgent',m<90)})}
+function qr(seed){
+  let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;
+  const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,N=25;let o='';
+  const fin=(x,y)=>{o+='<rect x="'+x+'" y="'+y+'" width="7" height="7"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="var(--qr-bg,#fff)"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>'};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;
+    if(r()>.52)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+  fin(0,0);fin(18,0);fin(0,18);
+  return '<svg viewBox="-1 -1 27 27" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="Código QR del vale de entrega">'+o+'</svg>';
+}
+function openReserve(id){
+  const l=LOTS.find(x=>x.id===id),d=document.getElementById('dlg');if(!l||!d)return;
+  const code='WN-'+(l.id*7919+46656+4242).toString(36).toUpperCase().slice(0,4);
+  const set=(k,v)=>{const e=document.getElementById(k);if(e)e.innerHTML=v};
+  set('dlgTitle',l.t);set('dlgSeller',l.s+' · '+dist(l.d));set('dlgPrice',bs(l.p));set('dlgOld',bs(l.r));
+  set('dlgSave','Ahorras '+bs(l.r-l.p)+' ('+off(l)+'%)');set('dlgCode',code);set('dlgQR',qr(code+l.t));
+  set('dlgKg',l.k+' kg · '+Math.round(l.k*1.02*10)/10+' kg CO₂e evitados');
+  d.dataset.stage='1';
+  typeof d.showModal==='function'?d.showModal():d.setAttribute('open','');
+}
+function step(n){const d=document.getElementById('dlg');if(d)d.dataset.stage=n}
+function counters(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=performance.now(),D=1400;
+    const f=n=>{const p=Math.min(1,(n-t0)/D),v=to*(1-Math.pow(1-p,3));el.textContent=v.toLocaleString('es-BO',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f)}),{threshold:.4});
+  document.querySelectorAll('[data-to]').forEach(e=>io.observe(e));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cat]');
+  if(b){st.cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>{const on=x.dataset.cat===st.cat;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});render();return}
+  const r=e.target.closest('[data-reserve]');if(r){e.preventDefault();openReserve(+r.dataset.reserve);return}
+  const p=e.target.closest('.pin[data-ids]');
+  if(p){const ids=p.dataset.ids.split(',').map(Number);st.hl=st.hl&&st.hl.join()===ids.join()?null:ids;paint();
+    const t=document.querySelector('[data-list] [data-id].hl');if(t&&innerWidth<900)t.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(e.target.closest('[data-close]')){const d=document.getElementById('dlg');d.close?d.close():d.removeAttribute('open');return}
+  const s=e.target.closest('[data-go]');if(s){step(s.dataset.go)}
+});
+document.addEventListener('DOMContentLoaded',()=>{render();counters();setInterval(tick,1000)});
+
+TPL.lot=l=>`<article class="lot" data-id="${l.id}">${ph(l)}<div><h3>${l.t}</h3><div class="by">${l.s} · a ${dist(l.d)} · ${l.k} kg${l.del?' · con envío':''}</div>
+<div class="row2"><div class="f"><span class="pr">${bs(l.p)}<s>${bs(l.r)}</s></span></div><span class="tm">${ico('clock')} <span data-m="${l.m}">${lt(l.m)}</span></span></div>
+<div class="row2" style="margin-top:.6rem"><span><span class="tg ${l.f.toLowerCase()}">${FR[l.f]}</span><span class="tg">−${off(l)}%</span></span><button class="go" data-reserve="${l.id}">Reservar</button></div></div></article>`;
+</script>
+</body></html>

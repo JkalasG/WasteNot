@@ -16,7 +16,9 @@
     "reservations": "Reservas",
     "notifications": "Avisos",
     "unread": "{count, plural, =0 {Avisos} one {Avisos: # sin leer} other {Avisos: # sin leer}}",
-    "admin": "Admin"
+    "admin": "Admin",
+    "home": "Inicio",
+    "model": "Modelo IA"
   },
   "home": {
     "tagline": "Excedente fresco, cero pérdida.",
@@ -28,7 +30,16 @@
     "impactTitle": "Impacto",
     "impactText": "Alimentos rescatados y emisiones evitadas.",
     "adminTitle": "Administración",
-    "adminText": "Revisa y aprueba los comercios nuevos."
+    "adminText": "Revisa y aprueba los comercios nuevos.",
+    "kicker": "Red B2B contra el desperdicio",
+    "start": "Entrar a la demo",
+    "liveTitle": "Lo que ya se rescató",
+    "rescued": "Comida rescatada",
+    "co2": "CO₂e evitado",
+    "meals": "Raciones equivalentes",
+    "exchanges": "Entregas",
+    "modelTitle": "Cómo se probó el modelo de IA",
+    "modelText": "Resultados, fotos de prueba y límites conocidos."
   },
   "notFound": {
     "title": "No encontramos esta página",
@@ -151,7 +162,8 @@
     "signIn": "Ingresar",
     "demoTitle": "Cuentas de demo",
     "demoText": "Entra con un toque. Son comercios ficticios.",
-    "register": "¿Tu comercio no está? Regístralo"
+    "register": "¿Tu comercio no está? Regístralo",
+    "prefilled": "Los datos de la demo ya están escritos: pulsa «Iniciar sesión»."
   },
   "panel": {
     "verified": "Verificado",
@@ -285,7 +297,13 @@
     "delivery": "Este lote admite envío",
     "donation": "Si no se vende, se puede donar",
     "publish": "Publicar lote",
-    "publishing": "Publicando…"
+    "publishing": "Publicando…",
+    "myLots": "Mis lotes",
+    "photoUpload": "Subir una imagen",
+    "photoReplace": "Cambiar imagen",
+    "photoCamera": "Usar la cámara",
+    "photoDrop": "También puedes arrastrar una imagen hasta aquí.",
+    "photoNotImage": "Ese archivo no es una imagen. Elige una foto JPG, PNG o WebP."
   },
   "myLots": {
     "title": "Mis lotes",
@@ -351,7 +369,14 @@
     "pickupOnly": "Solo recojo en el local",
     "directions": "Cómo llegar",
     "held": "Reservando…",
-    "heldByYou": "La estás reservando"
+    "heldByYou": "La estás reservando",
+    "sortNearest": "Más cercano",
+    "sortUrgent": "Más urgente",
+    "sortLabel": "Ordenar por",
+    "viewLabel": "Vista",
+    "mostUrgent": "Más urgente",
+    "selected": "Seleccionado",
+    "zoomHint": "Usa Ctrl + rueda para hacer zoom en el mapa"
   },
   "common": {
     "no": "No"
@@ -729,6 +754,355 @@
     "manual": "La cantidad, los precios, los alérgenos y las horas no se ven en una foto: complétalos tú.",
     "packaged": "Parece un envasado: la frescura no se juzga, manda la fecha de vencimiento.",
     "notFood": "No parece un alimento: la frescura no se juzga.",
-    "time": "Analizado en {seconds} s por los modelos de la app."
+    "time": "Analizado en {seconds} s por los modelos de la app.",
+    "rejected": "Foto rechazada: no se podría publicar",
+    "wouldReject": "Hoy se publicaría, pero con el bloqueo encendido se rechazaría",
+    "ok": "Foto aceptada: se publicaría tal cual",
+    "okPackaged": "Foto aceptada como envasado: manda la fecha de vencimiento",
+    "okUrgent": "Además, se ve poco fresco: el precio bajaría antes (+{levels} nivel).",
+    "autoTag": "Autollenado",
+    "sampleTag": "Dato de ejemplo",
+    "sampleFilled": "Con la foto de muestra también se cargaron un nombre, una cantidad y precios de ejemplo para probar el flujo completo."
+  },
+  "shell": {
+    "pitchTitle": "Tu mercado de excedentes,",
+    "pitchAccent": "en el bolsillo.",
+    "pitchText": "Pensada para quien está en la cocina con las manos ocupadas: un mapa, un toque para reservar y un QR para recibir.",
+    "stepLogin": {
+      "title": "Entra con un toque",
+      "text": "Los datos de la demo ya están escritos"
+    },
+    "stepMarket": {
+      "title": "Encuentra un lote",
+      "text": "Mapa y lista en vivo"
+    },
+    "stepPublish": {
+      "title": "Publica con una foto",
+      "text": "La IA lee qué es y qué tan fresco se ve"
+    },
+    "stepModel": {
+      "title": "Mira cómo se probó el modelo",
+      "text": "Resultados y fotos de prueba"
+    },
+    "featuresTitle": "Hecha para el celular",
+    "featPush": {
+      "title": "Avisos con la app cerrada",
+      "text": "Web push cuando aparece un lote que te conviene, con el motivo."
+    },
+    "featQr": {
+      "title": "La cámara lee el QR",
+      "text": "El vendedor escanea el vale del comprador sin salir de la app."
+    },
+    "featAi": {
+      "title": "Una foto basta",
+      "text": "Dos modelos ONNX leen qué es y qué tan fresco se ve, en tu propio servidor."
+    },
+    "featLock": {
+      "title": "Un lote, un comprador",
+      "text": "Se retiene mientras alguien confirma, así no se vende dos veces."
+    }
+  },
+  "ia": {
+    "kicker": "Modelo de IA",
+    "title": "Qué mide el modelo y qué tan bien lo hace",
+    "subtitle": "Cada foto de un lote pasa por dos modelos ONNX que corren en el propio servidor. Aquí está todo lo que medimos, incluidas las fallas.",
+    "stats": {
+      "photos": "fotos probadas",
+      "inferences": "lecturas",
+      "median": "por foto (mediana)"
+    },
+    "jump": "Secciones de esta pantalla",
+    "anchors": {
+      "lab": "Probar fotos",
+      "summary": "Resumen",
+      "details": "Detalle"
+    },
+    "pipelineTitle": "Cómo funciona",
+    "pipeline": {
+      "gate": {
+        "title": "El portero: ¿qué es?",
+        "text": "Dice si la foto muestra fruta o verdura, carne o pescado, pan, un envase o algo que no es comida."
+      },
+      "freshness": {
+        "title": "Frescura: ¿qué tan fresco se ve?",
+        "text": "Solo para comida abierta: fresco, madurando o deteriorado, con su porcentaje. Si un modelo falla, el lote se publica igual."
+      }
+    },
+    "lab": {
+      "title": "Laboratorio de fotos",
+      "intro": "Trece fotos reales para probar. Descárgalas y súbelas al publicar un lote, o míralas aquí con lo que respondió el modelo al leerlas.",
+      "honest": "Las respuestas son lo que midió este mismo modelo sobre estas fotos, no lo que debería decir. Las dos marcadas como falla conocida muestran sus límites.",
+      "knownMiss": "Falla conocida",
+      "whatIs": "¿Qué es?",
+      "howFresh": "¿Qué tan fresco?",
+      "notJudged": "no se juzga",
+      "appResult": "Resultado en la app con los bloqueos activados",
+      "download": "Descargar",
+      "testTitle": "Prueba una imagen"
+    },
+    "picker": {
+      "title": "Probar con una foto de muestra",
+      "hint": "Toca una para cargarla como si la hubieras tomado."
+    },
+    "kinds": {
+      "fresh": "Fresco",
+      "mid": "Medio podrido",
+      "spoiled": "Podrido",
+      "notFood": "No es comida",
+      "packaged": "Envasado"
+    },
+    "gate": {
+      "PRODUCE": "Fruta o verdura",
+      "PROTEIN": "Carne o pescado",
+      "BAKERY": "Pan",
+      "PACKAGED": "Envasado",
+      "NOT_FOOD": "No es comida"
+    },
+    "freshness": {
+      "FRESH": "Fresco",
+      "AGING": "Madurando",
+      "SPOILED": "Deteriorado"
+    },
+    "verdict": {
+      "published": "Se publica",
+      "advanced": "Se publica con el precio adelantado",
+      "blocked": "Se bloquea: parece deteriorado",
+      "rejected": "Se rechaza: no parece comida",
+      "packaged": "Va como envasado: no se juzga por el aspecto"
+    },
+    "samples": {
+      "fresh-produce": {
+        "title": "Verduras frescas",
+        "note": "Tomates, pepinos y berenjenas recién cosechados. El caso fácil: el modelo lo reconoce y lo ve fresco."
+      },
+      "fresh-bread": {
+        "title": "Pan fresco",
+        "note": "Ciabatta recién hecha. Se identifica como pan y se publica sin problema."
+      },
+      "fresh-meat": {
+        "title": "Carne cruda fresca",
+        "note": "Cortes de cerdo en un puesto. Reconocida como carne o pescado y vista como fresca."
+      },
+      "ripe-bananas": {
+        "title": "Bananas muy maduras",
+        "note": "Con manchas oscuras: el caso del medio. El modelo no tiene una respuesta limpia y la ve más deteriorada que fresca, aunque por debajo del umbral de bloqueo."
+      },
+      "stale-bread": {
+        "title": "Pan duro de varios días",
+        "note": "A ojo es un producto viejo, pero el modelo lo da por fresco. Muestra el límite de juzgar solo con una foto."
+      },
+      "moldy-clementine": {
+        "title": "Clementina con moho",
+        "note": "Podrida a la vista. El modelo la ve deteriorada con casi total seguridad y se bloquea."
+      },
+      "rotten-tomato": {
+        "title": "Tomate podrido",
+        "note": "Tirado en el suelo. Se detecta como deteriorado y se bloquea."
+      },
+      "moldy-bread": {
+        "title": "Pan con moho",
+        "note": "Moho a la vista. Se reconoce como pan, deteriorado, y se bloquea."
+      },
+      "dog": {
+        "title": "Un perro",
+        "note": "No es comida. Se rechaza si el administrador activa el filtro de «no comida»."
+      },
+      "laptop": {
+        "title": "Una computadora portátil",
+        "note": "No es comida. Se rechaza con el filtro activado."
+      },
+      "bicycle": {
+        "title": "Una bicicleta",
+        "note": "No es comida. Se rechaza con el filtro activado."
+      },
+      "building": {
+        "title": "Un edificio",
+        "note": "No es comida. Se rechaza con el filtro activado."
+      },
+      "can": {
+        "title": "Una lata cerrada",
+        "note": "Debería ir por la vía de «envasado», que se juzga por la fecha y no por el aspecto. El modelo la toma por no comida: es una falla documentada con latas y envases."
+      }
+    },
+    "summary": {
+      "title": "Resumen",
+      "verdict": "La versión 2 es claramente mejor que la 1 y debe quedarse. Los bloqueos automáticos, en cambio, todavía no están listos para fotos distintas de las de entrenamiento."
+    },
+    "settings": {
+      "urgency": {
+        "name": "Adelantar la urgencia",
+        "advice": "Se puede activar",
+        "why": "Si se equivoca, no impide publicar."
+      },
+      "blockSpoiled": {
+        "name": "Bloquear fotos en mal estado",
+        "advice": "Apagado por ahora",
+        "why": "En fruta y verdura no usada bloquea por error un 7 % de lo fresco y solo bloquea el 58 % de lo podrido. Probar antes con fotos reales."
+      },
+      "blockNotFood": {
+        "name": "Rechazar fotos que no son comida",
+        "advice": "Dejar apagado",
+        "why": "Rechazaría buena parte de las latas, envases y carnes crudas de internet."
+      }
+    },
+    "improved": {
+      "title": "Lo que mejoró",
+      "items": [
+        "Pescado fresco bloqueado por error: de 73,5 % con la versión 1 a 0,0 % con la 2 (fotos apartadas).",
+        "Pan fresco bloqueado por error: de 35,8 % a 0,0 %.",
+        "Pollo podrido detectado: de 7,7 % a 84,6 %."
+      ]
+    },
+    "fails": {
+      "title": "Lo que falla",
+      "items": [
+        "Envasados. El portero reconoce el 100 % de los envases de su conjunto de origen y ninguno de los 51 de internet (latas y cajas): aprendió el estilo de fotos de una sola fuente, no lo que es un envase.",
+        "Comida rechazada como «no comida» en fotos de internet: carne, pollo y pescado crudos 34 %, fruta y verdura fresca 18 %, pan 9 %.",
+        "Platos preparados, que nunca vio: 17 % rechazados como «no comida» y 17 % bloqueados como podridos.",
+        "Podrido que se escapa: con fotos nuevas se publica entre un 30 % y un 72 %, según el conjunto."
+      ],
+      "note": "Exigir más seguridad al portero no lo arregla: al 95 % seguiría rechazando el 38 % de las latas y el 23 % de la carne cruda, y detectaría menos cosas que no son comida (80 % en vez de 96 %)."
+    },
+    "next": {
+      "title": "Qué haría después",
+      "items": [
+        "Reunir fotos variadas de latas y cajas, de varias fuentes, y volver a entrenar el portero.",
+        "Añadir al entrenamiento fotos de puestos de mercado, vitrinas de carnicería y platos preparados.",
+        "Limitar el bloqueo por podrido a las categorías que el modelo conoce (verduras, proteínas y panadería).",
+        "Probar con fotos tomadas con celular en comercios reales antes de activar cualquier bloqueo."
+      ]
+    },
+    "details": {
+      "title": "Detalle de las pruebas",
+      "sourcesTitle": "De dónde salen las fotos",
+      "freshnessTitle": "Frescura: versión 1 frente a versión 2",
+      "freshnessText": "Bloqueo al 90 % de seguridad. «Podrido bloqueado» y «fresco bloqueado» miden solo el modelo de frescura, sin el portero.",
+      "v1v2": "En cada celda, primero la versión 1 y después la versión 2.",
+      "gateTitle": "El portero y la app completa",
+      "flowTitle": "Qué pasa con cada foto en la app",
+      "flowText": "Con los dos bloqueos activados. «Sin revisar» significa que el portero la tomó por un envase y no se miró la frescura.",
+      "thresholdTitle": "Umbral de bloqueo",
+      "thresholdText": "Sobre {photos} fotos frescas y podridas (apartadas y de la carpeta de fruta y verdura).",
+      "webTitle": "Fotos de internet",
+      "webText": "380 fotos de Wikimedia Commons que no vienen de ningún conjunto de entrenamiento: la prueba más parecida a lo que subirá alguien. Se revisaron a ojo y se quitaron 401 que no correspondían a su grupo (dibujos, platos cocinados, mapas, etc.).",
+      "failuresTitle": "Ejemplos de fallos"
+    },
+    "cols": {
+      "set": "Conjunto",
+      "photos": "Fotos",
+      "independence": "Qué tan independiente es",
+      "product": "Producto",
+      "accuracy": "Acierto (v1 → v2)",
+      "spoiledBlocked": "Podrido bloqueado (v1 → v2)",
+      "freshBlocked": "Fresco bloqueado (v1 → v2)",
+      "realClass": "Clase real",
+      "rightClass": "Acierta la clase",
+      "rejected": "Rechazada como no comida",
+      "treatedPackaged": "Tratada como envasado",
+      "kind": "Tipo",
+      "published": "Se publica",
+      "blocked": "Bloqueada por podrida",
+      "unchecked": "Sin revisar (envasado)",
+      "rejectedNotFood": "Rechazada: no comida",
+      "threshold": "Umbral",
+      "spoiledBlocked1": "Podrido bloqueado",
+      "freshBlocked1": "Fresco bloqueado",
+      "group": "Grupo",
+      "correct": "Lo correcto",
+      "accuracy1": "Acierto",
+      "packaged": "Envasado",
+      "notFood": "No comida"
+    },
+    "sources": {
+      "heldFresh": {
+        "name": "Apartadas de frescura",
+        "how": "No se usaron para entrenar; se parecen a las de entrenamiento"
+      },
+      "heldGate": {
+        "name": "Apartadas del portero",
+        "how": "Igual que arriba"
+      },
+      "blind": {
+        "name": "Prueba ciega",
+        "how": "Productos que ningún modelo vio"
+      },
+      "fruitVeg": {
+        "name": "Fruta y verdura (carpeta aparte)",
+        "how": "No usadas; mismas fuentes públicas, puede haber fotos casi iguales"
+      },
+      "newProducts": {
+        "name": "Productos nuevos",
+        "how": "Okra, melón amargo y capsicum"
+      },
+      "dishes": {
+        "name": "Platos preparados (Food-5K)",
+        "how": "Nunca vistos"
+      },
+      "web": {
+        "name": "Internet (Wikimedia Commons)",
+        "how": "Totalmente ajenas"
+      }
+    },
+    "products": {
+      "fruit": "Fruta",
+      "vegetable": "Verdura",
+      "meat": "Carne",
+      "chicken": "Pollo",
+      "fish": "Pescado",
+      "bread": "Pan",
+      "fruitVegBig": "Fruta y verdura (carpeta aparte)",
+      "newProducts": "Productos nuevos"
+    },
+    "flowSets": {
+      "held": "Fotos apartadas",
+      "fruitVeg": "Fruta y verdura (carpeta aparte)",
+      "newProducts": "Productos nuevos",
+      "dishes": "Platos preparados (nunca vistos)"
+    },
+    "flowKinds": {
+      "fresh": "fresco",
+      "spoiled": "podrido",
+      "food": "comida"
+    },
+    "webGroups": {
+      "freshProduce": "Fruta y verdura fresca",
+      "freshBread": "Pan fresco",
+      "rawMeat": "Carne, pollo y pescado crudos",
+      "spoiledProduce": "Fruta y verdura podrida",
+      "moldyBread": "Pan con moho",
+      "cans": "Latas",
+      "boxes": "Cajas y envases",
+      "notFood": "Cosas que no son comida"
+    },
+    "webExpected": {
+      "publish": "se publica",
+      "block": "se bloquea",
+      "skip": "no se rechaza y no se juzga",
+      "reject": "se rechaza"
+    },
+    "figures": {
+      "freshBlocked": "Gráfico: comida fresca bloqueada por error, versión 1 y 2",
+      "spoiledBlocked": "Gráfico: comida podrida bloqueada, versión 1 y 2",
+      "freshnessMatrix": "Matriz de confusión de frescura, versión 2",
+      "gateMatrix": "Matriz de confusión del portero",
+      "threshold": "Gráfico: efecto del umbral de bloqueo",
+      "web": "Gráfico: acierto en fotos de internet",
+      "failures": "Ejemplos de fotos de internet que el modelo falla"
+    },
+    "limits": {
+      "title": "Límites de estas pruebas",
+      "items": [
+        "Las fotos apartadas y las de la carpeta de fruta y verdura vienen de las mismas fuentes que el entrenamiento, así que dan cifras optimistas.",
+        "Las etiquetas de internet salen de la búsqueda y de una revisión a ojo, no de un especialista.",
+        "Que una foto «parezca fresca» no garantiza que el alimento sea seguro: la app no reemplaza la revisión ni la fecha de vencimiento.",
+        "No hay pruebas con fotos tomadas en comercios reales con celular."
+      ]
+    },
+    "toImpact": "Ver el impacto de la red"
+  },
+  "view": {
+    "label": "Vista de la pantalla",
+    "web": "Modo web",
+    "phone": "Modo celular"
   }
 }

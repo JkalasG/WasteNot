@@ -1,0 +1,237 @@
+{
+ "lab": [
+  {
+   "file": "01-verduras-frescas.jpg",
+   "title": "Harvested_vegetables(Tomatoes,_Cucumbers_and_Aubergine)_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harvested_vegetables(Tomatoes,_Cucumbers_and_Aubergine)_2.jpg",
+   "author": "Pascal Kings",
+   "license": "CC BY 4.0"
+  },
+  {
+   "file": "02-pan-fresco.jpg",
+   "title": "Ciabatta_klasická_nebo_s_olivou_05.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ciabatta_klasick%C3%A1_nebo_s_olivou_05.jpg",
+   "author": "Pohled 111",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "03-carne-fresca.jpg",
+   "title": "HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_011.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_011.jpg",
+   "author": "Presixlla MOON",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "04-bananas-muy-maduras.jpg",
+   "title": "Overripe lacatan bananas.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Overripe_lacatan_bananas.jpg",
+   "author": "Obsidi♠nSoul",
+   "license": "Public domain"
+  },
+  {
+   "file": "05-pan-duro.jpg",
+   "title": "Stale bread.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stale_bread.jpg",
+   "author": "How can I recycle this",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "06-clementina-con-moho.jpg",
+   "title": "Moldy_clementine_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moldy_clementine_2.jpg",
+   "author": "Sebleouf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "07-tomate-podrido.jpg",
+   "title": "Old_spoiled_tomato_on_the_ground.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_spoiled_tomato_on_the_ground.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "08-pan-con-moho.jpg",
+   "title": "Dornbirn-Bread_mold-05ASD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dornbirn-Bread_mold-05ASD.jpg",
+   "author": "Asurnipal",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "09-perro.jpg",
+   "title": "A lovely dog sitting on floor.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_lovely_dog_sitting_on_floor.jpg",
+   "author": "Hamoma30",
+   "license": "CC0"
+  },
+  {
+   "file": "10-portatil.jpg",
+   "title": "Laptop on a neat desk (Unsplash).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_(Unsplash).jpg",
+   "author": "Norbert Levajsics levajsics",
+   "license": "CC0"
+  },
+  {
+   "file": "11-bicicleta.jpg",
+   "title": "2022.10.04 A bicycle with a child seat parked next to the shopping center in Tomaszów Mazowiecki, in October 2022.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022.10.04_A_bicycle_with_a_child_seat_parked_next_to_the_shopping_center_in_Tomasz%C3%B3w_Mazowiecki,_in_October_2022.jpg",
+   "author": "WrS.tm.pl",
+   "license": "Public domain"
+  },
+  {
+   "file": "12-edificio.jpg",
+   "title": "Facade of the Conjunto Nacional cropped version.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Conjunto_Nacional_cropped_version.jpg",
+   "author": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0"
+  },
+  {
+   "file": "13-lata.jpg",
+   "title": "Can_Tomatoes,_Sardine_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Can_Tomatoes,_Sardine_03.jpg",
+   "author": "Anamaalin",
+   "license": "CC0"
+  }
+ ],
+ "seed": [
+  {
+   "file": "bakery-1.jpg",
+   "title": "Ciabatta_klasická_nebo_s_olivou_05.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ciabatta_klasick%C3%A1_nebo_s_olivou_05.jpg",
+   "author": "Pohled 111",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "bakery-2.jpg",
+   "title": "Home_made_sour_dough_bread.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg",
+   "author": "Tomascastelazo",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "bakery-3.jpg",
+   "title": "Baguette_and_Ciabatta_(4202803060).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baguette_and_Ciabatta_(4202803060).jpg",
+   "author": "Arnold Gatilao from Oakland, CA, USA",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "bakery-4.jpg",
+   "title": "Baguettes_-_stonesoup.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg",
+   "author": "jules / stonesoup",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "bakery-5.jpg",
+   "title": "MALTESE BREAD (2977855466).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MALTESE_BREAD_(2977855466).jpg",
+   "author": "KNOW MALTA by Peter Grima",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "file": "vegetables-1.jpg",
+   "title": "Harvested_vegetables(Tomatoes,_Cucumbers_and_Aubergine)_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harvested_vegetables(Tomatoes,_Cucumbers_and_Aubergine)_2.jpg",
+   "author": "Pascal Kings",
+   "license": "CC BY 4.0"
+  },
+  {
+   "file": "vegetables-2.jpg",
+   "title": "Carrot_vegetables,_April_2023.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrot_vegetables,_April_2023.jpg",
+   "author": "Grace789",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "vegetables-3.jpg",
+   "title": "Chopped Vegetables.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chopped_Vegetables.jpg",
+   "author": "Paul The Writer",
+   "license": "CC0"
+  },
+  {
+   "file": "vegetables-4.jpg",
+   "title": "Fresh Vegetables display in Iloilo Terminal Public Market 08.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Vegetables_display_in_Iloilo_Terminal_Public_Market_08.jpg",
+   "author": "OnlyJanz",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "vegetables-5.jpg",
+   "title": "Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_01.jpg",
+   "author": "Friday musa",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "proteins-1.jpg",
+   "title": "HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_011.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_011.jpg",
+   "author": "Presixlla MOON",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "proteins-2.jpg",
+   "title": "HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_food_ingredient_red_meat_frozen_pork_chop_raw_butt_steak_October_2021_SS2_018.jpg",
+   "author": "Presixlla MOON",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "proteins-3.jpg",
+   "title": "Fish_for_sale.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fish_for_sale.jpg",
+   "author": "Uptoblue",
+   "license": "Copyrighted free use-link"
+  },
+  {
+   "file": "dairy-1.jpg",
+   "title": "Cheese stall Bury Market.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cheese_stall_Bury_Market.jpg",
+   "author": "Rathfelder",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "file": "dairy-2.jpg",
+   "title": "Cheese stall at Barcelona market (2925478944).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cheese_stall_at_Barcelona_market_(2925478944).jpg",
+   "author": "Andy Mitchell from Glasgow, UK",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "file": "dairy-3.jpg",
+   "title": "Jedburgh Easter Market 2022 cheese stall and stallholder.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jedburgh_Easter_Market_2022_cheese_stall_and_stallholder.jpg",
+   "author": "Victuallers",
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "file": "prepared_bases-1.jpg",
+   "title": "Rolled dough (5958959191).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rolled_dough_(5958959191).jpg",
+   "author": "Jeremy Keith from Brighton &amp; Hove, United Kingdom",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "prepared_bases-2.jpg",
+   "title": "Making a better homemade pasta - 16670047286.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_a_better_homemade_pasta_-_16670047286.jpg",
+   "author": "Joy",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "prepared_bases-3.jpg",
+   "title": "Cooking a vibrant tomato sauce in a large pot.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooking_a_vibrant_tomato_sauce_in_a_large_pot.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0"
+  },
+  {
+   "file": "prepared_bases-4.jpg",
+   "title": "Simple vegetable soup 2009.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg",
+   "author": "Scott Teresi",
+   "license": "CC BY-SA 2.0"
+  }
+ ]
+}

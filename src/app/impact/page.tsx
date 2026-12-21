@@ -74,14 +74,24 @@ async function Figures({ scope, units, country }: { scope: Scope; units: UnitSys
 
   return (
     <div className="space-y-3">
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {tiles.map((tile) => (
-          <div key={tile.key} data-figure={tile.key} className="card">
-            <dt className="text-sm font-semibold">{tile.label}</dt>
-            <dd className="text-2xl font-bold tabular-nums text-forest">{tile.value}</dd>
-            {tile.hint && <dd className="text-xs">{tile.hint}</dd>}
-          </div>
-        ))}
+      <dl className="impact-tiles grid grid-cols-2 gap-3">
+        {tiles.map((tile, index) => {
+          const hero = index === 0;
+          const alone = index === tiles.length - 1 && index % 2 === 1;
+          return (
+            <div
+              key={tile.key}
+              data-figure={tile.key}
+              className={`card ${hero ? "col-span-2 !border-0 !bg-forest text-white" : alone ? "col-span-2" : ""}`}
+            >
+              <dt className={`text-sm font-bold ${hero ? "text-[#9fd3b5]" : "text-slate-500"}`}>{tile.label}</dt>
+              <dd className={`font-extrabold tracking-tight tabular-nums ${hero ? "text-4xl" : "text-2xl text-forest"}`}>
+                {tile.value}
+              </dd>
+              {tile.hint && <dd className={`text-xs ${hero ? "text-[#c6dccf]" : "text-slate-500"}`}>{tile.hint}</dd>}
+            </div>
+          );
+        })}
       </dl>
       {summary.money.map((money) => (
         <dl key={money.currency} data-figure={`money-${money.currency}`} className="card grid grid-cols-2 gap-3">
@@ -117,7 +127,7 @@ export default async function ImpactPage() {
   const month = toZonedInput(new Date(), business?.timezone ?? "UTC").slice(0, 7);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="space-y-6">
       {business && <LiveImpact />}
       <h1 className="text-2xl font-bold text-forest">{t("impactPage.title")}</h1>
 

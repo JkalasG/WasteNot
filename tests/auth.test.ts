@@ -24,7 +24,7 @@ test("only verified businesses operate, each in its role", () => {
 });
 
 test("each role has its own landing page", () => {
-  assert.equal(homePathFor("SELLER"), "/seller");
+  assert.equal(homePathFor("SELLER"), "/seller/new");
   assert.equal(homePathFor("BUYER"), "/buyer");
   assert.equal(homePathFor("ADMIN"), "/admin");
 });

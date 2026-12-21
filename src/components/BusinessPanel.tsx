@@ -7,8 +7,8 @@ export async function BusinessPanel({ business, children }: { business: CurrentB
 
   return (
     <>
-      <h1 className="text-2xl font-bold text-forest">{business.name}</h1>
-      <p className="text-sm">
+      <h1 className="text-xl leading-tight font-extrabold tracking-tight text-forest">{business.name}</h1>
+      <p className="text-xs text-slate-600">
         {t(`enums.BusinessType.${business.type}`)}
         {` · ${t(business.verified ? "panel.verified" : "panel.unverified")}`}
       </p>

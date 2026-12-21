@@ -16,7 +16,9 @@
     "reservations": "Reservations",
     "notifications": "Alerts",
     "unread": "{count, plural, =0 {Alerts} one {Alerts: # unread} other {Alerts: # unread}}",
-    "admin": "Admin"
+    "admin": "Admin",
+    "home": "Home",
+    "model": "AI model"
   },
   "home": {
     "tagline": "Fresh surplus, zero loss.",
@@ -28,7 +30,16 @@
     "impactTitle": "Impact",
     "impactText": "Food rescued and emissions avoided.",
     "adminTitle": "Administration",
-    "adminText": "Review and approve new businesses."
+    "adminText": "Review and approve new businesses.",
+    "kicker": "B2B network against food waste",
+    "start": "Enter the demo",
+    "liveTitle": "What has been rescued",
+    "rescued": "Food rescued",
+    "co2": "CO₂e avoided",
+    "meals": "Meal equivalents",
+    "exchanges": "Handovers",
+    "modelTitle": "How the AI model was tested",
+    "modelText": "Results, test photos and known limits."
   },
   "notFound": {
     "title": "We couldn't find this page",
@@ -151,7 +162,8 @@
     "signIn": "Sign in",
     "demoTitle": "Demo accounts",
     "demoText": "One tap to sign in. These businesses are fictional.",
-    "register": "Your business is not here? Register it"
+    "register": "Your business is not here? Register it",
+    "prefilled": "The demo details are already typed in: just tap \"Sign in\"."
   },
   "panel": {
     "verified": "Verified",
@@ -285,7 +297,13 @@
     "delivery": "This lot can be delivered",
     "donation": "If it does not sell, it can be donated",
     "publish": "Post lot",
-    "publishing": "Posting…"
+    "publishing": "Posting…",
+    "myLots": "My lots",
+    "photoUpload": "Upload an image",
+    "photoReplace": "Change image",
+    "photoCamera": "Use the camera",
+    "photoDrop": "You can also drag an image here.",
+    "photoNotImage": "That file is not an image. Choose a JPG, PNG or WebP photo."
   },
   "myLots": {
     "title": "My lots",
@@ -351,7 +369,14 @@
     "pickupOnly": "Pick-up only",
     "directions": "Get directions",
     "held": "Being reserved…",
-    "heldByYou": "You are reserving it"
+    "heldByYou": "You are reserving it",
+    "sortNearest": "Nearest",
+    "sortUrgent": "Most urgent",
+    "sortLabel": "Sort by",
+    "viewLabel": "View",
+    "mostUrgent": "Most urgent",
+    "selected": "Selected",
+    "zoomHint": "Use Ctrl + scroll to zoom the map"
   },
   "common": {
     "no": "No"
@@ -729,6 +754,355 @@
     "manual": "Quantity, prices, allergens and times cannot be seen in a photo: fill them in yourself.",
     "packaged": "It looks packaged: freshness is not judged, the expiry date rules.",
     "notFood": "It does not look like food: freshness is not judged.",
-    "time": "Read in {seconds} s by the app's models."
+    "time": "Read in {seconds} s by the app's models.",
+    "rejected": "Photo rejected: it could not be published",
+    "wouldReject": "Today it would be published, but with the block turned on it would be rejected",
+    "ok": "Photo accepted: it would be published as it is",
+    "okPackaged": "Photo accepted as packaged: the expiry date rules",
+    "okUrgent": "It also looks less fresh: the price would drop sooner (+{levels} level).",
+    "autoTag": "Auto-filled",
+    "sampleTag": "Example value",
+    "sampleFilled": "The sample photo also loaded an example name, quantity and prices so you can try the whole flow."
+  },
+  "shell": {
+    "pitchTitle": "Your surplus market,",
+    "pitchAccent": "in your pocket.",
+    "pitchText": "Made for someone in the kitchen with busy hands: a map, one tap to reserve and a QR to receive.",
+    "stepLogin": {
+      "title": "Sign in with one tap",
+      "text": "The demo details are already typed in"
+    },
+    "stepMarket": {
+      "title": "Find a lot",
+      "text": "Live map and list"
+    },
+    "stepPublish": {
+      "title": "Post with a photo",
+      "text": "The AI reads what it is and how fresh it looks"
+    },
+    "stepModel": {
+      "title": "See how the model was tested",
+      "text": "Results and test photos"
+    },
+    "featuresTitle": "Made for the phone",
+    "featPush": {
+      "title": "Alerts with the app closed",
+      "text": "Web push when a lot that suits you appears, with the reason."
+    },
+    "featQr": {
+      "title": "The camera reads the QR",
+      "text": "The seller scans the buyer's voucher without leaving the app."
+    },
+    "featAi": {
+      "title": "One photo is enough",
+      "text": "Two ONNX models read what it is and how fresh it looks, on your own server."
+    },
+    "featLock": {
+      "title": "One lot, one buyer",
+      "text": "It is held while someone confirms, so it is never sold twice."
+    }
+  },
+  "ia": {
+    "kicker": "AI model",
+    "title": "What the model measures, and how well",
+    "subtitle": "Every lot photo goes through two ONNX models running on your own server. Here is everything we measured, failures included.",
+    "stats": {
+      "photos": "photos tested",
+      "inferences": "readings",
+      "median": "per photo (median)"
+    },
+    "jump": "Sections of this screen",
+    "anchors": {
+      "lab": "Try photos",
+      "summary": "Summary",
+      "details": "Details"
+    },
+    "pipelineTitle": "How it works",
+    "pipeline": {
+      "gate": {
+        "title": "The gatekeeper: what is it?",
+        "text": "It says whether the photo shows fruit or vegetables, meat or fish, bread, a package or something that is not food."
+      },
+      "freshness": {
+        "title": "Freshness: how fresh does it look?",
+        "text": "Only for open food: fresh, ageing or spoiled, with its percentage. If a model fails, the lot is published anyway."
+      }
+    },
+    "lab": {
+      "title": "Photo lab",
+      "intro": "Thirteen real photos to try. Download them and upload one when posting a lot, or look at them here with what the model answered.",
+      "honest": "The answers are what this very model measured on these photos, not what it should say. The two marked as known misses show its limits.",
+      "knownMiss": "Known miss",
+      "whatIs": "What is it?",
+      "howFresh": "How fresh?",
+      "notJudged": "not judged",
+      "appResult": "Result in the app with blocking on",
+      "download": "Download",
+      "testTitle": "Try an image"
+    },
+    "picker": {
+      "title": "Try a sample photo",
+      "hint": "Tap one to load it as if you had taken it."
+    },
+    "kinds": {
+      "fresh": "Fresh",
+      "mid": "Half spoiled",
+      "spoiled": "Spoiled",
+      "notFood": "Not food",
+      "packaged": "Packaged"
+    },
+    "gate": {
+      "PRODUCE": "Fruit or vegetable",
+      "PROTEIN": "Meat or fish",
+      "BAKERY": "Bread",
+      "PACKAGED": "Packaged",
+      "NOT_FOOD": "Not food"
+    },
+    "freshness": {
+      "FRESH": "Fresh",
+      "AGING": "Ageing",
+      "SPOILED": "Spoiled"
+    },
+    "verdict": {
+      "published": "Published",
+      "advanced": "Published with the price advanced",
+      "blocked": "Blocked: looks spoiled",
+      "rejected": "Rejected: does not look like food",
+      "packaged": "Goes as packaged: not judged by looks"
+    },
+    "samples": {
+      "fresh-produce": {
+        "title": "Fresh vegetables",
+        "note": "Freshly harvested tomatoes, cucumbers and aubergines. The easy case: recognised and read as fresh."
+      },
+      "fresh-bread": {
+        "title": "Fresh bread",
+        "note": "Just-baked ciabatta. Identified as bread and published with no trouble."
+      },
+      "fresh-meat": {
+        "title": "Fresh raw meat",
+        "note": "Pork cuts at a stall. Recognised as meat or fish and read as fresh."
+      },
+      "ripe-bananas": {
+        "title": "Very ripe bananas",
+        "note": "With dark spots: the in-between case. The model has no clean answer and reads it as more spoiled than fresh, though under the blocking threshold."
+      },
+      "stale-bread": {
+        "title": "Bread several days old",
+        "note": "It looks old to the eye, yet the model calls it fresh. It shows the limit of judging from a single photo."
+      },
+      "moldy-clementine": {
+        "title": "Moldy clementine",
+        "note": "Visibly rotten. The model reads it as spoiled with near certainty and blocks it."
+      },
+      "rotten-tomato": {
+        "title": "Rotten tomato",
+        "note": "Lying on the ground. Detected as spoiled and blocked."
+      },
+      "moldy-bread": {
+        "title": "Moldy bread",
+        "note": "Visible mold. Recognised as bread, spoiled, and blocked."
+      },
+      "dog": {
+        "title": "A dog",
+        "note": "Not food. Rejected when the administrator turns on the \"not food\" filter."
+      },
+      "laptop": {
+        "title": "A laptop",
+        "note": "Not food. Rejected with the filter on."
+      },
+      "bicycle": {
+        "title": "A bicycle",
+        "note": "Not food. Rejected with the filter on."
+      },
+      "building": {
+        "title": "A building",
+        "note": "Not food. Rejected with the filter on."
+      },
+      "can": {
+        "title": "A sealed can",
+        "note": "It should take the \"packaged\" path, which is judged by its date and not by looks. The model takes it for not food: a documented failure with cans and boxes."
+      }
+    },
+    "summary": {
+      "title": "Summary",
+      "verdict": "Version 2 is clearly better than version 1 and should stay. The automatic blocks, however, are not ready yet for photos unlike the training ones."
+    },
+    "settings": {
+      "urgency": {
+        "name": "Advance urgency",
+        "advice": "Safe to turn on",
+        "why": "If it is wrong, it does not stop anyone from posting."
+      },
+      "blockSpoiled": {
+        "name": "Block photos in bad condition",
+        "advice": "Off for now",
+        "why": "On unused fruit and vegetables it wrongly blocks 7% of fresh food and only blocks 58% of the spoiled. Test with real photos first."
+      },
+      "blockNotFood": {
+        "name": "Reject photos that are not food",
+        "advice": "Keep off",
+        "why": "It would reject a good share of the cans, packages and raw meat from the internet."
+      }
+    },
+    "improved": {
+      "title": "What improved",
+      "items": [
+        "Fresh fish wrongly blocked: from 73.5% with version 1 to 0.0% with version 2 (held-out photos).",
+        "Fresh bread wrongly blocked: from 35.8% to 0.0%.",
+        "Spoiled chicken detected: from 7.7% to 84.6%."
+      ]
+    },
+    "fails": {
+      "title": "What fails",
+      "items": [
+        "Packaged goods. The gatekeeper recognises 100% of the packages in its source set and none of the 51 from the internet (cans and boxes): it learned the photo style of a single source, not what a package is.",
+        "Food rejected as \"not food\" in internet photos: raw meat, chicken and fish 34%, fresh fruit and vegetables 18%, bread 9%.",
+        "Prepared dishes, which it never saw: 17% rejected as \"not food\" and 17% blocked as spoiled.",
+        "Spoiled food that slips through: with new photos between 30% and 72% get published, depending on the set."
+      ],
+      "note": "Asking the gatekeeper for more certainty does not fix it: at 95% it would still reject 38% of the cans and 23% of the raw meat, and catch fewer non-food items (80% instead of 96%)."
+    },
+    "next": {
+      "title": "What I would do next",
+      "items": [
+        "Collect varied photos of cans and boxes, from several sources, and retrain the gatekeeper.",
+        "Add market stalls, butcher displays and prepared dishes to the training photos.",
+        "Limit blocking on spoiled food to the categories the model knows (vegetables, proteins and bakery).",
+        "Test with phone photos taken in real businesses before turning any block on."
+      ]
+    },
+    "details": {
+      "title": "Test details",
+      "sourcesTitle": "Where the photos come from",
+      "freshnessTitle": "Freshness: version 1 versus version 2",
+      "freshnessText": "Blocking at 90% certainty. \"Spoiled blocked\" and \"fresh blocked\" measure only the freshness model, without the gatekeeper.",
+      "v1v2": "In each cell, version 1 first and then version 2.",
+      "gateTitle": "The gatekeeper and the whole app",
+      "flowTitle": "What happens to each photo in the app",
+      "flowText": "With both blocks on. \"Unchecked\" means the gatekeeper took it for a package and freshness was not looked at.",
+      "thresholdTitle": "Blocking threshold",
+      "thresholdText": "Over {photos} fresh and spoiled photos (held-out ones and the separate fruit and vegetable folder).",
+      "webTitle": "Internet photos",
+      "webText": "380 photos from Wikimedia Commons that come from no training set: the test closest to what someone will upload. They were checked by eye and 401 that did not fit their group (drawings, cooked dishes, maps, etc.) were removed.",
+      "failuresTitle": "Examples of failures"
+    },
+    "cols": {
+      "set": "Set",
+      "photos": "Photos",
+      "independence": "How independent it is",
+      "product": "Product",
+      "accuracy": "Accuracy (v1 → v2)",
+      "spoiledBlocked": "Spoiled blocked (v1 → v2)",
+      "freshBlocked": "Fresh blocked (v1 → v2)",
+      "realClass": "Real class",
+      "rightClass": "Gets the class",
+      "rejected": "Rejected as not food",
+      "treatedPackaged": "Treated as packaged",
+      "kind": "Kind",
+      "published": "Published",
+      "blocked": "Blocked as spoiled",
+      "unchecked": "Unchecked (packaged)",
+      "rejectedNotFood": "Rejected: not food",
+      "threshold": "Threshold",
+      "spoiledBlocked1": "Spoiled blocked",
+      "freshBlocked1": "Fresh blocked",
+      "group": "Group",
+      "correct": "Right answer",
+      "accuracy1": "Accuracy",
+      "packaged": "Packaged",
+      "notFood": "Not food"
+    },
+    "sources": {
+      "heldFresh": {
+        "name": "Held out from freshness",
+        "how": "Not used for training; they look like the training photos"
+      },
+      "heldGate": {
+        "name": "Held out from the gatekeeper",
+        "how": "Same as above"
+      },
+      "blind": {
+        "name": "Blind test",
+        "how": "Products no model saw"
+      },
+      "fruitVeg": {
+        "name": "Fruit and vegetables (separate folder)",
+        "how": "Not used; same public sources, there may be near-identical photos"
+      },
+      "newProducts": {
+        "name": "New products",
+        "how": "Okra, bitter melon and capsicum"
+      },
+      "dishes": {
+        "name": "Prepared dishes (Food-5K)",
+        "how": "Never seen"
+      },
+      "web": {
+        "name": "Internet (Wikimedia Commons)",
+        "how": "Completely unrelated"
+      }
+    },
+    "products": {
+      "fruit": "Fruit",
+      "vegetable": "Vegetable",
+      "meat": "Meat",
+      "chicken": "Chicken",
+      "fish": "Fish",
+      "bread": "Bread",
+      "fruitVegBig": "Fruit and vegetables (separate folder)",
+      "newProducts": "New products"
+    },
+    "flowSets": {
+      "held": "Held-out photos",
+      "fruitVeg": "Fruit and vegetables (separate folder)",
+      "newProducts": "New products",
+      "dishes": "Prepared dishes (never seen)"
+    },
+    "flowKinds": {
+      "fresh": "fresh",
+      "spoiled": "spoiled",
+      "food": "food"
+    },
+    "webGroups": {
+      "freshProduce": "Fresh fruit and vegetables",
+      "freshBread": "Fresh bread",
+      "rawMeat": "Raw meat, chicken and fish",
+      "spoiledProduce": "Spoiled fruit and vegetables",
+      "moldyBread": "Moldy bread",
+      "cans": "Cans",
+      "boxes": "Boxes and packages",
+      "notFood": "Things that are not food"
+    },
+    "webExpected": {
+      "publish": "published",
+      "block": "blocked",
+      "skip": "not rejected and not judged",
+      "reject": "rejected"
+    },
+    "figures": {
+      "freshBlocked": "Chart: fresh food wrongly blocked, versions 1 and 2",
+      "spoiledBlocked": "Chart: spoiled food blocked, versions 1 and 2",
+      "freshnessMatrix": "Freshness confusion matrix, version 2",
+      "gateMatrix": "Gatekeeper confusion matrix",
+      "threshold": "Chart: effect of the blocking threshold",
+      "web": "Chart: accuracy on internet photos",
+      "failures": "Examples of internet photos the model gets wrong"
+    },
+    "limits": {
+      "title": "Limits of these tests",
+      "items": [
+        "The held-out photos and those of the fruit and vegetable folder come from the same sources as the training, so they give optimistic figures.",
+        "The internet labels come from the search and a check by eye, not from a specialist.",
+        "A photo that \"looks fresh\" does not guarantee the food is safe: the app does not replace inspection or the expiry date.",
+        "There are no tests with photos taken in real businesses with a phone."
+      ]
+    },
+    "toImpact": "See the network impact"
+  },
+  "view": {
+    "label": "Screen view",
+    "web": "Web mode",
+    "phone": "Phone mode"
   }
 }

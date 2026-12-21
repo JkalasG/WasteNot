@@ -2,7 +2,8 @@ import type { BusinessType, Role } from "@/generated/prisma/enums";
 
 /** Where each role lands. */
 export function homePathFor(role: Role) {
-  if (role === "SELLER") return "/seller";
+  // A seller comes to publish: the photo and what the models see come first.
+  if (role === "SELLER") return "/seller/new";
   if (role === "BUYER") return "/buyer";
   return "/admin";
 }

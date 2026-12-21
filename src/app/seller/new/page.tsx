@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { canPublish } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { isDemoMode } from "@/lib/demo";
 import { defaultStorage } from "@/lib/lot-rules";
 import { salesHistory } from "@/lib/price-history";
 import { toZonedInput } from "@/lib/time";
@@ -58,8 +60,13 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
   };
 
   return (
-    <div className="mx-auto max-w-xl space-y-4">
-      <h1 className="text-2xl font-bold text-forest">{t(previous ? "repeatTitle" : "newTitle")}</h1>
+    <div className="new-lot mx-auto max-w-xl space-y-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h1 className="text-2xl font-extrabold text-forest">{t(previous ? "repeatTitle" : "newTitle")}</h1>
+        <Link href="/seller" className="shrink-0 text-sm font-bold text-forest underline">
+          {t("myLots")}
+        </Link>
+      </div>
       <LotForm
         key={previous?.id ?? "new"}
         defaults={defaults}
@@ -70,6 +77,7 @@ export default async function NewLotPage({ searchParams }: { searchParams: Promi
         serverNow={serverNow}
         imperial={imperial}
         sellerDelivers={seller.offersDelivery}
+        withSamples={isDemoMode()}
       />
     </div>
   );

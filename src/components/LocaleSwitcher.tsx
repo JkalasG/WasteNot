@@ -11,7 +11,7 @@ export function LocaleSwitcher() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t("language")} className="flex rounded-full border border-white/30 p-0.5">
+    <div role="group" aria-label={t("language")} className="flex rounded-full bg-white/12 p-0.5">
       {locales.map((locale) => (
         <button
           key={locale}
@@ -20,7 +20,7 @@ export function LocaleSwitcher() {
           aria-pressed={locale === active}
           disabled={pending}
           onClick={() => startTransition(() => setLocale(locale))}
-          className="min-w-11 rounded-full px-3 py-1.5 text-sm font-semibold uppercase aria-pressed:bg-white aria-pressed:text-forest"
+          className="min-h-9 min-w-10 rounded-full px-2.5 text-xs font-bold uppercase aria-pressed:bg-white aria-pressed:text-forest"
         >
           {locale}
         </button>

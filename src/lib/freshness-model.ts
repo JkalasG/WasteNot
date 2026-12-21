@@ -156,6 +156,10 @@ export type PhotoReport = {
   kind: PhotoKind;
   /** What publishing this photo would answer. */
   rejection: PhotoAnalysis["rejection"];
+  /** What it would answer with both blocks on, to show what the administrator's switches do. */
+  strictRejection: PhotoAnalysis["rejection"];
+  /** Price levels the lot would advance for looking less fresh (0 when urgency is off). */
+  urgencyBoost: number;
   milliseconds: number;
 };
 
@@ -171,11 +175,23 @@ export async function inspectPhoto(bytes: Uint8Array, settings: FreshnessSetting
   ]);
 
   const kind = decideKind(gate, false);
-  let rejection: PhotoReport["rejection"] = null;
-  if (kind === "NOT_FOOD" && settings.blockNotFood) rejection = "photoNotFood";
-  if (kind === "OPEN_FOOD" && freshness && decideFreshness(freshness, settings).block) rejection = "photoSpoiled";
+  const rejectionUnder = (rules: FreshnessSettings): PhotoReport["rejection"] => {
+    if (kind === "NOT_FOOD" && rules.blockNotFood) return "photoNotFood";
+    if (kind === "OPEN_FOOD" && freshness && decideFreshness(freshness, rules).block) return "photoSpoiled";
+    return null;
+  };
+  const strict = { ...settings, blockSpoiled: true, blockNotFood: true };
+  const urgencyBoost = kind === "OPEN_FOOD" && freshness ? decideFreshness(freshness, settings).urgencyBoost : 0;
 
-  return { gate, freshness, kind, rejection, milliseconds: Math.round(performance.now() - started) };
+  return {
+    gate,
+    freshness,
+    kind,
+    rejection: rejectionUnder(settings),
+    strictRejection: rejectionUnder(strict),
+    urgencyBoost,
+    milliseconds: Math.round(performance.now() - started),
+  };
 }
 
 /** `readPhoto` with what the administrator has chosen, for a lot being published. */

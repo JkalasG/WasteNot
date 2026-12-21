@@ -23,7 +23,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <p role="status" className="text-sm font-semibold">
         {t("admin.pending", { count: pending })}
       </p>
-      <ul className="space-y-3">
+      <ul className="web-cols space-y-3">
         {businesses.map((business) => (
           <li key={business.id} className={`card space-y-2 !p-4 text-sm ${business.verified ? "" : "!border-amber"}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -59,7 +59,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         ))}
       </ul>
       <FreshnessSettings result={freshness} />
-      <PhotoTester />
+      <PhotoTester withSamples={isDemoMode()} />
       <Disputes timeZone={admin.timezone} />
       {isDemoMode() && (
         <section className="card space-y-2 text-sm">
