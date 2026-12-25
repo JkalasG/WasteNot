@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["onnxruntime-node", "sharp"],
   // Stop `next dev` from writing AGENTS.md into the repository.
   agentRules: false,
+  // No "N / Issue" badge: it sits on top of the app bar inside the phones of judge mode.
+  devIndicators: false,
+  // The three phones of judge mode run on *.localhost hosts.
+  allowedDevOrigins: ["*.localhost"],
   // Room for one lot photo (3 MB) plus the form fields.
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {
@@ -16,9 +20,9 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          // Nobody needs to show this app inside another page.
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          // Only this app may show itself in a frame: the three phones of judge mode, which
+          // live on *.localhost hosts of the page that frames them. No other site can frame it.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' http://localhost:* http://*.localhost:*" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // The camera reads voucher QR codes and the location places the business.
           { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), microphone=()" },

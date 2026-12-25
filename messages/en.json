@@ -32,6 +32,7 @@
     "adminTitle": "Administration",
     "adminText": "Review and approve new businesses.",
     "kicker": "B2B network against food waste",
+    "judge": "Judge mode: a guided tour in 60 seconds",
     "start": "Enter the demo",
     "liveTitle": "What has been rescued",
     "rescued": "Food rescued",
@@ -40,6 +41,179 @@
     "exchanges": "Handovers",
     "modelTitle": "How the AI model was tested",
     "modelText": "Results, test photos and known limits."
+  },
+  "judge": {
+    "kicker": "Judge mode",
+    "title": "A market that lasts hours, not days.",
+    "intro": "Surplus food is posted, priced and reserved before it expires. Two AI models read every photo on our own server, and every kilo is counted at the handover.",
+    "start": "Try it in 60 seconds",
+    "testedTitle": "Tested, not claimed",
+    "figPhotos": "photos tested with the app's real code",
+    "figSpeed": "median per photo, on the server's CPU",
+    "figFish": "fresh fish wrongly blocked, v1 → v2",
+    "figTests": "automated unit tests",
+    "testedNote": "Where the models fall short is published too: cans and boxes from the internet, and prepared dishes. See the AI tab.",
+    "principleTitle": "The AI informs, people decide",
+    "principleText": "A model that fails never stops a seller. Blocking photos is an administrator setting, off by default until it is proven on photos from real businesses. In this demo the blocks are on so you can see them work.",
+    "principleLink": "See the results and the known failures",
+    "tourTitle": "Step-by-step tour (one phone)",
+    "tourText": "Six stops, about a minute each. Do them in order, or jump to any.",
+    "stopLabel": "Stop {number}",
+    "stops": {
+      "post": {
+        "who": "Seller · Panadería La Espiga",
+        "title": "Post surplus with one photo",
+        "text": "Closing time and there is bread left. Tap a test photo: two models read what it is and how fresh it looks, and the form fills itself in.",
+        "look": "Look for: the AI result card, and the category and name already filled in.",
+        "button": "Start as the bakery"
+      },
+      "refuse": {
+        "who": "Seller · Panadería La Espiga",
+        "title": "A bad photo is refused",
+        "text": "Now try the moldy bread, and the dog. The first looks spoiled, the second is not food.",
+        "look": "Look for: the “rejected” verdict before anyone can buy it, and why.",
+        "button": "Try the bad photos"
+      },
+      "reserve": {
+        "who": "Buyer · Sabor de Casa",
+        "title": "Find it on the map and reserve it",
+        "text": "The nearest lots come first and the most urgent one is highlighted. One tap reserves a lot, and it is held for you so it can never be sold twice.",
+        "look": "Look for: the falling price as the pickup window closes.",
+        "button": "Start as the kitchen"
+      },
+      "handover": {
+        "who": "Seller · Panadería La Espiga",
+        "title": "Hand over with a QR",
+        "text": "After reserving as the kitchen and uploading a payment proof, the seller confirms it, scans the buyer's QR, checks the temperature, and both sides get a purchase note.",
+        "look": "Look for: the reservation from the previous stop in the seller's list.",
+        "button": "Start as the bakery"
+      },
+      "donate": {
+        "who": "Community kitchen · Manos Unidas",
+        "title": "What does not sell becomes a donation",
+        "text": "A few minutes after the demo loads, a lot that is not selling turns into a free donation for verified community kitchens near it.",
+        "look": "Look for: the donation lots, free of charge.",
+        "button": "Start as the community kitchen"
+      },
+      "ai": {
+        "who": "Administrator",
+        "title": "See how the AI was tested",
+        "text": "13,667 photos, with the failures next to the improvements. Try any image against the live models and see every probability. The administrator panel switches what the models may do.",
+        "look": "Look for: the known misses that are marked on purpose.",
+        "button": "Open the AI results"
+      }
+    },
+    "liveTitle": "What the network has rescued",
+    "liveRescued": "Food rescued",
+    "liveMeals": "Meal equivalents",
+    "liveHandovers": "Handovers",
+    "liveNote": "Demo data: fictional businesses and a seeded history, counted at each handover.",
+    "resetHint": "To start again, sign in as the administrator (stop 6) and press the demo reset button.",
+    "continueApp": "Continue in the app as {name}",
+    "back": "Judge mode · 3 phones",
+    "opening": "Opening as {name}…",
+    "enterReal": "Enter the real app",
+    "enterRealText": "Sign in with your own account, or pick any demo business.",
+    "frameLoading": "Loading…",
+    "openFull": "Open full screen",
+    "unsupportedTitle": "The three phones need localhost",
+    "unsupportedText": "Each phone keeps its own sign-in on its own *.localhost address, so open this page at http://localhost:3000/judge. On another address, follow the step-by-step tour below.",
+    "frames": {
+      "post": {
+        "role": "Seller",
+        "name": "Panadería La Espiga"
+      },
+      "reserve": {
+        "role": "Buyer",
+        "name": "Comedor Sabor de Casa"
+      },
+      "donate": {
+        "role": "Community kitchen",
+        "name": "Manos Unidas"
+      }
+    },
+    "sideKicker": "How it works",
+    "otherLabel": "The other phones see",
+    "guide": {
+      "nextLabel": "Next step",
+      "empty": "Everything you do on the phones is explained here, as it happens.",
+      "happenedTitle": "What just happened",
+      "clear": "Clear",
+      "phones": {
+        "seller": "Seller phone",
+        "buyer": "Buyer phone",
+        "kitchen": "Kitchen phone"
+      },
+      "photo": {
+        "what": "What is it?",
+        "fresh": "How fresh?",
+        "time": "Read in {ms} ms by the app's own models.",
+        "urgency": "It looks less fresh, so the price would drop sooner (+{levels} level)."
+      },
+      "hints": {
+        "start": "On the seller phone, tap a sample photo and watch what the AI sees.",
+        "publish": "Check what the AI filled in, then tap “Publish lot”.",
+        "retry": "Try another sample photo, for example one marked Fresh.",
+        "reserve": "Find the lot on the map and reserve it.",
+        "reserveNow": "Tap “Reserve” to hold the lot.",
+        "pay": "Upload a payment proof, then go to the seller phone.",
+        "confirm": "Confirm the payment, then hand over: scan the buyer's QR or type the short code.",
+        "impact": "Open the Impact tab on the kitchen phone and see the counters.",
+        "donate": "Wait a few minutes with the kitchen phone open: a lot that does not sell becomes a free donation."
+      },
+      "cards": {
+        "photoOk": {
+          "title": "The AI accepted the photo",
+          "what": "Two models read it: the first says what it is, the second how fresh it looks. The form was filled in from that. Quantity, prices and allergens are never guessed.",
+          "others": "Nothing yet: a lot only reaches the market when it is published."
+        },
+        "photoRefused": {
+          "title": "The photo was refused",
+          "what": "{reason} The lot never reaches the market. Here the blocks are on so you can see them; in real use the administrator turns them on only after testing with photos from real businesses.",
+          "others": "Nothing: a refused photo is never published."
+        },
+        "photoWarn": {
+          "title": "Accepted, but borderline",
+          "what": "It passes today. With the administrator's blocks on it would be refused: {reason}",
+          "others": "Nothing yet: a lot only reaches the market when it is published."
+        },
+        "published": {
+          "title": "Lot published",
+          "what": "The lot is live with its price and pickup window. The price falls as the window closes.",
+          "others": "The buyer and kitchen maps now show it, nearest first, and the buyers it suits got an alert."
+        },
+        "lotOpened": {
+          "title": "A buyer opens the lot",
+          "what": "The detail shows the price level, the seller's rating and the time left. One tap reserves it.",
+          "others": "Nothing changes for the others until it is reserved."
+        },
+        "reserved": {
+          "title": "Lot reserved",
+          "what": "The lot is held for this buyer, so it can never be sold twice.",
+          "others": "The seller sees the reservation, and the lot is gone from the other buyers' lists."
+        },
+        "sellerReservation": {
+          "title": "The seller handles the reservation",
+          "what": "The seller confirms the payment proof, then hands over: scans the buyer's QR (or types the code) and checks the temperature.",
+          "others": "The buyer follows the same reservation and gets a purchase note when it is done."
+        },
+        "done": {
+          "title": "Handover complete",
+          "what": "Both sides get a digital purchase note, with a public verification link.",
+          "others": "The impact figures (kilos, CO₂e, meals) went up for the whole network."
+        },
+        "impact": {
+          "title": "Impact, counted at each handover",
+          "what": "Kilos rescued, CO₂e avoided and meal equivalents are recorded at every handover, with the source of each factor.",
+          "others": "They are the network's numbers: every phone counts toward them."
+        },
+        "ai": {
+          "title": "How the AI was tested",
+          "what": "13,667 photos, with the failures published next to the improvements.",
+          "others": "Nothing changes in the market: the models only advise."
+        }
+      }
+    }
   },
   "notFound": {
     "title": "We couldn't find this page",

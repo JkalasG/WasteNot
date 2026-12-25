@@ -251,7 +251,7 @@ export function MarketView({
         className={`market-grid space-y-2.5 ${view === "list" ? "is-list" : ""}`}
       >
         {view === "map" && (
-          <div className="market-map-col relative">
+          <div className="market-map-col relative isolate">
             <MarketMap
               center={center}
               radiusKm={radiusKm}

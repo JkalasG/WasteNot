@@ -76,7 +76,7 @@ export default async function ProfilePage() {
           <ul className="space-y-2">
             {favorites.map(({ sellerId, seller }) => (
               <li key={sellerId} className="flex items-center justify-between gap-3 text-sm font-semibold">
-                <span>{seller.name}</span>
+                <span className="min-w-0">{seller.name}</span>
                 <FollowButton sellerId={sellerId} following />
               </li>
             ))}

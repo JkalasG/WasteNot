@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { Icon, Logo, type IconName } from "@/components/icons";
 import { sectionsFor } from "@/components/sections";
 import { getCurrentBusiness } from "@/lib/auth";
 import { impactSummary } from "@/lib/dashboard";
+import { isDemoMode } from "@/lib/demo";
 import { formatWeight } from "@/lib/format";
+import { JudgeView } from "./judge/JudgeView";
 
 const sectionIcon: Record<string, IconName> = { seller: "store", buyer: "pin", impact: "chart", admin: "shield" };
 
@@ -12,6 +15,12 @@ export default async function HomePage() {
   const t = await getTranslations("home");
   const locale = await getLocale();
   const business = await getCurrentBusiness();
+
+  // While the demo is on, the front door is the three live phones, signed in or not.
+  // A phone inside one of those frames gets the normal home screen.
+  const inFrame = (await headers()).get("sec-fetch-dest") === "iframe";
+  if (isDemoMode() && !inFrame) return <JudgeView />;
+
   const network = await impactSummary(null);
   const count = (value: number) => new Intl.NumberFormat(locale).format(value);
   const units = business?.unitSystem ?? "METRIC";
@@ -34,6 +43,11 @@ export default async function HomePage() {
           <Link href="/login" className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-fresh px-5 py-3.5 font-extrabold text-forest">
             {t("start")}
             <Icon name="arrow" className="size-5" />
+          </Link>
+        )}
+        {isDemoMode() && (
+          <Link href="/judge" className="mt-3 block text-sm font-bold text-fresh underline">
+            {t("judge")}
           </Link>
         )}
       </section>

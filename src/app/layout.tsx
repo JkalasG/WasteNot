@@ -4,12 +4,15 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/AppHeader";
 import { FeatureAside, PitchAside } from "@/components/DesktopAside";
+import { FrameBridge } from "@/components/FrameBridge";
+import { JudgeBack } from "@/components/JudgeBack";
 import { ScrollReset } from "@/components/ScrollReset";
 import { StatusBar } from "@/components/StatusBar";
 import { TabBar } from "@/components/TabBar";
 import { ViewToggle, type View } from "@/components/ViewToggle";
 import { tabsFor } from "@/components/sections";
 import { getCurrentBusiness } from "@/lib/auth";
+import { isDemoMode } from "@/lib/demo";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 
@@ -35,6 +38,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body data-view={view}>
         <NextIntlClientProvider>
           <ViewToggle initial={view} />
+          {isDemoMode() && <JudgeBack />}
+          {isDemoMode() && <FrameBridge />}
           <div className="stage">
             <div className="stage-row">
               <PitchAside />

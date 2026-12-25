@@ -20,6 +20,7 @@ import type {
 } from "@/generated/prisma/enums";
 import { PhotoScores } from "@/components/PhotoScores";
 import { PhotoVerdict } from "@/components/PhotoVerdict";
+import { sendPhotoToJudge } from "@/lib/judge-bridge";
 import { PriceAdvice } from "@/components/PriceAdvice";
 import { PriceModeFields } from "@/components/PriceModeFields";
 import { useServerNow } from "@/hooks/useServerNow";
@@ -177,6 +178,7 @@ export function LotForm({
     if (request !== latest.current) return;
     setReport(result);
     setAnalysis(result ? "done" : "failed");
+    if (result) sendPhotoToJudge(result);
     fill(suggestFields(result?.gate ?? null));
     // Demo: any photo, test or uploaded, also brings example amounts and prices.
     if (withSamples) fillSample(sampleId ?? null);
@@ -468,7 +470,7 @@ export function LotForm({
 
         <div className="card space-y-4">
           <h2 className="font-bold text-forest">{t("lot.safety")}</h2>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-3">
             <label className="block text-sm font-semibold">
               {t("lot.storage")}
               <select

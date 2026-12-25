@@ -96,9 +96,9 @@ async function Figures({ scope, units, country }: { scope: Scope; units: UnitSys
       {summary.money.map((money) => (
         <dl key={money.currency} data-figure={`money-${money.currency}`} className="card grid grid-cols-2 gap-3">
           {(["sellerRecovered", "buyerSaved"] as const).map((field) => (
-            <div key={field}>
+            <div key={field} className="min-w-0">
               <dt className="text-sm font-semibold">{`${t(field === "sellerRecovered" ? "recovered" : "saved")} (${money.currency})`}</dt>
-              <dd className="text-xl font-bold tabular-nums text-forest">
+              <dd className="text-lg font-bold tabular-nums text-forest [overflow-wrap:anywhere]">
                 {formatMoney(money[field], money.currency, locale, country)}
               </dd>
               {/* Both are parts of the same reference value. */}

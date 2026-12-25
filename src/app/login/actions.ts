@@ -8,6 +8,7 @@ import { homePathFor } from "@/lib/access";
 import { clientAddress } from "@/lib/client-address";
 import { getDb } from "@/lib/db";
 import { isDemoMode } from "@/lib/demo";
+import { demoEmailOf, findJudgeStop } from "@/lib/judge";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { forgetPushDevice } from "@/lib/push-device";
 import { allowAttempt, resetAttempts } from "@/lib/rate-limit";
@@ -19,11 +20,11 @@ export type LoginState = { error?: "invalidCredentials" | "tooManyAttempts"; ema
 // Checked when the email does not exist, so both failures take as long.
 let dummyHash: Promise<string> | undefined;
 
-async function startSession(business: { id: string; role: Role; language: string }) {
+async function startSession(business: { id: string; role: Role; language: string }, to?: string) {
   await createSession(business.id);
   // Signing in as someone else on this browser ends the previous push.
   await forgetPushDevice(business.id);
-  redirect(homePathFor(business.role));
+  redirect(to ?? homePathFor(business.role));
 }
 
 export async function login(_: LoginState, formData: FormData): Promise<LoginState> {
@@ -61,6 +62,20 @@ export async function demoLogin(businessId: string) {
   // whatever the fictional business prefers.
   await saveLocaleCookie((await getLocale()) as Locale);
   await startSession(business);
+}
+
+/** Judge mode: sign in as the account of one stop of the tour and land where it starts. */
+export async function judgeLogin(stopKey: string) {
+  if (!isDemoMode()) redirect("/login");
+
+  // The key comes from the browser: it only picks a stop from the fixed list.
+  const stop = findJudgeStop(stopKey);
+  if (!stop) redirect("/judge");
+  const business = await getDb().business.findFirst({ where: { email: demoEmailOf(stop.account), isDemo: true } });
+  if (!business) redirect("/judge");
+
+  await saveLocaleCookie((await getLocale()) as Locale);
+  await startSession(business, stop.to);
 }
 
 export async function logout() {

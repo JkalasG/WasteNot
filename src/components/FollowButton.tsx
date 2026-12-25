@@ -7,7 +7,7 @@ export async function FollowButton({ sellerId, following }: { sellerId: string; 
 
   return (
     <form action={followSeller.bind(null, sellerId, !following)}>
-      <button type="submit" aria-pressed={following} className="chip aria-pressed:border-forest aria-pressed:bg-forest aria-pressed:text-white">
+      <button type="submit" aria-pressed={following} className="chip shrink-0 whitespace-nowrap aria-pressed:border-forest aria-pressed:bg-forest aria-pressed:text-white">
         {t(following ? "following" : "follow")}
       </button>
     </form>

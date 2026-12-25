@@ -32,6 +32,7 @@
     "adminTitle": "Administración",
     "adminText": "Revisa y aprueba los comercios nuevos.",
     "kicker": "Red B2B contra el desperdicio",
+    "judge": "Modo juez: recorrido guiado en 60 segundos",
     "start": "Entrar a la demo",
     "liveTitle": "Lo que ya se rescató",
     "rescued": "Comida rescatada",
@@ -40,6 +41,179 @@
     "exchanges": "Entregas",
     "modelTitle": "Cómo se probó el modelo de IA",
     "modelText": "Resultados, fotos de prueba y límites conocidos."
+  },
+  "judge": {
+    "kicker": "Modo juez",
+    "title": "Un mercado de horas, no de días.",
+    "intro": "La comida sobrante se publica, se fija en precio y se reserva antes de vencer. Dos modelos de IA leen cada foto en nuestro propio servidor, y cada kilo se cuenta en la entrega.",
+    "start": "Pruébalo en 60 segundos",
+    "testedTitle": "Probado, no prometido",
+    "figPhotos": "fotos probadas con el código real de la app",
+    "figSpeed": "mediana por foto, en la CPU del servidor",
+    "figFish": "pescado fresco bloqueado por error, v1 → v2",
+    "figTests": "pruebas unitarias automáticas",
+    "testedNote": "También publicamos dónde fallan los modelos: latas y cajas de internet, y platos preparados. Mira la pestaña de IA.",
+    "principleTitle": "La IA informa, las personas deciden",
+    "principleText": "Un modelo que falla nunca frena a un vendedor. Bloquear fotos es un ajuste del administrador, apagado por defecto hasta probarlo con fotos de negocios reales. En esta demo los bloqueos están encendidos para que veas cómo funcionan.",
+    "principleLink": "Ver los resultados y los fallos conocidos",
+    "tourTitle": "Recorrido paso a paso (un teléfono)",
+    "tourText": "Seis paradas, un minuto cada una. Hazlas en orden o salta a cualquiera.",
+    "stopLabel": "Parada {number}",
+    "stops": {
+      "post": {
+        "who": "Vendedor · Panadería La Espiga",
+        "title": "Publica un excedente con una foto",
+        "text": "Es hora de cerrar y sobró pan. Toca una foto de prueba: dos modelos leen qué es y qué tan fresco se ve, y el formulario se llena solo.",
+        "look": "Fíjate en: la tarjeta con el resultado de la IA, y la categoría y el nombre ya escritos.",
+        "button": "Entrar como la panadería"
+      },
+      "refuse": {
+        "who": "Vendedor · Panadería La Espiga",
+        "title": "Una foto mala se rechaza",
+        "text": "Ahora prueba el pan con moho y el perro. La primera se ve en mal estado, la segunda no es comida.",
+        "look": "Fíjate en: el veredicto «rechazada» antes de que nadie pueda comprar, y el motivo.",
+        "button": "Probar las fotos malas"
+      },
+      "reserve": {
+        "who": "Comprador · Sabor de Casa",
+        "title": "Encuéntralo en el mapa y reserva",
+        "text": "Los lotes más cercanos salen primero y el más urgente se destaca. Un toque reserva el lote y queda retenido para ti, así que nunca se vende dos veces.",
+        "look": "Fíjate en: el precio que baja al cerrarse la ventana de recojo.",
+        "button": "Entrar como la cocina"
+      },
+      "handover": {
+        "who": "Vendedor · Panadería La Espiga",
+        "title": "Entrega con un QR",
+        "text": "Tras reservar como la cocina y subir un comprobante de pago, el vendedor lo confirma, escanea el QR del comprador, revisa la temperatura, y ambos reciben una nota de compra.",
+        "look": "Fíjate en: la reserva de la parada anterior en la lista del vendedor.",
+        "button": "Entrar como la panadería"
+      },
+      "donate": {
+        "who": "Cocina comunitaria · Manos Unidas",
+        "title": "Lo que no se vende pasa a donación",
+        "text": "Unos minutos después de cargar la demo, un lote que no se vende se convierte en donación gratuita para cocinas comunitarias verificadas cercanas.",
+        "look": "Fíjate en: los lotes de donación, sin costo.",
+        "button": "Entrar como la cocina comunitaria"
+      },
+      "ai": {
+        "who": "Administrador",
+        "title": "Mira cómo se probó la IA",
+        "text": "13.667 fotos, con los fallos junto a las mejoras. Prueba cualquier imagen con los modelos en vivo y mira cada probabilidad. El panel del administrador cambia lo que los modelos pueden hacer.",
+        "look": "Fíjate en: los fallos conocidos marcados a propósito.",
+        "button": "Abrir los resultados de IA"
+      }
+    },
+    "liveTitle": "Lo que ha rescatado la red",
+    "liveRescued": "Comida rescatada",
+    "liveMeals": "Equivalente en comidas",
+    "liveHandovers": "Entregas",
+    "liveNote": "Datos de demostración: comercios ficticios y un historial cargado, contados en cada entrega.",
+    "resetHint": "Para empezar de nuevo, entra como administrador (parada 6) y pulsa el botón de reiniciar la demo.",
+    "continueApp": "Continuar en la app como {name}",
+    "back": "Modo juez · 3 pantallas",
+    "opening": "Abriendo como {name}…",
+    "enterReal": "Entrar a la app real",
+    "enterRealText": "Ingresa con tu cuenta o elige cualquier comercio de la demo.",
+    "frameLoading": "Cargando…",
+    "openFull": "Abrir en pantalla completa",
+    "unsupportedTitle": "Los tres teléfonos necesitan localhost",
+    "unsupportedText": "Cada teléfono guarda su propia sesión en su propia dirección *.localhost, así que abre esta página en http://localhost:3000/judge. Con otra dirección, sigue el recorrido paso a paso de abajo.",
+    "frames": {
+      "post": {
+        "role": "Vendedor",
+        "name": "Panadería La Espiga"
+      },
+      "reserve": {
+        "role": "Comprador",
+        "name": "Comedor Sabor de Casa"
+      },
+      "donate": {
+        "role": "Cocina comunitaria",
+        "name": "Manos Unidas"
+      }
+    },
+    "sideKicker": "Cómo funciona",
+    "otherLabel": "Los otros teléfonos ven",
+    "guide": {
+      "nextLabel": "Siguiente paso",
+      "empty": "Todo lo que hagas en los teléfonos se explica aquí, en el momento.",
+      "happenedTitle": "Lo que acaba de pasar",
+      "clear": "Limpiar",
+      "phones": {
+        "seller": "Teléfono del vendedor",
+        "buyer": "Teléfono del comprador",
+        "kitchen": "Teléfono de la cocina"
+      },
+      "photo": {
+        "what": "¿Qué es?",
+        "fresh": "¿Qué tan fresco?",
+        "time": "Leída en {ms} ms por los modelos de la propia app.",
+        "urgency": "Se ve menos fresco, así que el precio bajaría antes (+{levels} nivel)."
+      },
+      "hints": {
+        "start": "En el teléfono del vendedor, toca una foto de muestra y mira lo que ve la IA.",
+        "publish": "Revisa lo que llenó la IA y toca «Publicar lote».",
+        "retry": "Prueba otra foto de muestra, por ejemplo una marcada como Fresco.",
+        "reserve": "Encuentra el lote en el mapa y resérvalo.",
+        "reserveNow": "Toca «Reservar» para retener el lote.",
+        "pay": "Sube un comprobante de pago y ve al teléfono del vendedor.",
+        "confirm": "Confirma el pago y entrega: escanea el QR del comprador o escribe el código corto.",
+        "impact": "Abre la pestaña Impacto en el teléfono de la cocina y mira los contadores.",
+        "donate": "Espera unos minutos con el teléfono de la cocina abierto: un lote que no se vende pasa a ser donación gratuita."
+      },
+      "cards": {
+        "photoOk": {
+          "title": "La IA aceptó la foto",
+          "what": "Dos modelos la leyeron: el primero dice qué es y el segundo qué tan fresca se ve. El formulario se llenó con eso. La cantidad, los precios y los alérgenos nunca se adivinan.",
+          "others": "Todavía nada: un lote solo llega al mercado cuando se publica."
+        },
+        "photoRefused": {
+          "title": "La foto fue rechazada",
+          "what": "{reason} El lote nunca llega al mercado. Aquí los bloqueos están encendidos para que los veas; en uso real el administrador los enciende solo después de probar con fotos de negocios reales.",
+          "others": "Nada: una foto rechazada nunca se publica."
+        },
+        "photoWarn": {
+          "title": "Aceptada, pero en el límite",
+          "what": "Hoy pasa. Con los bloqueos del administrador encendidos se rechazaría: {reason}",
+          "others": "Todavía nada: un lote solo llega al mercado cuando se publica."
+        },
+        "published": {
+          "title": "Lote publicado",
+          "what": "El lote ya está en vivo con su precio y su ventana de recojo. El precio baja a medida que la ventana se cierra.",
+          "others": "Los mapas del comprador y de la cocina ya lo muestran, el más cercano primero, y los compradores a los que les sirve recibieron un aviso."
+        },
+        "lotOpened": {
+          "title": "Un comprador abre el lote",
+          "what": "El detalle muestra el nivel de precio, la calificación del vendedor y el tiempo restante. Un toque lo reserva.",
+          "others": "Nada cambia para los demás hasta que se reserve."
+        },
+        "reserved": {
+          "title": "Lote reservado",
+          "what": "El lote queda retenido para este comprador, así que nunca se vende dos veces.",
+          "others": "El vendedor ve la reserva, y el lote desaparece de las listas de los otros compradores."
+        },
+        "sellerReservation": {
+          "title": "El vendedor atiende la reserva",
+          "what": "El vendedor confirma el comprobante de pago y entrega: escanea el QR del comprador (o escribe el código) y revisa la temperatura.",
+          "others": "El comprador sigue la misma reserva y recibe una nota de compra al terminar."
+        },
+        "done": {
+          "title": "Entrega completada",
+          "what": "Ambos reciben una nota de compra digital, con un enlace público de verificación.",
+          "others": "Las cifras de impacto (kilos, CO₂e, comidas) subieron para toda la red."
+        },
+        "impact": {
+          "title": "Impacto, contado en cada entrega",
+          "what": "Los kilos rescatados, el CO₂e evitado y las comidas equivalentes se registran en cada entrega, con la fuente de cada factor.",
+          "others": "Son las cifras de la red: cada teléfono suma a ellas."
+        },
+        "ai": {
+          "title": "Cómo se probó la IA",
+          "what": "13.667 fotos, con los fallos publicados junto a las mejoras.",
+          "others": "Nada cambia en el mercado: los modelos solo aconsejan."
+        }
+      }
+    }
   },
   "notFound": {
     "title": "No encontramos esta página",
