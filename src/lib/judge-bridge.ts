@@ -60,11 +60,19 @@ export function isBridgeMessage(value: unknown): value is BridgeMessage {
   return message.type === "photo" && typeof message.photo === "object" && message.photo !== null;
 }
 
-/** The phone a message came from: the first label of the host it was sent from. */
-export function phoneOfOrigin(origin: string): PhoneName | null {
-  const match = /^https?:\/\/([a-z]+)\.localhost(?::\d+)?$/.exec(origin);
-  const name = match?.[1];
-  return phoneNames.find((phone) => phone === name) ?? null;
+/** The phone a message came from: the first label of the host it was sent from (`seller.localhost`, or `seller.<domain>`). */
+export function phoneOfOrigin(origin: string, domain: string | null = null): PhoneName | null {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  const [label, ...rest] = url.hostname.split(".");
+  const parent = rest.join(".");
+  if (parent !== "localhost" && parent !== domain) return null;
+  return phoneNames.find((phone) => phone === label) ?? null;
 }
 
 export type CardKey =

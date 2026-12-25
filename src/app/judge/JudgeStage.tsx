@@ -29,7 +29,7 @@ type Frame = { key: JudgeStopKey; role: string; name: string };
  * something on a phone: then it explains what happened, what the other phones see, and
  * what to do next, lighting up the phone where that happens.
  */
-export function JudgeStage({ frames, lang }: { frames: Frame[]; lang: string }) {
+export function JudgeStage({ frames, lang, domain }: { frames: Frame[]; lang: string; domain: string | null }) {
   const t = useTranslations("judge");
   const [cards, setCards] = useState<Card[]>([]);
   const [hint, setHint] = useState<Hint>(startHint);
@@ -38,7 +38,7 @@ export function JudgeStage({ frames, lang }: { frames: Frame[]; lang: string }) 
     let counter = 0;
     function onMessage(event: MessageEvent) {
       // Only our own phones, and only messages shaped like ours.
-      const phone = phoneOfOrigin(event.origin);
+      const phone = phoneOfOrigin(event.origin, domain);
       if (!phone || !isBridgeMessage(event.data)) return;
       const result = interpret(phone, event.data);
       if (!result) return;
@@ -54,7 +54,7 @@ export function JudgeStage({ frames, lang }: { frames: Frame[]; lang: string }) 
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [domain]);
 
   function clear() {
     setCards([]);
@@ -63,7 +63,7 @@ export function JudgeStage({ frames, lang }: { frames: Frame[]; lang: string }) 
 
   return (
     <div className="grid items-start gap-6 min-[1280px]:grid-cols-[minmax(0,1fr)_350px]">
-      <JudgeFrames frames={frames} lang={lang} highlight={frameOf[hint.phone]} />
+      <JudgeFrames frames={frames} lang={lang} highlight={frameOf[hint.phone]} domain={domain} />
       <aside className="space-y-3 min-[1280px]:max-h-[calc(100dvh-6rem)] min-[1280px]:overflow-y-auto min-[1280px]:pr-1">
         <div className="rounded-[24px] border border-white/12 bg-white/6 p-5">
           <p className="text-xs font-extrabold tracking-widest text-fresh uppercase">{t("sideKicker")}</p>

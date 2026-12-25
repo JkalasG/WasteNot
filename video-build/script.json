@@ -1,0 +1,98 @@
+[
+ {
+  "id": "A1",
+  "t": "Every day, a third of all the food we produce is thrown away."
+ },
+ {
+  "id": "A2",
+  "t": "Bakeries, grocers and restaurants end the day with good food that nobody will buy."
+ },
+ {
+  "id": "A3",
+  "t": "A few streets away, kitchens and families are looking for exactly that food."
+ },
+ {
+  "id": "A4",
+  "t": "But they never meet before the expiry date."
+ },
+ {
+  "id": "B1",
+  "t": "WasteNot fixes that. A local market where surplus food lasts hours, not days."
+ },
+ {
+  "id": "B2",
+  "t": "A seller takes a photo. Two A I models read it. A buyer reserves it, and every kilo is counted at the handover."
+ },
+ {
+  "id": "C1",
+  "t": "This is the live demo: three real phones, signed in. A bakery, a buyer, and a charity kitchen."
+ },
+ {
+  "id": "C2",
+  "t": "The bakery picks a photo of fresh bread."
+ },
+ {
+  "id": "C3",
+  "t": "The A I recognises bread, fresh, in milliseconds, and fills in the form."
+ },
+ {
+  "id": "C4",
+  "t": "The seller checks the details, and publishes."
+ },
+ {
+  "id": "C5",
+  "t": "The lot appears instantly on the buyer's phone. The buyer opens it, taps reserve, and confirms."
+ },
+ {
+  "id": "C6",
+  "t": "Reserved. Next the seller confirms, and the handover is counted."
+ },
+ {
+  "id": "D1",
+  "t": "Now the part that matters most: what the A I does with different photos."
+ },
+ {
+  "id": "D2",
+  "t": "Fresh vegetables, fresh bread, fresh meat: accepted, with the freshness it sees."
+ },
+ {
+  "id": "D3",
+  "t": "Overripe bananas pass, but the price drops sooner. Stale bread fools it: a known miss."
+ },
+ {
+  "id": "D4",
+  "t": "Moldy fruit, a rotten tomato, moldy bread: refused, before they can ever reach the market."
+ },
+ {
+  "id": "D4b",
+  "t": "And a brand new photo, from outside our test set: a rotten apple. Refused as spoiled."
+ },
+ {
+  "id": "D5",
+  "t": "A dog, a laptop, a building: not food, refused."
+ },
+ {
+  "id": "D6",
+  "t": "And we show the misses. A sealed can looks like not food to the model, so it is refused by mistake."
+ },
+ {
+  "id": "E1",
+  "t": "We tested the models on thirteen thousand photos and forty-one thousand predictions. Reading one photo takes forty-five milliseconds."
+ },
+ {
+  "id": "E2",
+  "t": "After our second round of fixes, fresh fish wrongly blocked fell from seventy-three percent to zero, and spoiled chicken caught rose from eight to eighty-five percent."
+ },
+ {
+  "id": "E3",
+  "t": "On random internet photos it is weaker: moldy bread is caught only thirty-eight percent of the time. So the blocks stay a visible option, and A I informs, people decide."
+ },
+ {
+  "id": "F1",
+  "t": "Every rescue is counted: kilos saved, carbon avoided, and meals served."
+ },
+ {
+  "id": "G1",
+  "t": "WasteNot. Today's surplus. Tomorrow's meal."
+ }
+]

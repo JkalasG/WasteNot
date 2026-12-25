@@ -25,7 +25,7 @@ export const testedFigures = {
   photos: 13667,
   predictions: 41001,
   medianMs: 45,
-  unitTests: 81,
+  unitTests: 87,
   freshFishBlocked: { before: 73.5, after: 0 },
   spoiledChickenCaught: { before: 7.7, after: 84.6 },
 } as const;

@@ -4,18 +4,17 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/icons";
 import type { JudgeStopKey } from "@/lib/judge";
+import { canShowPhones, phoneHostname } from "@/lib/judge-hosts";
 
 type Frame = { key: JudgeStopKey; role: string; name: string };
 
 const noop = () => () => {};
-const hosts: Record<JudgeStopKey, string> = { post: "seller", reserve: "buyer", donate: "kitchen", handover: "seller", refuse: "seller", ai: "admin" };
+const hosts = { post: "seller", reserve: "buyer", donate: "kitchen", handover: "seller", refuse: "seller", ai: "admin" } as const satisfies Record<JudgeStopKey, string>;
 
-const onLocalhost = () => window.location.hostname === "localhost" || window.location.hostname.endsWith(".localhost");
-
-/** The address of one phone: same port and protocol as this page, its own `*.localhost` host. */
-function phoneAddress(key: JudgeStopKey, lang: string) {
-  const { protocol, port } = window.location;
-  return `${protocol}//${hosts[key]}.localhost${port ? `:${port}` : ""}/judge/enter/${key}?lang=${lang}`;
+/** The address of one phone: same port and protocol as this page, its own host (`seller.localhost`, or `seller.<domain>`). */
+function phoneAddress(key: JudgeStopKey, lang: string, domain: string | null) {
+  const { protocol, port, hostname } = window.location;
+  return `${protocol}//${phoneHostname(hosts[key], hostname, domain)}${port ? `:${port}` : ""}/judge/enter/${key}?lang=${lang}`;
 }
 
 /**
@@ -23,7 +22,7 @@ function phoneAddress(key: JudgeStopKey, lang: string) {
  * The frame loads at once; the launch screen leaves a moment after it has loaded, so the
  * judge sees the interface when it is ready instead of watching it build itself.
  */
-function Phone({ frame, lang }: { frame: Frame; lang: string }) {
+function Phone({ frame, lang, domain }: { frame: Frame; lang: string; domain: string | null }) {
   const t = useTranslations("judge");
   const [phase, setPhase] = useState<"loading" | "leaving" | "gone">("loading");
 
@@ -46,7 +45,7 @@ function Phone({ frame, lang }: { frame: Frame; lang: string }) {
     <div className="relative overflow-hidden rounded-[32px] bg-paper">
       <iframe
         title={`${frame.role}: ${frame.name}`}
-        src={phoneAddress(frame.key, lang)}
+        src={phoneAddress(frame.key, lang, domain)}
         allow="camera; geolocation; clipboard-write"
         // Maps and photos finish a little after the page does.
         onLoad={() => leave(900)}
@@ -76,11 +75,12 @@ function Phone({ frame, lang }: { frame: Frame; lang: string }) {
  * Cookies belong to a host name, and the frames of one page would share them, so each
  * phone lives on its own host (`seller.localhost`, `buyer.localhost`, ...). Browsers
  * resolve every `*.localhost` to this computer, so the three sign-ins stay apart.
- * Any other host name gets the step-by-step tour instead.
+ * On a public server the same hosts are subdomains of `domain` (`seller.<domain>`), which
+ * the server's DNS and proxy have to answer. Any other host name gets the tour instead.
  */
-export function JudgeFrames({ frames, lang, highlight }: { frames: Frame[]; lang: string; highlight?: JudgeStopKey }) {
+export function JudgeFrames({ frames, lang, highlight, domain }: { frames: Frame[]; lang: string; highlight?: JudgeStopKey; domain: string | null }) {
   const t = useTranslations("judge");
-  const supported = useSyncExternalStore(noop, onLocalhost, () => null);
+  const supported = useSyncExternalStore(noop, () => canShowPhones(window.location.hostname, domain), () => null);
 
   if (supported === null) return <div className="h-[max(560px,calc(100dvh-8rem))]" aria-hidden="true" />;
 
@@ -103,7 +103,7 @@ export function JudgeFrames({ frames, lang, highlight }: { frames: Frame[]; lang
               <span className="block text-base font-extrabold">{frame.name}</span>
             </p>
             <a
-              href={phoneAddress(frame.key, lang)}
+              href={phoneAddress(frame.key, lang, domain)}
               target="_blank"
               rel="noreferrer"
               className="shrink-0 text-xs font-bold text-white/70 underline hover:text-white"
@@ -112,7 +112,7 @@ export function JudgeFrames({ frames, lang, highlight }: { frames: Frame[]; lang
             </a>
           </div>
           <div className={`rounded-[40px] bg-[#071a12] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/15 ${highlight === frame.key ? "phone-hint" : ""}`}>
-            <Phone frame={frame} lang={lang} />
+            <Phone frame={frame} lang={lang} domain={domain} />
           </div>
         </li>
       ))}

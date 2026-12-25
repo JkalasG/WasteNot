@@ -9,6 +9,7 @@ import { impactSummary } from "@/lib/dashboard";
 import { isDemoMode } from "@/lib/demo";
 import { formatWeight } from "@/lib/format";
 import { judgeStops, testedFigures } from "@/lib/judge";
+import { judgeDomain } from "@/lib/judge-hosts";
 import { judgeLogin } from "../login/actions";
 import { JudgeStage } from "./JudgeStage";
 
@@ -63,7 +64,7 @@ export async function JudgeView() {
           </div>
         </header>
 
-        <JudgeStage frames={frames} lang={locale} />
+        <JudgeStage frames={frames} lang={locale} domain={judgeDomain()} />
 
         <section className="mx-auto max-w-5xl rounded-[24px] border border-white/12 bg-white/6 p-5">
           <h2 className="text-lg font-extrabold">{t("principleTitle")}</h2>

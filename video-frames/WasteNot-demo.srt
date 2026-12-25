@@ -1,0 +1,188 @@
+1
+00:00:00,700 --> 00:00:03,922
+A third of the world's food is lost or wasted.
+
+2
+00:00:04,052 --> 00:00:05,371
+Not because it is bad.
+
+3
+00:00:05,501 --> 00:00:07,745
+Because the bakery that has it and the kitchen
+
+4
+00:00:07,745 --> 00:00:09,354
+that needs it never meet in time.
+
+5
+00:00:10,904 --> 00:00:12,166
+This is WasteNot.
+
+6
+00:00:12,296 --> 00:00:15,013
+A market that lasts hours, not days.
+
+7
+00:00:15,143 --> 00:00:17,812
+It rescues surplus food before it expires,
+
+8
+00:00:17,812 --> 00:00:19,782
+and measures every single kilo.
+
+9
+00:00:21,404 --> 00:00:22,928
+Meet Sunrise Bakery.
+
+10
+00:00:23,058 --> 00:00:25,736
+It is closing time, and there is bread left over.
+
+11
+00:00:25,866 --> 00:00:27,521
+One tap, and they are in.
+
+12
+00:00:30,904 --> 00:00:32,584
+Posting starts with a photo.
+
+13
+00:00:32,714 --> 00:00:35,239
+Two AI models, running on our own server,
+
+14
+00:00:35,239 --> 00:00:37,763
+read it in about forty-five milliseconds.
+
+15
+00:00:37,893 --> 00:00:38,442
+What is it?
+
+16
+00:00:38,572 --> 00:00:39,829
+How fresh does it look?
+
+17
+00:00:39,959 --> 00:00:41,847
+The form fills itself in.
+
+18
+00:00:46,904 --> 00:00:48,500
+Now a bad photo.
+
+19
+00:00:48,630 --> 00:00:51,634
+Moldy bread is rejected before anyone can buy it.
+
+20
+00:00:51,764 --> 00:00:52,355
+A dog?
+
+21
+00:00:52,485 --> 00:00:53,184
+Not food.
+
+22
+00:00:53,314 --> 00:00:54,321
+Rejected too.
+
+23
+00:00:59,904 --> 00:01:02,838
+A good photo, a price, a pickup window.
+
+24
+00:01:02,968 --> 00:01:03,694
+Published.
+
+25
+00:01:12,904 --> 00:01:16,369
+On the other side, Community Table Kitchen opens the map.
+
+26
+00:01:16,499 --> 00:01:18,475
+The nearest lots come first, and the
+
+27
+00:01:18,475 --> 00:01:20,451
+most urgent one is front and center.
+
+28
+00:01:24,904 --> 00:01:27,408
+Prices fall as the pickup window closes.
+
+29
+00:01:27,538 --> 00:01:29,934
+And food that does not sell becomes a free
+
+30
+00:01:29,934 --> 00:01:32,273
+donation for verified community kitchens.
+
+31
+00:01:35,404 --> 00:01:36,953
+One tap reserves it.
+
+32
+00:01:37,083 --> 00:01:40,396
+The lot is held for you, so it can never be sold twice.
+
+33
+00:01:45,404 --> 00:01:48,529
+At pickup, the seller scans your QR code, checks the
+
+34
+00:01:48,529 --> 00:01:51,413
+temperature, and both sides get a purchase note.
+
+35
+00:01:55,904 --> 00:01:57,557
+Every handover is counted.
+
+36
+00:01:57,687 --> 00:02:02,096
+Kilos rescued, carbon avoided, meals served, money saved.
+
+37
+00:02:02,226 --> 00:02:04,667
+For each business, and for the whole network.
+
+38
+00:02:08,404 --> 00:02:10,904
+We did not just build the models, we tested them.
+
+39
+00:02:11,034 --> 00:02:15,164
+More than thirteen thousand photos, forty-one thousand predictions.
+
+40
+00:02:15,294 --> 00:02:19,241
+Version two cut fresh fish wrongly blocked from seventy-three percent
+
+41
+00:02:19,241 --> 00:02:22,960
+to zero, and caught about eighty-five percent of spoiled chicken.
+
+42
+00:02:27,404 --> 00:02:29,898
+And where they fall short, we say it out loud.
+
+43
+00:02:30,028 --> 00:02:32,627
+Blocking is an admin setting, off by default
+
+44
+00:02:32,627 --> 00:02:34,635
+until it is proven on real photos.
+
+45
+00:02:39,404 --> 00:02:40,153
+WasteNot.
+
+46
+00:02:40,283 --> 00:02:42,288
+Rescue food before it becomes waste.
+
+47
+00:02:42,418 --> 00:02:45,343
+Open source, and one docker compose command away.
+

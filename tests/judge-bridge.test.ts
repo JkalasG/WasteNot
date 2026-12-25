@@ -26,6 +26,18 @@ test("a phone is told apart by its host name", () => {
   assert.equal(phoneOfOrigin("http://localhost:3000"), null);
 });
 
+test("on a public server a phone is a subdomain of the judge domain", () => {
+  const domain = "wastenot.example.com";
+  assert.equal(phoneOfOrigin("https://seller.wastenot.example.com", domain), "seller");
+  assert.equal(phoneOfOrigin("https://buyer.wastenot.example.com", domain), "buyer");
+  assert.equal(phoneOfOrigin("https://admin.wastenot.example.com", domain), null);
+  assert.equal(phoneOfOrigin("https://seller.example.com", domain), null);
+  assert.equal(phoneOfOrigin("https://seller.wastenot.example.com.evil.io", domain), null);
+  assert.equal(phoneOfOrigin("https://seller.wastenot.example.com", null), null);
+  assert.equal(phoneOfOrigin("null", domain), null);
+  assert.equal(phoneOfOrigin("javascript://seller.localhost", domain), null);
+});
+
 test("only well-formed messages from the phones are accepted", () => {
   assert.equal(isBridgeMessage(nav("/buyer")), true);
   assert.equal(isBridgeMessage(photo()), true);

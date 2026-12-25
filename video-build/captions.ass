@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,Segoe UI,42,&H00F7FFEA&,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,2,60,60,30,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:05.09,0:00:08.77,Cap,,0,0,0,,Every day, a third of all the food we produce is thrown away.
+Dialogue: 0,0:00:09.04,0:00:09.53,Cap,,0,0,0,,Bakeries,
+Dialogue: 0,0:00:09.53,0:00:13.48,Cap,,0,0,0,,grocers and restaurants end the day with good food that nobody will buy.
+Dialogue: 0,0:00:13.74,0:00:14.89,Cap,,0,0,0,,A few streets away,
+Dialogue: 0,0:00:14.89,0:00:18.27,Cap,,0,0,0,,kitchens and families are looking for exactly that food.
+Dialogue: 0,0:00:18.52,0:00:21.12,Cap,,0,0,0,,But they never meet before the expiry date.
+Dialogue: 0,0:00:22.10,0:00:27.34,Cap,,0,0,0,,WasteNot fixes that. A local market where surplus food lasts hours,
+Dialogue: 0,0:00:27.34,0:00:28.05,Cap,,0,0,0,,not days.
+Dialogue: 0,0:00:28.30,0:00:33.08,Cap,,0,0,0,,A seller takes a photo. Two AI models read it. A buyer reserves it,
+Dialogue: 0,0:00:33.08,0:00:36.08,Cap,,0,0,0,,and every kilo is counted at the handover.
+Dialogue: 0,0:00:36.60,0:00:41.79,Cap,,0,0,0,,This is the live demo: three real phones, signed in. A bakery, a buyer,
+Dialogue: 0,0:00:41.79,0:00:43.39,Cap,,0,0,0,,and a charity kitchen.
+Dialogue: 0,0:00:43.65,0:00:46.23,Cap,,0,0,0,,The bakery picks a photo of fresh bread.
+Dialogue: 0,0:00:46.49,0:00:51.82,Cap,,0,0,0,,The AI recognises bread, fresh, in milliseconds, and fills in the form.
+Dialogue: 0,0:00:52.07,0:00:55.19,Cap,,0,0,0,,The seller checks the details, and publishes.
+Dialogue: 0,0:00:55.45,0:01:00.20,Cap,,0,0,0,,The lot appears instantly on the buyer's phone. The buyer opens it,
+Dialogue: 0,0:01:00.20,0:01:02.11,Cap,,0,0,0,,taps reserve, and confirms.
+Dialogue: 0,0:01:09.32,0:01:14.33,Cap,,0,0,0,,Reserved. Next the seller confirms, and the handover is counted.
+Dialogue: 0,0:01:14.58,0:01:18.89,Cap,,0,0,0,,Now the part that matters most: what the AI does with different photos.
+Dialogue: 0,0:01:19.14,0:01:23.07,Cap,,0,0,0,,Fresh vegetables, fresh bread, fresh meat: accepted,
+Dialogue: 0,0:01:23.07,0:01:25.11,Cap,,0,0,0,,with the freshness it sees.
+Dialogue: 0,0:01:27.92,0:01:33.31,Cap,,0,0,0,,Overripe bananas pass, but the price drops sooner. Stale bread fools it:
+Dialogue: 0,0:01:33.31,0:01:34.28,Cap,,0,0,0,,a known miss.
+Dialogue: 0,0:01:34.54,0:01:38.22,Cap,,0,0,0,,Moldy fruit, a rotten tomato, moldy bread: refused,
+Dialogue: 0,0:01:38.22,0:01:40.96,Cap,,0,0,0,,before they can ever reach the market.
+Dialogue: 0,0:01:44.34,0:01:49.23,Cap,,0,0,0,,And a brand new photo, from outside our test set: a rotten apple.
+Dialogue: 0,0:01:49.23,0:01:50.66,Cap,,0,0,0,,Refused as spoiled.
+Dialogue: 0,0:01:50.92,0:01:55.77,Cap,,0,0,0,,A dog, a laptop, a building: not food, refused.
+Dialogue: 0,0:01:59.65,0:02:04.26,Cap,,0,0,0,,And we show the misses. A sealed can looks like not food to the model,
+Dialogue: 0,0:02:04.26,0:02:06.11,Cap,,0,0,0,,so it is refused by mistake.
+Dialogue: 0,0:02:06.86,0:02:11.86,Cap,,0,0,0,,We tested the models on thirteen thousand photos and forty-one thousand predictions.
+Dialogue: 0,0:02:11.86,0:02:14.71,Cap,,0,0,0,,Reading one photo takes forty-five milliseconds.
+Dialogue: 0,0:02:14.98,0:02:16.70,Cap,,0,0,0,,After our second round of fixes,
+Dialogue: 0,0:02:16.70,0:02:20.32,Cap,,0,0,0,,fresh fish wrongly blocked fell from seventy-three percent to zero,
+Dialogue: 0,0:02:20.32,0:02:23.88,Cap,,0,0,0,,and spoiled chicken caught rose from eight to eighty-five percent.
+Dialogue: 0,0:02:24.13,0:02:26.55,Cap,,0,0,0,,On random internet photos it is weaker:
+Dialogue: 0,0:02:26.55,0:02:30.27,Cap,,0,0,0,,moldy bread is caught only thirty-eight percent of the time.
+Dialogue: 0,0:02:30.27,0:02:34.42,Cap,,0,0,0,,So the blocks stay a visible option, and AI informs, people decide.
+Dialogue: 0,0:02:34.94,0:02:39.64,Cap,,0,0,0,,Every rescue is counted: kilos saved, carbon avoided, and meals served.
+Dialogue: 0,0:02:41.87,0:02:46.48,Cap,,0,0,0,,WasteNot. Today's surplus. Tomorrow's meal.

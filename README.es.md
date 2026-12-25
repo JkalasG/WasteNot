@@ -20,7 +20,7 @@ Hecho para **Arbiter Hacks V1** (Theme Track "Rethinking Waste") y presentado a 
 | **13.667** fotos y **41.001** lecturas de los modelos en las pruebas, 0 errores de lectura | **45 ms** de mediana para leer una foto, en la CPU del servidor (95 % por debajo de 131 ms) |
 | **73,5 % → 0 %** de pescado fresco bloqueado por error, modelo v1 → v2 | **7,7 % → 84,6 %** de pollo en mal estado detectado, modelo v1 → v2 |
 | **99,2 %** de las fotos frescas de prueba se publica, **87,2 %** de las malas se bloquea | **96 %** de las fotos de internet que no son comida se rechaza, y **los fallos también se publican** |
-| **0** fotos salen del servidor: los dos modelos corren dentro de la app | **81** pruebas unitarias, más pruebas de integración |
+| **0** fotos salen del servidor: los dos modelos corren dentro de la app | **87** pruebas unitarias, más pruebas de integración |
 
 ## Pruébalo en 60 segundos
 
@@ -340,7 +340,7 @@ Si `docker compose up` estaba corriendo, detén primero la app y el worker:
 `docker compose stop app worker`.
 
 ```bash
-npm test                    # 81 pruebas unitarias
+npm test                    # 87 pruebas unitarias
 npm run test:integration    # necesita la base de datos y Redis
 npm run typecheck
 npm run lint
@@ -361,6 +361,23 @@ Para reconstruir la página de resultados de los modelos tras cambiar `ml/RESULT
 `python ml/make_results_data.py`. Para leer una carpeta de fotos con ambos modelos:
 `node ml/probe_samples.mjs <carpeta> <salida.json>`.
 
+## Modo juez en un servidor público
+
+Cada uno de los tres teléfonos necesita su propio nombre de host (las cookies pertenecen a un
+host), así que en un servidor son subdominios de un mismo dominio. Con `DEMO_MODE=true` y
+`APP_URL=https://demo.ejemplo.com`:
+
+1. En el DNS, apunta `demo.ejemplo.com` **y** `*.demo.ejemplo.com` (o solo los tres nombres `seller`,
+   `buyer`, `kitchen`) al servidor.
+2. En el proxy inverso, envía todos a la app (puerto 3000), con HTTPS. Un certificado comodín
+   (`*.demo.ejemplo.com`) cubre los cuatro con una sola entrada; Let's Encrypt lo emite con un
+   desafío DNS.
+3. Reinicia la app. Abre `https://demo.ejemplo.com/judge`: aparecen los tres teléfonos. Usa
+   `JUDGE_DOMAIN` solo si los teléfonos deben vivir bajo un dominio distinto al de `APP_URL`.
+
+Sin esos subdominios la página muestra el recorrido paso a paso. Usa un servidor propio para
+esto: `DEMO_MODE` da a cualquier visitante ingreso con un toque a los comercios ficticios.
+
 ## Configuración
 
 | Variable | Significado |
@@ -368,6 +385,7 @@ Para reconstruir la página de resultados de los modelos tras cambiar `ml/RESULT
 | `DATABASE_URL`, `REDIS_URL` | Conexiones (compose las define por ti) |
 | `DEMO_MODE` | `true` carga los comercios ficticios, permite el ingreso con un toque y convierte la portada en modo juez. Nunca con datos reales |
 | `APP_URL` | Dirección pública escrita dentro de los QR y los PDF. Obligatoria en producción |
+| `JUDGE_DOMAIN` | Dominio cuyos subdominios alojan los tres teléfonos del modo juez en un servidor público. Por defecto, el host de `APP_URL`. Ver abajo |
 | `FRESHNESS_MODEL`, `GATEKEEPER_MODEL` | Rutas a otros modelos `.onnx` (valores por defecto en `models/`). Pon el `.onnx` y su `.json` (tamaño de entrada, media/desviación, etiquetas) en `models/` |
 | `UPLOADS_DIR` | Carpeta de las fotos subidas (un volumen en Docker) |
 | `POSTGRES_PASSWORD`, `APP_PORT`, `DB_PORT`, `REDIS_PORT` | Ajustes de compose |

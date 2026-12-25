@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   // No "N / Issue" badge: it sits on top of the app bar inside the phones of judge mode.
   devIndicators: false,
-  // The three phones of judge mode run on *.localhost hosts.
+  // The three phones of judge mode run on *.localhost hosts (on a public server: subdomains, see src/proxy.ts).
   allowedDevOrigins: ["*.localhost"],
   // Room for one lot photo (3 MB) plus the form fields.
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
@@ -20,9 +20,8 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          // Only this app may show itself in a frame: the three phones of judge mode, which
-          // live on *.localhost hosts of the page that frames them. No other site can frame it.
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self' http://localhost:* http://*.localhost:*" },
+          // The Content-Security-Policy (who may frame the app) is set per request in src/proxy.ts:
+          // on a public server it depends on JUDGE_DOMAIN, which is only known at run time.
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // The camera reads voucher QR codes and the location places the business.
           { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), microphone=()" },

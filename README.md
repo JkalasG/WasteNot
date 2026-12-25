@@ -21,7 +21,7 @@ Built for **Arbiter Hacks V1** (Theme Track "Rethinking Waste") and submitted to
 | **13,667** photos and **41,001** model readings in the tests, 0 read errors | **45 ms** median to read one photo on the server's CPU (95 % under 131 ms) |
 | **73.5 % → 0 %** fresh fish wrongly blocked, model v1 → v2 | **7.7 % → 84.6 %** spoiled chicken caught, model v1 → v2 |
 | **99.2 %** of fresh test photos published, **87.2 %** of spoiled ones blocked | **96 %** of non-food internet photos rejected, and the **failures are published too** |
-| **0** photos leave the server: both models run inside the app | **81** unit tests, plus integration tests |
+| **0** photos leave the server: both models run inside the app | **87** unit tests, plus integration tests |
 
 ## Try it in 60 seconds
 
@@ -320,7 +320,7 @@ If `docker compose up` was running, stop the app and the worker first:
 `docker compose stop app worker`.
 
 ```bash
-npm test                    # 81 unit tests
+npm test                    # 87 unit tests
 npm run test:integration    # needs the database and Redis
 npm run typecheck
 npm run lint
@@ -339,6 +339,22 @@ npm run lint
 To rebuild the model results page after changing `ml/RESULTADOS.md`: `python ml/make_results_data.py`.
 To read a folder of photos with both models: `node ml/probe_samples.mjs <folder> <output.json>`.
 
+## Judge mode on a public server
+
+The three phones need a host name each (cookies belong to a host), so on a server they are
+subdomains of one domain. With `DEMO_MODE=true` and `APP_URL=https://demo.example.com`:
+
+1. In DNS, point `demo.example.com` **and** `*.demo.example.com` (or just the three names `seller`,
+   `buyer`, `kitchen`) at the server.
+2. In the reverse proxy, send all of them to the app (port 3000), with HTTPS. A wildcard
+   certificate (`*.demo.example.com`) covers the four with one entry; Let's Encrypt issues it with
+   a DNS challenge.
+3. Restart the app. Open `https://demo.example.com/judge`: the three phones appear. Use
+   `JUDGE_DOMAIN` only if the phones should live under a domain other than `APP_URL`'s.
+
+Without those subdomains the page shows the step-by-step tour. Use a server of its own for this:
+`DEMO_MODE` gives every visitor one-tap sign-in to the fictional businesses.
+
 ## Configuration
 
 | Variable | Meaning |
@@ -346,6 +362,7 @@ To read a folder of photos with both models: `node ml/probe_samples.mjs <folder>
 | `DATABASE_URL`, `REDIS_URL` | Connections (compose sets them for you) |
 | `DEMO_MODE` | `true` seeds the fictional businesses, allows one-tap sign-in and turns the front page into judge mode. Never with real data |
 | `APP_URL` | Public address written inside QR codes and PDFs. Required in production |
+| `JUDGE_DOMAIN` | Domain whose subdomains host the three phones of judge mode on a public server. Defaults to the host of `APP_URL`. See below |
 | `FRESHNESS_MODEL`, `GATEKEEPER_MODEL` | Paths to other `.onnx` models (defaults in `models/`). Put the `.onnx` and its `.json` (input size, mean/std, labels) in `models/` |
 | `UPLOADS_DIR` | Folder for uploaded photos (a volume in Docker) |
 | `POSTGRES_PASSWORD`, `APP_PORT`, `DB_PORT`, `REDIS_PORT` | Compose settings |
