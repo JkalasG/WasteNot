@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="propuesta/seleccionado/banners/banner-02-dark-tech-logistica.png" alt="WasteNot: convierte el excedente de cocina en la preparación de hoy" width="100%">
+</p>
+
 # WasteNot
 
 *[Read it in English](README.md)*
@@ -13,8 +17,10 @@ Hecho para **Arbiter Hacks V1** (Theme Track "Rethinking Waste") y presentado a 
 
 | | |
 | --- | --- |
-| **13.667** fotos usadas para probar los modelos | **45 ms** de mediana para leer una foto, en la CPU del servidor |
-| **73,5 % → 0 %** de pescado fresco bloqueado por error, modelo v1 → v2 | **81** pruebas unitarias automáticas, más pruebas de integración |
+| **13.667** fotos y **41.001** lecturas de los modelos en las pruebas, 0 errores de lectura | **45 ms** de mediana para leer una foto, en la CPU del servidor (95 % por debajo de 131 ms) |
+| **73,5 % → 0 %** de pescado fresco bloqueado por error, modelo v1 → v2 | **7,7 % → 84,6 %** de pollo en mal estado detectado, modelo v1 → v2 |
+| **99,2 %** de las fotos frescas de prueba se publica, **87,2 %** de las malas se bloquea | **96 %** de las fotos de internet que no son comida se rechaza, y **los fallos también se publican** |
+| **0** fotos salen del servidor: los dos modelos corren dentro de la app | **81** pruebas unitarias, más pruebas de integración |
 
 ## Pruébalo en 60 segundos
 
@@ -42,7 +48,8 @@ teléfonos y qué hacer a continuación, e ilumina el teléfono donde ocurre:
 1. **En el teléfono del vendedor, toca una foto de muestra.** Los dos modelos la leen y llenan el
    formulario. La guía muestra lo que vieron: qué es, qué tan fresca se ve y en cuántos
    milisegundos.
-2. **Prueba el pan con moho y el perro.** Ambos se rechazan antes de que alguien pueda comprar.
+2. **Prueba el pan con moho y el perro, o sube tu propia foto.** La comida en mal estado y lo que
+   no es comida se rechazan antes de que alguien pueda comprar.
 3. **Publica el lote.** Aparece en los mapas del comprador y de la cocina, el más cercano primero.
 4. **Resérvalo en el teléfono del comprador.** El lote queda retenido para ese comprador, así que
    nunca se vende dos veces.
@@ -162,10 +169,76 @@ rechaza a la vista.
 ### Qué encontraron las pruebas
 
 Ejecutamos el código real de la app sobre **13.667 fotos y 41.001 inferencias**, incluidas 380
-fotos no relacionadas de internet, y publicamos el resultado por foto. **La versión 2 es
-claramente mejor que la versión 1**: el pescado fresco bloqueado por error bajó de 73,5 % a
-0,0 %, el pan fresco de 35,8 % a 0,0 %, y el pollo en mal estado detectado subió de 7,7 % a
-84,6 %.
+fotos no relacionadas de internet, y publicamos el resultado por foto (CSV y gráficos en
+`ml/resultados/`). **La versión 2 es claramente mejor que la versión 1.**
+
+**Versión 1 → versión 2** (bloqueo con 90 % de certeza; "fresco bloqueado" es un error):
+
+| Producto | Fotos | Exactitud | Malo bloqueado | Fresco bloqueado |
+| --- | --- | --- | --- | --- |
+| Carne | 268 | 56,3 → **100 %** | 100 → 100 % | 0 → 0 % |
+| Pollo | 59 | 30,5 → **100 %** | 7,7 → **84,6 %** | 0 → 0 % |
+| Pescado | 719 | 46,0 → **83,4 %** | 60,0 → 76,8 % | **73,5 → 0 %** |
+| Pan | 62 | 32,3 → **96,8 %** | 88,9 → 88,9 % | **35,8 → 0 %** |
+| Fruta | 599 | 98,7 → 98,8 % | 92,5 → 92,5 % | 0 → 0,3 % |
+| Verdura | 578 | 96,0 → 96,4 % | 89,9 → 93,5 % | 0,3 → 1,3 % |
+
+| Comida fresca bloqueada por error | Comida en mal estado bloqueada |
+| --- | --- |
+| ![Comida fresca bloqueada por error, v1 y v2](ml/resultados/fresco_bloqueado.png) | ![Comida en mal estado bloqueada, v1 y v2](ml/resultados/podrido_bloqueado.png) |
+
+**La app completa, foto por foto** (con los dos bloqueos encendidos): en fotos reservadas para
+prueba, se publica el **99,2 %** de la comida fresca y se bloquea el **87,2 %** de la que está en
+mal estado. El portero acierta la clase en el 96,8 % a 100 % de las fotos de vegetales,
+proteínas, panadería y envasados, y rechaza el **97,6 %** de las fotos que no son comida.
+
+**En fotos no relacionadas de internet** (la prueba honesta, la más cercana a lo que subirá un
+usuario real):
+
+| Grupo | Fotos | Respuesta correcta | Exactitud |
+| --- | --- | --- | --- |
+| Cosas que no son comida | 99 | rechazar | **96,0 %** |
+| Pan fresco | 58 | publicar | 86,2 % |
+| Frutas y verduras frescas | 83 | publicar | 78,3 % |
+| Frutas y verduras en mal estado | 23 | bloquear | 69,6 % |
+| Carne cruda, pollo y pescado | 53 | publicar | 62,3 % |
+| Pan con moho | 13 | bloquear | 38,5 % |
+| Latas | 21 | no juzgar | **0 %** |
+| Cajas y paquetes | 30 | no juzgar | **0 %** |
+
+![Exactitud en fotos de internet](ml/resultados/internet.png)
+
+**El umbral de bloqueo es un compromiso.** Con 90 % la app bloquea el 66,4 % de las fotos en mal
+estado y el 5,6 % de las frescas (7.149 fotos). Con 95 % bloquea solo el 57,2 % de la comida en
+mal estado (3,1 % de las frescas). La versión 2 también detecta el *envejecimiento* en el 77,7 %
+de las fotos envejecidas (versión 1: 4,8 %), pero en nuestras revisiones con fotos del mundo real
+no devolvió esa clase, así que la tratamos con cuidado.
+
+### Pruébalo tú: el laboratorio de 13 fotos
+
+La pestaña **Modelo IA** (y el formulario del vendedor en modo juez) tiene 13 fotos reales de
+Wikimedia Commons con lo que respondieron los dos modelos sobre esos mismos archivos. Con los
+bloqueos encendidos, como en modo demo:
+
+| Foto | Qué dicen los modelos | Qué hace WasteNot |
+| --- | --- | --- |
+| Verduras frescas | Vegetal 97,4 % · Fresco 99,7 % | Acepta y llena el formulario |
+| Pan fresco | Panadería 97,6 % · Fresco 99,9 % | Acepta |
+| Carne cruda | Proteína 89,8 % · Fresco 98,9 % | Acepta |
+| Bananas muy maduras | Vegetal 90,7 % · Malo 80,6 % | Acepta, **el precio baja antes** (bajo el bloqueo de 90 %) |
+| Pan duro | Panadería 97,9 % · Fresco 94,4 % | Acepta como fresco: **un fallo conocido** |
+| Mandarina con moho | Vegetal 64,9 % · Malo 99,5 % | Rechaza |
+| Tomate podrido | Vegetal 81,0 % · Malo 97,7 % | Rechaza |
+| Pan con moho | Panadería 95,6 % · Malo 98,1 % | Rechaza |
+| Perro, laptop, bicicleta, edificio | No comida 97,2 % a 99,2 % | Rechaza |
+| Lata sellada | No comida 97,8 % | Rechaza: **un fallo conocido**, una lata sellada se juzga por la fecha de vencimiento |
+
+Las fotos del laboratorio son los casos claros: el pan con moho de fotos al azar de internet solo
+se detecta el 38,5 % de las veces. También puedes subir **cualquier** imagen y ver la respuesta en
+vivo. Una manzana podrida que no está en el laboratorio se leyó como *fruta o verdura 98,4 %, en
+mal estado 99,6 %* y se rechazó en menos
+de dos segundos. Las lecturas salen de `ml/probe_samples.mjs`; las
+fotos están en `public/samples/`.
 
 **Lo que falla, y lo decimos en voz alta:**
 
@@ -178,6 +251,9 @@ claramente mejor que la versión 1**: el pescado fresco bloqueado por error baj�
    en mal estado.
 4. **Comida en mal estado que se cuela:** en fotos nuevas, entre el 30 % y el 72 % se publica
    igual. El pan con moho de fotos de internet se bloquea solo el 38,5 % de las veces.
+5. **Cifras optimistas.** Las fotos reservadas para prueba vienen de las mismas fuentes que el
+   entrenamiento, y las etiquetas de internet salen de una búsqueda y una revisión a ojo, no de
+   un especialista.
 
 Por eso los bloqueos siguen apagados. Una foto que "se ve fresca" no hace segura la comida: la
 app no reemplaza la inspección ni la fecha de vencimiento. Todavía no hay pruebas con fotos de
@@ -185,8 +261,7 @@ celular tomadas en negocios reales.
 
 El informe completo, con los CSV por foto, las matrices de confusión, la curva del umbral de
 bloqueo y los límites de estas pruebas, está en [`ml/RESULTADOS.md`](ml/RESULTADOS.md) (español) y
-[`ml/RESULTS.md`](ml/RESULTS.md) (inglés). También está en la app, en la pestaña **Modelo IA**,
-con un laboratorio de fotos donde puedes probar cualquier imagen con los modelos en vivo.
+[`ml/RESULTS.md`](ml/RESULTS.md) (inglés).
 
 **Qué haríamos después:** reunir fotos variadas de latas y cajas de varias fuentes y reentrenar
 el portero; sumar puestos de mercado, vitrinas de carnicería y platos preparados al

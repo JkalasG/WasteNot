@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="propuesta/seleccionado/banners/banner-02-dark-tech-logistica.png" alt="WasteNot: turn kitchen surplus into today's prep" width="100%">
+</p>
+
 # WasteNot
 
 *[Léelo en español](README.es.md)*
@@ -14,8 +18,10 @@ Built for **Arbiter Hacks V1** (Theme Track "Rethinking Waste") and submitted to
 
 | | |
 | --- | --- |
-| **13,667** photos used to test the models | **45 ms** median to read one photo, on the server's CPU |
-| **73.5 % → 0 %** fresh fish wrongly blocked, model v1 → v2 | **81** automated unit tests, plus integration tests |
+| **13,667** photos and **41,001** model readings in the tests, 0 read errors | **45 ms** median to read one photo on the server's CPU (95 % under 131 ms) |
+| **73.5 % → 0 %** fresh fish wrongly blocked, model v1 → v2 | **7.7 % → 84.6 %** spoiled chicken caught, model v1 → v2 |
+| **99.2 %** of fresh test photos published, **87.2 %** of spoiled ones blocked | **96 %** of non-food internet photos rejected, and the **failures are published too** |
+| **0** photos leave the server: both models run inside the app | **81** unit tests, plus integration tests |
 
 ## Try it in 60 seconds
 
@@ -41,7 +47,8 @@ phones see, and what to do next, and it lights up the phone where that happens:
 
 1. **On the seller phone, tap a sample photo.** The two models read it and fill in the form.
    The guide shows what they saw: what it is, how fresh it looks, in how many milliseconds.
-2. **Try the moldy bread and the dog.** Both are refused before anyone can buy.
+2. **Try the moldy bread and the dog, or upload your own photo.** Spoiled food and non-food are
+   refused before anyone can buy.
 3. **Publish the lot.** It appears on the buyer and kitchen maps, nearest first.
 4. **Reserve it on the buyer phone.** The lot is held for that buyer, so it can never be sold twice.
 5. **Pay, confirm and hand over.** The buyer uploads a payment proof, the seller confirms it
@@ -152,9 +159,71 @@ In demo mode the blocks are on, so a spoiled or non-food photo is visibly reject
 ### What the tests found
 
 We ran the real app code on **13,667 photos and 41,001 inferences**, including 380 unrelated
-photos from the internet, and published the result per photo. **Version 2 is clearly better than
-version 1**: fresh fish wrongly blocked fell from 73.5 % to 0.0 %, fresh bread from 35.8 % to
-0.0 %, and spoiled chicken caught rose from 7.7 % to 84.6 %.
+photos from the internet, and published the result per photo (CSVs and charts in `ml/resultados/`).
+**Version 2 is clearly better than version 1.**
+
+**Version 1 → version 2** (blocking at 90 % certainty; "fresh blocked" is a mistake):
+
+| Product | Photos | Accuracy | Spoiled blocked | Fresh blocked |
+| --- | --- | --- | --- | --- |
+| Meat | 268 | 56.3 → **100 %** | 100 → 100 % | 0 → 0 % |
+| Chicken | 59 | 30.5 → **100 %** | 7.7 → **84.6 %** | 0 → 0 % |
+| Fish | 719 | 46.0 → **83.4 %** | 60.0 → 76.8 % | **73.5 → 0 %** |
+| Bread | 62 | 32.3 → **96.8 %** | 88.9 → 88.9 % | **35.8 → 0 %** |
+| Fruit | 599 | 98.7 → 98.8 % | 92.5 → 92.5 % | 0 → 0.3 % |
+| Vegetable | 578 | 96.0 → 96.4 % | 89.9 → 93.5 % | 0.3 → 1.3 % |
+
+| Fresh food wrongly blocked | Spoiled food blocked |
+| --- | --- |
+| ![Fresh food wrongly blocked, v1 and v2](ml/resultados/fresco_bloqueado.png) | ![Spoiled food blocked, v1 and v2](ml/resultados/podrido_bloqueado.png) |
+
+**The whole app, photo by photo** (both blocks on): on held-out photos, **99.2 %** of fresh food
+is published and **87.2 %** of spoiled food is blocked. The gatekeeper recognises the right class
+for 96.8 % to 100 % of produce, protein, bakery and packaged photos, and rejects **97.6 %** of
+non-food photos.
+
+**On unrelated internet photos** (the honest test, closest to what a real user uploads):
+
+| Group | Photos | Right answer | Accuracy |
+| --- | --- | --- | --- |
+| Things that are not food | 99 | reject | **96.0 %** |
+| Fresh bread | 58 | publish | 86.2 % |
+| Fresh fruit and vegetables | 83 | publish | 78.3 % |
+| Spoiled fruit and vegetables | 23 | block | 69.6 % |
+| Raw meat, chicken and fish | 53 | publish | 62.3 % |
+| Moldy bread | 13 | block | 38.5 % |
+| Cans | 21 | do not judge | **0 %** |
+| Boxes and packages | 30 | do not judge | **0 %** |
+
+![Accuracy on internet photos](ml/resultados/internet.png)
+
+**The blocking threshold is a trade-off.** At 90 % the app blocks 66.4 % of spoiled and 5.6 % of
+fresh photos (7,149 photos). At 95 % it blocks only 57.2 % of spoiled food (3.1 % of fresh).
+Version 2 also detects *ageing* in 77.7 % of the ageing photos (version 1: 4.8 %), but in our
+spot checks with real-world photos it did not return that class, so we treat it with care.
+
+### Try it yourself: the 13-photo lab
+
+The **AI model** tab (and the seller form in judge mode) has 13 real photos from Wikimedia
+Commons with what both models answered on those very files. With the blocks on, as in demo mode:
+
+| Photo | What the models say | What WasteNot does |
+| --- | --- | --- |
+| Fresh vegetables | Produce 97.4 % · Fresh 99.7 % | Accepts, fills in the form |
+| Fresh bread | Bakery 97.6 % · Fresh 99.9 % | Accepts |
+| Raw meat | Protein 89.8 % · Fresh 98.9 % | Accepts |
+| Very ripe bananas | Produce 90.7 % · Spoiled 80.6 % | Accepts, **price drops sooner** (under the 90 % block) |
+| Stale bread | Bakery 97.9 % · Fresh 94.4 % | Accepts as fresh: **a known miss** |
+| Moldy clementine | Produce 64.9 % · Spoiled 99.5 % | Refuses |
+| Rotten tomato | Produce 81.0 % · Spoiled 97.7 % | Refuses |
+| Moldy bread | Bakery 95.6 % · Spoiled 98.1 % | Refuses |
+| Dog, laptop, bicycle, building | Not food 97.2 % to 99.2 % | Refuses |
+| Sealed can | Not food 97.8 % | Refuses: **a known miss**, a sealed can should be judged by its expiry date |
+
+The lab photos are the clear cases: moldy bread from random internet photos is caught only 38.5 %
+of the time. You can also upload **any** image and see the live answer. A rotten apple that is not
+part of the lab was read as *fruit or vegetables 98.4 %, spoiled 99.6 %* and refused in under
+two seconds. The readings come from `ml/probe_samples.mjs`; the photos are in `public/samples/`.
 
 **What fails, and we say it out loud:**
 
@@ -166,6 +235,8 @@ version 1**: fresh fish wrongly blocked fell from 73.5 % to 0.0 %, fresh bread f
 3. **Prepared dishes**, which it never saw: 17 % rejected as not food and 17 % blocked as spoiled.
 4. **Spoiled food that slips through:** on new photos 30 % to 72 % are still published. Moldy
    bread on internet photos is blocked only 38.5 % of the time.
+5. **Optimistic numbers.** The held-out photos come from the same sources as the training, and
+   the internet labels come from a search and a check by eye, not from a specialist.
 
 That is why the blocks stay off. A photo that "looks fresh" does not make food safe: the app does
 not replace inspection or the expiry date. There are no tests with phone photos taken in real
@@ -173,8 +244,7 @@ businesses yet.
 
 The full write-up, with the per-photo CSVs, confusion matrices, the blocking-threshold curve and
 the limits of these tests, is in [`ml/RESULTS.md`](ml/RESULTS.md) (English) and
-[`ml/RESULTADOS.md`](ml/RESULTADOS.md) (Spanish). It is also in the app, on the **AI model** tab,
-with a photo lab where you can try any image against the live models.
+[`ml/RESULTADOS.md`](ml/RESULTADOS.md) (Spanish).
 
 **What we would do next:** collect varied photos of cans and boxes from several sources and
 retrain the gatekeeper; add market stalls, butcher displays and prepared dishes to training;

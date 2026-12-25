@@ -98,7 +98,7 @@ export function interpret(phone: PhoneName, message: BridgeMessage): Interpretat
   const { path, prev } = message;
   const buying = phone !== "seller";
 
-  if (phone === "seller" && /^\/seller\/lots\/[^/]+$/.test(path) && prev?.startsWith("/seller/new")) {
+  if (phone === "seller" && (path === "/seller" || /^\/seller\/lots\/[^/]+$/.test(path)) && prev?.startsWith("/seller/new")) {
     return { card: "published", hint: { key: "reserve", phone: "buyer" } };
   }
   if (buying && /^\/buyer\/lots\/[^/]+$/.test(path)) return { card: "lotOpened", hint: { key: "reserveNow", phone } };

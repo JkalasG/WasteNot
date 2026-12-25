@@ -45,7 +45,10 @@ test("a good photo leads to publishing, a refused one to trying another", () => 
 });
 
 test("publishing sends the judge to the buyer phone", () => {
-  const published = interpret("seller", nav("/seller/lots/abc", "/seller/new"));
+  const published = interpret("seller", nav("/seller", "/seller/new"));
+  assert.equal(published?.card, "published");
+  assert.equal(interpret("seller", nav("/seller/lots/abc", "/seller/new"))?.card, "published");
+  assert.equal(interpret("seller", nav("/seller", "/impact")), null);
   assert.equal(published?.card, "published");
   assert.deepEqual(published?.hint, { key: "reserve", phone: "buyer" });
   // Opening an old lot from the list is not a publication.
